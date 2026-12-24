@@ -3,7 +3,7 @@
     <section class="block" aria-labelledby="banner-new-h">
         <header>
             <h2 id="banner-new-h">{{ __('Newest stories') }}</h2>
-            <p><a href="{{ $site->url }}">{{ __('Go to the front page') }}</a></p>
+            <p><a href="{{ $language->home }}">{{ __('Go to the front page') }}</a></p>
         </header>
         @if (isset($newest))
             @include('theme::partials.newest', ['items' => $newest])

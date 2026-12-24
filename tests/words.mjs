@@ -1,4 +1,4 @@
-// Every word Banner prints can be translated: node tests/words.mjs
+// Every word Banner prints can be translated, and its links home keep the reader's language: node tests/words.mjs
 // It reads the views and names any words between tags, or in a label or a placeholder, that don't go through __().
 import { readdirSync, readFileSync } from 'node:fs';
 
@@ -6,6 +6,9 @@ const views = new URL('../views/', import.meta.url);
 const found = [];
 for (const file of readdirSync(views, { recursive: true }).filter((name) => name.endsWith('.blade.php'))) {
     let text = readFileSync(new URL(file.replaceAll('\\', '/'), views), 'utf8');
+    // $site->url is the default language's home. Only an address joined to it, for sharing, may use it.
+    if (text.replace(/rtrim\(\$site->url/g, '').includes('$site->url'))
+        found.push(`${file}: goes home with $site->url, not $language->home`);
     text = text
         .replace(/\{\{--[\s\S]*?--\}\}/g, '')
         .replace(/\s:[\w-]+="[^"]*"/g, '')
@@ -31,4 +34,4 @@ if (found.length) {
     console.error(found.join('\n'));
     process.exit(1);
 }
-console.log('Every word goes through __().');
+console.log('Every word goes through __(), and every link home keeps the language.');

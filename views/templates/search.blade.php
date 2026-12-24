@@ -25,11 +25,11 @@
                 @else
                     <p class="intro">{{ __('Type a word or two to search every story.') }}</p>
                 @endif
-                @if ($asked && count($search->sections) > 1)
+                @if ($asked && (count($search->sections) > 1 || ($search->section !== null && $search->sections !== [])))
                     <nav class="kinds" aria-label="{{ __('Kinds of result') }}">
                         <a href="{{ $search->allUrl }}"@if ($search->section === null) aria-current="page"@endif>{{ __('All') }}</a>
-                        @foreach ($search->sections as $kind)
-                            <a href="{{ $kind->url }}"@if ($kind->current) aria-current="page"@endif>{{ $kind->label }}</a>
+                        @foreach ($search->sections as $group)
+                            <a href="{{ $group->url }}"@if ($group->current) aria-current="page"@endif>{{ $group->label }}</a>
                         @endforeach
                     </nav>
                 @endif

@@ -52,6 +52,7 @@ export const pages = {
     writerFilled: '/author/iamkingsleyf/?fill',
     search: '/?s=fear',
     searchNone: '/?s=zzqqxx%3Cb%3E',
+    searchKind: '/?s=dishabiliophobia&section=page',
     searchBlank: '/?s=',
     missing: '/no-such-page/',
     // The sweep turns these right to left.

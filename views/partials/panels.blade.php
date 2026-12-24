@@ -13,5 +13,5 @@
 </dialog>
 <dialog id="banner-search" aria-label="{{ __('Search') }}">
     <div class="panel-top"><p class="name">{{ __('Search') }}</p><button class="close" type="button" data-close>{{ __('Close') }}</button></div>
-    <x-teme::search-overlay id="banner-find-panel" :action="$site->url" class="suggest" />
+    <x-teme::search-overlay id="banner-find-panel" :action="$language->home" class="suggest" />
 </dialog>

@@ -1,6 +1,7 @@
 {{--
     What a list is about, from $page: the trail to it, its name, its description and how many stories it has. A category has
-    the ones above and under it, and a writer their picture, role and links. The longest word's length, --w, keeps the name on the page.
+    the ones above and under it, and a writer their picture, role and links. The longest word's length, --w, keeps the name on the page,
+    and a very long one has the line to itself.
 --}}
 @php
     $subject = $page->subject;
@@ -10,11 +11,12 @@
     $total = $page->total ?? $subject?->publishedCount;
     $around = [...($subject?->parent !== null ? [$subject->parent] : []), ...($subject?->children ?? [])];
     $longest = max(4, ...array_map('mb_strlen', preg_split('/[\s-]+/u', $title) ?: ['']));
-    // Teme gives a writer's page no picture, but the stories they are credited on carry it.
+    // Teme gives a writer's page no picture, but the stories they are credited on carry it. In a second language the
+    // page's address has the language before it, and the writer's own hasn't.
     $person = (object) ['name' => $title, 'picture' => null];
     foreach ($writer ? $page->items : [] as $item) {
         foreach ($item->authors as $author) {
-            if ($author->url !== '' && $author->url === $subject->url) {
+            if ($person->picture === null && $author->url !== '' && str_ends_with((string) $subject->url, $author->url)) {
                 $person = $author;
             }
         }
@@ -23,7 +25,7 @@
 <header @class(['list-head', 'person' => $writer])>
     <div class="wrap">
         @include('theme::partials.trail', ['crumbs' => $page->breadcrumbs ?? []])
-        <div class="lh">
+        <div @class(['lh', 'long' => ! $writer && $longest > 12])>
             @if ($writer)
                 @include('theme::partials.initials', ['person' => $person, 'class' => 'huge'])
             @else

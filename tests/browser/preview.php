@@ -101,7 +101,7 @@ $app->booted(function ($app): void {
         $views->composer('theme::templates.archive', function ($view) use ($copy, $pictured): void {
             $page = $view->getData()['page'];
             if (isset($_GET['one'])) {
-                $view->with('page', $copy($page, ['items' => array_slice($page->items, 0, 1), 'total' => 1, 'pagination' => new App\Domain\Site\ViewModels\Pagination(1, 1, null, null)]));
+                $view->with('page', $copy($page, ['subject' => $copy($page->subject, ['title' => 'Conservationists']), 'items' => array_slice($page->items, 0, 1), 'total' => 1, 'pagination' => new App\Domain\Site\ViewModels\Pagination(1, 1, null, null)]));
 
                 return;
             }
@@ -110,10 +110,19 @@ $app->booted(function ($app): void {
             $made = $page->subject->kind === 'term'
                 ? ['description' => 'A made-up line about this section, with “quotes” & an <b>angle</b>, for the readers who land here first.', 'parent' => $term('Animals'), 'children' => array_map($term, ['Dog breeds', 'Dog laws', 'Puppies', 'Training'])]
                 : ['description' => 'A made-up bio, about as long as a writer gives of themselves on a site like this one.', 'role' => 'Senior writer', 'coverage' => 'Laws and wildlife', 'links' => array_map(fn (array $l) => new App\Domain\Site\ViewModels\ProfileLink(...$l), [['My site', 'https://www.example.com/me'], ['X', 'https://x.com/example'], ['LinkedIn', 'https://www.linkedin.com/in/example'], ['Pinterest', 'https://www.pinterest.com/example']])];
+            $all = array_slice($pictured(), 0, 11);
+            if ($page->subject->kind === 'author') {
+                // A page in a second language has its language before its address; the writer's own address hasn't.
+                $made['url'] = "/fr$url";
+                // Any real picture will do for a face.
+                preg_match('~src="([^"]+)"~', app(App\Domain\Media\ImageMarkup::class)->render($all[4]->image->id, 'avatar', false, null, true, ''), $found);
+                $face = $found[1] ?? '';
+                $all[1] = $copy($all[1], ['authors' => [$copy($all[1]->authors[0], ['url' => $url, 'picture' => ['url' => $face, 'alt' => '']])]]);
+            }
             $sorts = [['newest', 'Newest', $url], ['most-read', 'Most read', "$url?sort=most-read"], ['a-z', 'A to Z', "$url?sort=a-z"]];
             $view->with('page', $copy($page, [
                 'subject' => $copy($page->subject, $made),
-                'items' => array_slice($pictured(), 0, 11),
+                'items' => $all,
                 'sorts' => ['current' => 'newest', 'options' => array_map(fn (array $s): array => ['key' => $s[0], 'label' => $s[1], 'url' => $s[2], 'current' => $s[0] === 'newest'], $sorts)],
             ]));
         });

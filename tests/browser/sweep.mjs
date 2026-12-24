@@ -26,7 +26,8 @@ await Promise.all(
 );
 ok(
     'nothing loads from another site',
-    [...asked].every((o) => o === site || o === 'null'),
+    // Teme's own scripts come from its development server while someone on this computer runs it.
+    [...asked].every((o) => o === site || o === 'null' || o === 'http://localhost:5173'),
     [...asked],
 );
 // Page 2 goes on from page 1: nothing shown again.
@@ -360,6 +361,21 @@ function look(width) {
                 if (Math.abs(gap) > 2) out.push('the sidebar isn’t beside the list');
             }
         }
+        if (ask.has('one') && lines(document.querySelector('.list-head h1')) !== 1)
+            out.push('a one-word name is split');
+        if (filled && path.startsWith('/author')) {
+            const face = document.querySelector('.list-head .avatar');
+            if (face.tagName !== 'IMG') out.push('the writer’s picture is missing');
+            if (face.loading === 'lazy') out.push('the picture at the top loads late');
+            if (
+                width === 375 &&
+                face.getBoundingClientRect().bottom >
+                    document.querySelector('.list-head h1').getBoundingClientRect().top
+            )
+                out.push('the writer’s words are squeezed beside the picture');
+        }
+        if (ask.has('section') && !all('.kinds a').some((a) => a.textContent.trim() === 'All'))
+            out.push('no way back to every kind');
         if (list && !filled && all('.side').length) out.push('an empty sidebar');
         if (ask.has('s')) {
             const q = ask.get('s');
