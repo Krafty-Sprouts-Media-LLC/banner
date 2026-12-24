@@ -13,8 +13,8 @@ The approved design is the working demo in `workshop/Demo/banner/`. Open `index.
 | Stage | What | State |
 |---|---|---|
 | 0 | The design, the name and this plan | Done, 24/12/2026 |
-| 1 | The frame of every page (header, section bar, phone menu, search, footer, top ad) and the article page with its sidebar, sharing and comments | Being built |
-| 2 | The front page: top story, top row, a block for each section, Latest with page numbers, the ad places | |
+| 1 | The frame of every page (header, section bar, phone menu, search, footer, top ad) and the article page with its sidebar, sharing and comments | Done, 24/12/2026 |
+| 2 | The front page: top story, top row, a block for each section, Latest with page numbers, the ad places | Next |
 | 3 | Category, tag, date, writer and search pages, plain pages and "page not found" | |
 | 4 | The theme's settings, the reply and password pages, error pages, and every printed word ready for translation | |
 | 5 | Checks on real content, screenshots and version 0.1.0 | |
@@ -100,6 +100,14 @@ Checked against Teme 2.14.0 on 24/12/2026. What a theme is given hasn't changed 
 - **A companion plugin** for Most read, More in this section and section blocks with opening sentences. It would be a project of its own, not part of the theme.
 - **Each stage**, before it starts.
 - **Each release.**
+
+## Settled while building
+
+- **The site's name sizes itself** by its length, so a short or a long name stays on one line. The demo only knew one name. A logo takes its place when the site has one.
+- **With no script,** Menu and Search lead to the lists and the search in the footer.
+- **The footer asks "Looking for something?"** The demo's words were about animals.
+- **The writer's box** shows a writer's bio and page. Website and social links are only on a writer's own page, because Teme doesn't give them to an article.
+- **Copy link** is one button among the share buttons. The demo also printed the address in a field.
 
 ## Open
 

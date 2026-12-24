@@ -78,6 +78,9 @@ function look(width) {
     if (bare && all('.bar nav a, .foot nav').length) out.push('menus drawn with none chosen');
     if (!filled && all('.ad').length) out.push('an empty ad place takes room');
     if (filled && all('.ad.ad-top, .ad.ad-end').length !== 2) out.push('the ad places are missing');
+    if (filled && !document.querySelector('details.publisher li a')) out.push('no list of sister sites');
+    if (filled && !document.querySelector('.publisher summary')?.textContent.includes('An Example')) out.push('A Example');
+    if (filled && !document.querySelector('.foot .about')?.textContent.includes('made-up line')) out.push('no line about the site');
     const asked = /sections=(\d+)/.exec(location.search);
     if (asked && width === 1366) {
         const lefts = new Set(all('.foot .wide li').map((e) => Math.round(e.getBoundingClientRect().left)))

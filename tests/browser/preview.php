@@ -80,6 +80,9 @@ $app->booted(function ($app): void {
         if (! isset($_GET['fill'])) {
             return;
         }
+        $design = $app->make(App\Domain\Design\SiteDesign::class);
+        $own = ['publisher' => 'Example Media', 'about' => 'A made-up line about the site, for its readers.'] + $design->themeSettings();
+        (fn () => $this->themeSettings = $own)->call($design);
         $region = fn (string $html, ?int $min = null): array => ['html' => $html, 'before' => '', 'after' => '', 'start' => '', 'end' => '', 'undeclared' => false, 'minWidth' => $min];
         $titles = ['Example Lets You Keep a Found Deer, but Only After an Officer Issues You a Free Salvage Tag', 'Types of Eagles', 'How Many Hours You Have to Report a Stray Dog You Find'];
         $list = '<section><h2>Most read</h2><ol>'.implode('', array_map(fn (string $t): string => '<li><a href="/">'.$t.'</a></li>', $titles)).'</ol></section>';

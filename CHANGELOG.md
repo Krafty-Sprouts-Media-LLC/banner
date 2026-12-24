@@ -6,4 +6,8 @@ Written for the people who run a site. The newest version comes first.
 
 Being built in stages. So far:
 
-- Nothing to install yet.
+- The frame of every page: a header with search, the site's name and follow icons; a bar of sections that stays in view; a menu and a search panel, on phones too; and a footer whose columns follow how many sections there are.
+- Headlines sized by the length of their title, so long and short ones take about the same room.
+- The article page: its title on a band of colour, share buttons for Facebook, X and Pinterest with Copy link, a list of its headings that follows the reader, a line that shows how far they have read, about the writer, up to three related stories, and comments.
+- Places for whatever a site wants beside and after an article, and four places for ads. An empty place takes no room.
+- Settings for the publisher's name, a line about the site, the site's own colour, and for turning off sharing, the list of headings, the reading line and the writer's box.

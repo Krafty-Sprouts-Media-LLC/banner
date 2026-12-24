@@ -4,6 +4,7 @@
 --}}
 @php
     $publisher = trim((string) ($themeSettings['publisher'] ?? ''));
+    $published = preg_match('/^[aeiou]/i', $publisher) === 1 ? __('An :name publication', ['name' => $publisher]) : __('A :name publication', ['name' => $publisher]);
     $sisters = $navigation['network'] ?? [];
 @endphp
 <header class="head">
@@ -11,11 +12,11 @@
         <div class="wrap util">
             @if ($publisher !== '' && $sisters !== [])
                 <details class="publisher">
-                    <summary>{{ __('A :name publication', ['name' => $publisher]) }}@include('theme::partials.icon', ['name' => 'caret', 'size' => 14])</summary>
+                    <summary>{{ $published }}@include('theme::partials.icon', ['name' => 'caret', 'size' => 14])</summary>
                     <ul>@include('theme::partials.links', ['items' => $sisters])</ul>
                 </details>
             @elseif ($publisher !== '')
-                <p class="publisher">{{ __('A :name publication', ['name' => $publisher]) }}</p>
+                <p class="publisher">{{ $published }}</p>
             @else
                 <span></span>
             @endif
