@@ -2974,4 +2974,11 @@
             padding: 20px;
         }
     }
+    .menu-site {
+        flex-wrap: wrap;
+        gap: 0 24px;
+    }
+    .menu-site a {
+        white-space: nowrap;
+    }
 }
