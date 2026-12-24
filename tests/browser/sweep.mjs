@@ -125,6 +125,35 @@ function look(width) {
         if (!aPage && headings >= 3 && all('.contents a').length !== headings)
             out.push(`${all('.contents a').length} in the contents list for ${headings} headings`);
         if (filled && !shown('.side .beside').length) out.push('nothing beside the article');
+        if (width === 1366 && document.querySelector('.side') && !all('.hero').length) {
+            const by = Math.abs(
+                document.querySelector('.prose').getBoundingClientRect().top -
+                    document.querySelector('.side').getBoundingClientRect().top,
+            );
+            if (by > 12) out.push(`with no picture the text starts ${Math.round(by)}px below the sidebar`);
+        }
+        if (
+            filled &&
+            Math.abs(
+                document.querySelector('.after').getBoundingClientRect().left -
+                    document.querySelector('.share-end').getBoundingClientRect().left,
+            ) > 1
+        )
+            out.push('what follows the article is out of line');
+        // Comments: each one drawn, core's form with core's hooks, and nothing at all where they are off.
+        const thread = document.querySelector('#comments');
+        const story = location.pathname;
+        if (story.includes('gotv')) {
+            const n = Number(document.querySelector('[data-teme-count]')?.dataset.temeCount);
+            if (!(n > 0) || all('#comments [data-teme-comment]').length !== n)
+                out.push(`${all('#comments [data-teme-comment]').length} comments drawn of ${n}`);
+            if (!all('#comments [data-teme-replies] [data-teme-comment]').length)
+                out.push('no reply is set under its comment');
+            if (all('#comments form[data-teme-form]').length !== 1) out.push('no comment form');
+            if (!document.querySelector('.jump[href="#comments"]')) out.push('no link to the comments');
+        }
+        if ((story.includes('10-best') || aPage) && (thread || document.querySelector('.jump')))
+            out.push('comments are off but something of them shows');
         const [text, side] = [document.querySelector('.prose'), document.querySelector('.side')];
         if (width === 1366 && side) {
             const [t, d] = [text.getBoundingClientRect(), side.getBoundingClientRect()];

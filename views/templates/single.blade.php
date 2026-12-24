@@ -53,7 +53,7 @@
                     @php($caption = trim(($page->lead->caption ?? '').' '.($page->lead->credit ?? '')))
                     <figure class="hero"><x-teme::image :id="$page->lead->id" context="feature" :priority="true" :alt="$page->lead->alt" :decorative="$page->lead->decorative" />@if ($caption !== '')<figcaption>{{ $caption }}</figcaption>@endif</figure>
                 @endif
-                <div @class(['read-row', 'no-rail' => $plain || ! $on('show_share')])>
+                <div @class(['read-row', 'no-rail' => $plain || ! $on('show_share'), 'first' => $page->lead === null || ! $page->leadIsFeatured])>
                     @if (! $plain && $on('show_share'))
                         <div class="rail">@include('theme::partials.share', ['title' => $page->title, 'address' => $address])</div>
                     @endif
@@ -77,7 +77,10 @@
                         @include('theme::partials.writer', ['authors' => $page->authors])
                     @endif
                 @endunless
-                <x-teme::region name="after-content" />
+                @regionHasContent('after-content')
+                    <div class="after"><x-teme::region name="after-content" /></div>
+                @endregionHasContent
+                @include('theme::partials.comments', ['comments' => $page->comments])
             </div>
             @if ($side)
                 <div class="side">
