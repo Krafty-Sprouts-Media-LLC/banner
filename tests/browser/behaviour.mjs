@@ -121,6 +121,19 @@ await twice.click();
 await again.waitForTimeout(4700);
 const after = (await twice.textContent()).trim();
 ok('Copy link pressed twice still goes back to its own words', after === 'Copy link', after);
+// Core's script heads the form with the words of the Reply link that was pressed.
+const talk = await chrome.page({ viewport: { width: 1366, height: 800 } });
+await talk.goto(site + pages.comments);
+const link = talk.locator('[data-teme-reply]').first();
+const who = await talk.locator('.c-comment:has([data-teme-reply]) .c-name').first().textContent();
+await link.click();
+await talk
+    .waitForFunction(() => /^Reply/.test(document.querySelector('#respond-h')?.textContent.trim()), null, {
+        timeout: 8000,
+    })
+    .catch(() => {});
+const headed = (await talk.locator('#respond-h').textContent()).trim();
+ok('pressing Reply heads the form with whom it answers', headed === `Reply to ${who.trim()}`, headed);
 const http = await chrome.page({ viewport: { width: 1366, height: 800 } });
 await http.addInitScript(() => Object.defineProperty(Navigator.prototype, 'clipboard', { value: undefined }));
 await http.goto(site + pages.list);

@@ -119,7 +119,7 @@ Checked against Teme 2.14.0 on 24/12/2026. What a theme is given hasn't changed 
 - **A writer's picture** comes from the stories they are credited on, since Teme doesn't give it to their page. With none, their initials show.
 - **Later pages have the list alone,** without the top story, the sections or their ads.
 
-- **Replies, passwords and errors** weren't in the demo. They take the article's band and the comment form's look, and their words are Teme's own.
+- **Replies, passwords and errors** weren't in the demo. They take the article's band and the comment form's look, and the words on replies and passwords are Teme's own.
 - **Two settings were added:** Read next can be turned off, and the site's name can stand beside a logo that is only a mark.
 - **Every text is a whole phrase,** listed in `lang/en.json` for translators. No translation ships yet.
 

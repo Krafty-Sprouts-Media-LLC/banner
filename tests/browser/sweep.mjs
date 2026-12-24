@@ -54,6 +54,9 @@ function look([width, words]) {
     // The preview can't tell Teme it draws a posts page, so that one has the home page's heading too.
     const postsPage = location.search === '?posts';
     if (all('h1').length !== (postsPage ? 2 : 1)) out.push(`${all('h1').length} h1`);
+    const ids = all('[id]').map((e) => e.id);
+    const twice = new Set(ids.filter((id, i) => ids.indexOf(id) !== i));
+    if (twice.size) out.push(`the same id twice: ${[...twice].slice(0, 3).join(', ')}`);
     if (!all('h1').some((e) => e.checkVisibility())) out.push('the h1 is hidden');
     if (root.scrollWidth > root.clientWidth) out.push(`scrolls sideways: ${root.scrollWidth} > ${width}`);
     if (!all('link[rel=stylesheet][href*="/themes/banner/"]').length) out.push('not drawn by Banner');

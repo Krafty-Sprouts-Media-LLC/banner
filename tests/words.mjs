@@ -18,6 +18,8 @@ for (const file of readdirSync(views, { recursive: true }).filter((name) => name
     // $site->url is the default language's home. Only an address joined to it, for sharing, may use it.
     if (text.replace(/rtrim\(\$site->url/g, '').includes('$site->url'))
         found.push(`${file}: goes home with $site->url, not $language->home`);
+    if (text.includes('number_format('))
+        found.push(`${file}: writes a number the English way. Use Number::format with the locale`);
     text = text
         .replace(/\s:[\w-]+="[^"]*"/g, '')
         .replace(/@php\n[\s\S]*?@endphp/g, '')
@@ -51,6 +53,12 @@ const whole =
 if (process.argv.includes('--write')) writeFileSync(list, whole);
 else if (readFileSync(list, 'utf8').replaceAll('\r\n', '\n') !== whole)
     found.push('lang/en.json is out of step. Run: node tests/words.mjs --write');
+// A translation that loses a :place would lose a name or a number without a word.
+const places = (text) => (text.match(/:[a-z]+/g) ?? []).sort().join(' ');
+for (const file of readdirSync(new URL('./', list)).filter((name) => name.endsWith('.json')))
+    for (const [text, said] of Object.entries(JSON.parse(readFileSync(new URL(file, list), 'utf8'))))
+        if (places(text) !== places(said))
+            found.push(`lang/${file}: "${said}" doesn't have the places of "${text}"`);
 if (found.length) {
     console.error(found.join('\n'));
     process.exit(1);

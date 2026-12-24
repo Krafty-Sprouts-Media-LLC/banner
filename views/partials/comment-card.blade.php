@@ -1,4 +1,4 @@
-{{-- A comment, given $comment and $withReply: who and when first, then the words, then its actions line, core's place for Edit, with Reply in it while offered. Named for assistive technology by its writer and time. Its words are core's, escaped; the story's author is marked from the account. --}}
+{{-- A comment, given $comment and $withReply: who and when first, then the words, then its actions line, core's place for Edit, with Reply in it while offered, whose words core's script puts over the form. Named for assistive technology by its writer and time. Its words are core's, escaped; the story's author is marked from the account. --}}
 <article class="c-comment"@if ($comment->legacyId !== null) id="comment-{{ $comment->legacyId }}"@endif aria-labelledby="c-{{ $comment->id }}-by c-{{ $comment->id }}-at{{ $comment->pending ? ' c-'.$comment->id.'-state' : '' }}">
     @if ($comment->pending)
         <p class="c-state" id="c-{{ $comment->id }}-state"><strong>{{ __('Awaiting moderation.') }}</strong> {{ __('Only you can see it until a moderator approves it.') }}</p>
@@ -20,6 +20,6 @@
     <div class="teme-comment-body">{!! $comment->bodyHtml !!}</div>
     @if ($withReply && ! $comment->pending)
         @php($canReply = $comment->replyUrl !== null)
-        <p class="c-actions" data-teme-actions="{{ $comment->name }}"@unless ($canReply) hidden @endunless>@if ($canReply)<a class="c-reply" href="{{ $comment->replyUrl }}" rel="nofollow" data-teme-reply="{{ $comment->id }}"><span aria-hidden="true">{{ __('Reply') }}</span><span class="vh">{{ __('Reply to :name', ['name' => $comment->name]) }}</span></a>@endif</p>
+        <p class="c-actions" data-teme-actions="{{ $comment->name }}"@unless ($canReply) hidden @endunless>@if ($canReply)<a class="c-reply" href="{{ $comment->replyUrl }}" rel="nofollow" data-teme-reply="{{ $comment->id }}">{{ __('Reply to :name', ['name' => $comment->name]) }}</a>@endif</p>
     @endif
 </article>

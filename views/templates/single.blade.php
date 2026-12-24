@@ -37,7 +37,7 @@
                         @include('theme::partials.byline', ['page' => $page])
                         <div class="acts">
                             @if ($talk)
-                                <a class="jump" href="#comments">@include('theme::partials.icon', ['name' => 'comment', 'size' => 20])<span>{{ $page->comments->count === 0 ? __('Comment') : ($page->comments->count === 1 ? __('1 comment') : __(':count comments', ['count' => number_format($page->comments->count)])) }}</span></a>
+                                <a class="jump" href="#comments">@include('theme::partials.icon', ['name' => 'comment', 'size' => 20])<span>{{ $page->comments->count === 0 ? __('Comment') : ($page->comments->count === 1 ? __('1 comment') : __(':count comments', ['count' => \Illuminate\Support\Number::format($page->comments->count, locale: app()->getLocale())])) }}</span></a>
                             @endif
                             @if ($on('show_share'))
                                 @include('theme::partials.share', ['title' => $page->title, 'address' => $address])
