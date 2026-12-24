@@ -97,6 +97,27 @@ $app->booted(function ($app): void {
             $view->with('page', $copy($page, ['lead' => null, 'leadIsFeatured' => false, 'authors' => [$writer]]));
         });
     }
+    if (isset($_GET['fill']) || isset($_GET['one'])) {
+        $views->composer('theme::templates.archive', function ($view) use ($copy, $pictured): void {
+            $page = $view->getData()['page'];
+            if (isset($_GET['one'])) {
+                $view->with('page', $copy($page, ['items' => array_slice($page->items, 0, 1), 'total' => 1, 'pagination' => new App\Domain\Site\ViewModels\Pagination(1, 1, null, null)]));
+
+                return;
+            }
+            $term = fn (string $name) => new App\Domain\Site\ViewModels\TermLink($name, '/category/'.strtolower(strtr($name, ' ', '-')).'/', 'category');
+            $url = $page->subject->url;
+            $made = $page->subject->kind === 'term'
+                ? ['description' => 'A made-up line about this section, with “quotes” & an <b>angle</b>, for the readers who land here first.', 'parent' => $term('Animals'), 'children' => array_map($term, ['Dog breeds', 'Dog laws', 'Puppies', 'Training'])]
+                : ['description' => 'A made-up bio, about as long as a writer gives of themselves on a site like this one.', 'role' => 'Senior writer', 'coverage' => 'Laws and wildlife', 'links' => array_map(fn (array $l) => new App\Domain\Site\ViewModels\ProfileLink(...$l), [['My site', 'https://www.example.com/me'], ['X', 'https://x.com/example'], ['LinkedIn', 'https://www.linkedin.com/in/example'], ['Pinterest', 'https://www.pinterest.com/example']])];
+            $sorts = [['newest', 'Newest', $url], ['most-read', 'Most read', "$url?sort=most-read"], ['a-z', 'A to Z', "$url?sort=a-z"]];
+            $view->with('page', $copy($page, [
+                'subject' => $copy($page->subject, $made),
+                'items' => array_slice($pictured(), 0, 11),
+                'sorts' => ['current' => 'newest', 'options' => array_map(fn (array $s): array => ['key' => $s[0], 'label' => $s[1], 'url' => $s[2], 'current' => $s[0] === 'newest'], $sorts)],
+            ]));
+        });
+    }
     foreach (['few', 'none', 'posts'] as $case) {
         if (! isset($_GET[$case])) {
             continue;
@@ -162,7 +183,7 @@ $app->booted(function ($app): void {
             $made['front-last'] = $region($card('front-last', 'Example reptiles', 4).$card('front-last', 'Example mammals', 3));
         }
         $made['beside']['html'] .= $card('beside', 'Example picks', 3);
-        foreach (['ad-front' => null, 'ad-front-middle' => null, 'ad-front-latest' => null, 'ad-latest' => null, 'ad-top' => null, 'ad-beside' => null, 'ad-beside-stay' => 1101, 'ad-end' => null] as $slug => $min) {
+        foreach (['ad-list' => null, 'ad-front' => null, 'ad-front-middle' => null, 'ad-front-latest' => null, 'ad-latest' => null, 'ad-top' => null, 'ad-beside' => null, 'ad-beside-stay' => 1101, 'ad-end' => null] as $slug => $min) {
             $made[$slug] = $region('<span class="fake">'.$slug.'</span>', $min);
         }
         (fn () => $this->drawn = $made + $this->drawn)->call($app->make(App\Domain\Regions\Regions::class));

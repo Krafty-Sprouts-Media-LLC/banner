@@ -10,6 +10,9 @@ Being built in stages. So far:
 - Headlines sized by the length of their title, so long and short ones take about the same room.
 - The front page: the top story across the page, the next six, your own sections, a black band for a list such as most read, and the latest stories with page numbers.
 - Sections that arrange themselves by how many stories each one shows, from one to twelve.
+- Category, tag, date and writer pages: the name and what it is about, the first story across the page, then the rest as a list with page numbers. A writer has their picture, bio and links.
+- Search, with the words that matched marked, and a "page not found" that offers a search and the newest stories.
+- Links to change a list's order, where the site allows more than one.
 - The article page: its title on a band of colour, share buttons for Facebook, X and Pinterest with Copy link, a list of its headings that follows the reader, a line that shows how far they have read, about the writer, up to three related stories, and comments.
-- Places for whatever a site wants beside and after an article, and eight places for ads. An empty place takes no room.
+- Places for whatever a site wants beside and after an article, and nine places for ads. An empty place takes no room.
 - Settings for the publisher's name, a line about the site, the site's own colour, and for turning off sharing, the list of headings, the reading line and the writer's box.

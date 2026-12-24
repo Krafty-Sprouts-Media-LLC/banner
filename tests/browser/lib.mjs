@@ -16,7 +16,7 @@ export const php = process.env.PHP_BIN ?? (existsSync(herd) ? herd : 'php');
 // Real pages of balafama. The words after a ? are switches preview.php reads: fill puts made-up cards and ads in every
 // place, bare takes the menus away, edge gives the awkward cases, sections=N gives that many sections, counts=1,2 sets how
 // many stories each front page section has, few and none leave a site with three stories and with none, and posts makes it
-// a posts page.
+// a posts page. On a list, fill also gives it a parent, children, a description and choices of order.
 export const pages = {
     front: '/',
     article:
@@ -40,8 +40,23 @@ export const pages = {
     none: '/?none',
     noneFilled: '/?fill&none',
     posts: '/?posts',
-    // The sweep turns these two right to left.
+    category: '/category/dogs/',
+    category2: '/category/dogs/page/2/',
+    tag: '/tag/condition/',
+    tagEmpty: '/tag/festive/',
+    date: '/2020/03/',
+    writer: '/author/iamkingsleyf/',
+    writerOne: '/author/abdullahi/',
+    listFilled: '/category/dogs/?fill',
+    listOne: '/category/health/?one',
+    writerFilled: '/author/iamkingsleyf/?fill',
+    search: '/?s=fear',
+    searchNone: '/?s=zzqqxx%3Cb%3E',
+    searchBlank: '/?s=',
+    missing: '/no-such-page/',
+    // The sweep turns these right to left.
     rtlFront: '/?fill&turned',
+    rtlList: '/category/dogs/?fill&turned',
     rtl: '/the-15-most-popular-vegan-protein-sources/?turned',
 };
 const byAddress = Object.fromEntries(Object.entries(pages).map(([name, path]) => [path, name]));

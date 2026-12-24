@@ -3,9 +3,7 @@
 
 @section('main')
     <div class="wrap">
-        @unless ($isFront)
-            <h1 class="page-title">{{ __('Newest stories') }}</h1>
-        @endunless
+        <{{ $isFront ? 'h2' : 'h1' }} class="page-title">{{ __('Newest stories') }}</{{ $isFront ? 'h2' : 'h1' }}>
         <x-teme::items type="post" :limit="6" partial="partials.newest" />
     </div>
 @endsection

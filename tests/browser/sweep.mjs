@@ -96,6 +96,7 @@ function look(width) {
     const filled = new URLSearchParams(location.search).has('fill');
     if (bare && all('.bar nav a, .foot nav').length) out.push('menus drawn with none chosen');
     if (!filled && all('.ad').length) out.push('an empty ad place takes room');
+    if (filled && all('.ad-list').length > 1) out.push('the ad in a list is there twice');
     if (filled && all('.ad.ad-top, .ad.ad-end').length !== 2) out.push('the ad places are missing');
     if (width <= 1100 && all('.ad-beside-stay').some((e) => e.checkVisibility()))
         out.push('room kept for an ad that only computers get');
@@ -131,7 +132,7 @@ function look(width) {
         )
             out.push(`small target: ${e.textContent.trim().slice(0, 20) || e.getAttribute('aria-label')}`);
     // An article: its band, its text beside its sidebar, and what a story without a picture or a known writer shows.
-    if (document.body.innerText && location.pathname !== '/' && !location.pathname.startsWith('/page/')) {
+    if (document.body.innerText && document.querySelector('.story')) {
         const aPage = location.pathname === '/about/';
         const edge = location.search === '?edge';
         if (!shown('.story .band h1.hed').length) out.push('no headline on the band');
@@ -250,9 +251,7 @@ function look(width) {
                 if (p.previousElementSibling.getBoundingClientRect().top - above < 40)
                     out.push('a card touches what is above it');
             }
-            for (const e of all(
-                '.front-last .teme-region > .block .card.text:not(.mini) .words',
-            ))
+            for (const e of all('.front-last .teme-region > .block .card.text:not(.mini) .words'))
                 if (getComputedStyle(e).backgroundColor !== 'rgb(255, 255, 255)')
                     out.push('grey words on grey');
             if (!band || getComputedStyle(band).backgroundColor !== 'rgb(17, 19, 24)')
@@ -277,11 +276,105 @@ function look(width) {
                         `a gap of ${Math.round(edge.width - reach)}px ends ${grid.closest('.block')?.querySelector('h2')?.textContent ?? 'the row'}`,
                     );
             }
-    } else if (location.pathname === '/' || location.pathname.startsWith('/page/'))
+    } else if ((location.pathname === '/' && !ask.has('s')) || location.pathname.startsWith('/page/'))
         out.push('not the front page template');
-    if (location.pathname === '/' && !ask.has('few') && !ask.has('none') && shown('.card').length < 6)
+    if (/@(include|if|else|end|php|foreach)|\{\{|\$[a-z]+->/i.test(document.body.innerText))
+        out.push('the page shows its own code');
+    const elsewhere = /^\/($|page|category|tag|author|no-such|\d{4}\/)/;
+    if (!elsewhere.test(location.pathname) && !document.querySelector('.story')) out.push('not an article');
+    lists();
+    if (
+        location.pathname === '/' &&
+        !ask.has('s') &&
+        !ask.has('few') &&
+        !ask.has('none') &&
+        shown('.card').length < 6
+    )
         out.push(`${shown('.card').length} stories on the home page`);
     if (location.search === '?edge' && location.pathname === '/' && all('.card.text img').length)
         out.push('a story with no picture holds one');
     return out;
+
+    // Categories, tags, dates, writers, search and a missing page.
+    function lists() {
+        const path = location.pathname;
+        const list = /^\/(category|tag|author|\d{4})\//.test(path);
+        const want = list
+            ? '.list-page'
+            : ask.has('s')
+              ? '.search-page'
+              : path.startsWith('/no-such')
+                ? '.lost'
+                : null;
+        if (want === null) return;
+        const root = document.querySelector(want);
+        if (!root) return void out.push(`not drawn as ${want}`);
+        const own = all('.cover .hed a, .rows .hed a').map((a) => a.href);
+        if (new Set(own).size !== own.length) out.push('a story is drawn twice');
+        const later = path.includes('/page/');
+        const empty = path.includes('festive');
+        if (list) {
+            if (all('.cover').length !== (later || empty ? 0 : 1))
+                out.push(`${all('.cover').length} top stories`);
+            if (empty && !root.innerText.includes('Nothing here yet')) out.push('an empty list says nothing');
+            if (empty && all('.card').length !== 6) out.push('an empty list leads nowhere');
+            if (ask.has('one') && all('.rows, .toolbar').length) out.push('a list drawn for one story');
+            if (!empty && !ask.has('one') && !path.includes('abdullahi') && !all('.rows .card').length)
+                out.push('no list');
+            if (later && !/Page 2 of/.test(root.innerText)) out.push('no page number');
+            if (!empty && !/\d stor(y|ies)/.test(document.querySelector('.count')?.textContent ?? ''))
+                out.push('no count of stories');
+            const here = document.querySelector('.list-head h1').textContent.trim();
+            if (
+                path.startsWith('/category') &&
+                !filled &&
+                all('.rows .meta a').some((a) => a.textContent.trim() === here)
+            )
+                out.push('names the section on its own page');
+            if (
+                path.startsWith('/author') &&
+                !filled &&
+                all('.rows [rel=author], .cover [rel=author]').some((a) => a.textContent.trim() === here)
+            )
+                out.push('names the writer on their own page');
+        }
+        if (filled && list) {
+            if (all('.sorts a').length !== 3 || !document.querySelector('.sorts [aria-current]'))
+                out.push('no choices of order');
+            if (all('.ad-list').length !== 1 || !shown('.side .beside').length)
+                out.push('no ad in the list, or nothing beside it');
+            if (path.startsWith('/category') && all('.kinds a').length !== 6)
+                out.push(`${all('.kinds a').length} sections around it`);
+            if (path.startsWith('/category') && !root.innerText.includes('<b>angle</b>'))
+                out.push('the description lost its marks');
+            if (
+                path.startsWith('/author') &&
+                (all('.reach a').length !== 4 || all('.reach svg').length !== 4)
+            )
+                out.push('the writer’s links lack icons');
+            if (path.startsWith('/author') && !shown('.avatar').length) out.push('no picture or initials');
+            if (width === 1366) {
+                const gap =
+                    document.querySelector('.side').getBoundingClientRect().top -
+                    document.querySelector('.main').getBoundingClientRect().top;
+                if (Math.abs(gap) > 2) out.push('the sidebar isn’t beside the list');
+            }
+        }
+        if (list && !filled && all('.side').length) out.push('an empty sidebar');
+        if (ask.has('s')) {
+            const q = ask.get('s');
+            if (root.querySelector('input[name=s]').value !== q) out.push('the field forgot the words');
+            if (q === 'fear' && (!all('.rows mark').length || !/\d results/.test(root.innerText)))
+                out.push('no marked words, or no count');
+            if (q.startsWith('zz') && (!root.innerText.includes(`“${q}”`) || !all('.card').length))
+                out.push('an empty search offers nothing');
+            if (q === '' && all('.rows').length) out.push('results for nothing');
+        }
+        if (want === '.lost') {
+            if (Number.parseFloat(getComputedStyle(root.querySelector('h1')).fontSize) < 38)
+                out.push('a small headline');
+            if (all('.card').length !== 6) out.push(`${all('.card').length} stories offered`);
+            if (!root.querySelector('input[name=s]')) out.push('no search');
+        }
+    }
 }

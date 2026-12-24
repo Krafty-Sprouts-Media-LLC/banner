@@ -12,15 +12,11 @@
         @if ($pagination->current > 1)
             <p>{{ $pagination->total === null ? __('Page :page', ['page' => $pagination->current]) : __('Page :page of :total', ['page' => $pagination->current, 'total' => \Illuminate\Support\Number::format($pagination->total, locale: app()->getLocale())]) }}</p>
         @endif
+        @include('theme::partials.sorts', ['at' => 'banner-latest-h'])
     </header>
     <div class="with-rail">
         <div>
-            <div class="rows">
-                @foreach ($items as $item)
-                    @include('theme::partials.card', ['item' => $item, 'kind' => 'row', 'level' => $title !== null ? 2 : 3, 'author' => true, 'dek' => true])
-                    <x-teme::between-items :after="$loop->iteration" :last="$loop->last" />
-                @endforeach
-            </div>
+            @include('theme::partials.rows', ['level' => $title !== null ? 2 : 3])
             @include('theme::partials.pages', ['pagination' => $pagination])
         </div>
         @include('theme::partials.ad', ['region' => 'ad-latest'])

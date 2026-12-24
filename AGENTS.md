@@ -23,7 +23,6 @@ A magazine theme for Teme (`krafty-sprouts/banner`, code `banner`), designed for
 | `tests/` | The checks, below |
 | `../../Demo/banner/` | The approved design as working pages. Not in this repository: it holds a site's own articles |
 
-Some rules in `theme.css` wait for stage 3, the lists'.
 
 ## Rules
 
@@ -53,7 +52,7 @@ node tests/browser/run.mjs --saved sweep # one check, on the pages saved last ti
 node tests/browser/preview.mjs           # balafama wearing Banner, at http://127.0.0.1:8312/. Ctrl+C stops it
 ```
 
-The preview is read-only: it wears Banner, with made-up menus, in its own memory only. Add `?fill` for made-up cards, titles and ads in every place, `?fill&counts=1,2,6` for sections of those sizes, `?few` and `?none` for a new site, `?bare` for no menus, `?edge` for the awkward cases and `?sections=25` for that many sections. Balafama's own theme is never changed.
+The preview is read-only: it wears Banner, with made-up menus, in its own memory only. Add `?fill` for made-up cards, titles and ads in every place, `?fill&counts=1,2,6` for sections of those sizes, `?few` and `?none` for a new site, `?fill` or `?one` on a list, `?bare` for no menus, `?edge` for the awkward cases and `?sections=25` for that many sections. Balafama's own theme is never changed.
 
 And from `balafama/`: `TEME_THEME_PATHS=workshop/themes/banner php artisan teme:theme:check banner`.
 

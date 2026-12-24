@@ -15,8 +15,8 @@ The approved design is the working demo in `workshop/Demo/banner/`. Open `index.
 | 0 | The design, the name and this plan | Done, 24/12/2026 |
 | 1 | The frame of every page (header, section bar, phone menu, search, footer, top ad) and the article page with its sidebar, sharing and comments | Done, 24/12/2026 |
 | 2 | The front page: top story, top row, a block for each section, Latest with page numbers, the ad places | Done, 24/12/2026 |
-| 3 | Category, tag, date, writer and search pages, plain pages and "page not found" | Next |
-| 4 | The theme's settings, the reply and password pages, error pages, and every printed word ready for translation | |
+| 3 | Category, tag, date, writer and search pages, plain pages and "page not found" | Done, 24/12/2026 |
+| 4 | The theme's settings, the reply and password pages, error pages, and every printed word ready for translation | Next |
 | 5 | Checks on real content, screenshots and version 0.1.0 | |
 
 The detailed steps are in `docs/superpowers/plans/`.
@@ -73,9 +73,9 @@ Each place belongs to no ad network and takes no room while it is empty.
 | Front page, after the top stories | 970 × 90 | 300 × 250 |
 | Front page, between sections | 970 × 250 | 300 × 250 |
 | Front page, before Latest | 970 × 90 | 300 × 250 |
-| Beside Latest, staying in view | 300 × 600 | 300 × 250, under the list |
+| Beside Latest and every list, staying in view | 300 × 600 | 300 × 250, under the list |
 | In a category's list, after the fifth story | 728 × 90 | 300 × 250 |
-| Beside an article, twice | 300 × 250 | The first only, after the article |
+| Beside an article, twice, and beside a list, once | 300 × 250 | The first only, after the article or list |
 | Above the footer, every page | 970 × 250 | 300 × 250 |
 | Inside the article | Ad Placr's work, not the theme's | the same |
 
@@ -91,7 +91,7 @@ Checked against Teme 2.14.0 on 24/12/2026. What a theme is given hasn't changed 
 | The Writers page | A plugin can list the writers' names, but not their page, bio or picture ([#1404](https://github.com/temecms/teme/issues/1404)) | Leaves it out for now |
 | Story counts | Only for the list being shown ([#1405](https://github.com/temecms/teme/issues/1405)) | Drops the numbers elsewhere |
 | An opening sentence on every card | Only an excerpt a person wrote ([#1406](https://github.com/temecms/teme/issues/1406)). A plugin's own card can make one | Shows an excerpt when there is one. Every card also looks right with none |
-| Oldest first on a list | Newest, Most read and A to Z. More sorts are planned ([#790](https://github.com/temecms/teme/issues/790), [#1200](https://github.com/temecms/teme/issues/1200)) | Names the way a list is sorted when it isn't newest first. Stage 3 adds the choices to every list, the front page's too |
+| Oldest first on a list | Newest, Most read and A to Z. More sorts are planned ([#790](https://github.com/temecms/teme/issues/790), [#1200](https://github.com/temecms/teme/issues/1200)) | Shows the choices Teme gives over every list, the front page's too. The site allows them under Settings › Reading |
 | A Pinterest icon | Not named by Teme ([#1407](https://github.com/temecms/teme/issues/1407)) | Reads it from the link's address |
 | A fixed picture shape | No crop a theme can ask for | Crops with the stylesheet. The article page shows the picture whole |
 
@@ -113,6 +113,10 @@ Checked against Teme 2.14.0 on 24/12/2026. What a theme is given hasn't changed 
 - **"Also today" became "More stories".** The stories beside the top one aren't always from today, and pinned ones can be old.
 - **A section's layout follows how many stories its card shows:** one is wide, two or three stand in a row, four are a wide one over three small ones, five a large one beside four small ones, and more add rows of three.
 - **The front page's sections go in three places,** before the black band, after it, and last. The first of the last is the one on grey.
+- **A list's top story is its first one,** in the order Teme gives. The demo chose the first with a picture, which would break an A to Z list.
+- **Lists share their sidebar with articles:** one place for Most read and one for the first ad, and Latest's tall ad. The owner fills each once.
+- **A category shows the ones above and under it.** The demo had none to show.
+- **A writer's picture** comes from the stories they are credited on, since Teme doesn't give it to their page. With none, their initials show.
 - **Later pages have the list alone,** without the top story, the sections or their ads.
 
 ## Open

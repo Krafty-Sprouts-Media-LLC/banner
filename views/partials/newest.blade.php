@@ -1,6 +1,6 @@
-{{-- The newest stories as a grid of cards, given $items, for a page with no template of its own until stage 3 gives it one. --}}
+{{-- The newest stories as a grid of cards, given $items, for a page that has nothing of its own to show. --}}
 <div class="grid three">
     @foreach ($items as $item)
-        @include('theme::partials.card', ['item' => $item, 'level' => 2])
+        @include('theme::partials.card', ['item' => $item, 'level' => 3])
     @endforeach
 </div>

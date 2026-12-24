@@ -1,8 +1,9 @@
 {{--
-    A story as a card, given $item and optionally $kind, $level, $section, $author, $dek, $pictures and $size.
+    A story as a card, given $item and optionally $kind, $level, $section, $author, $dek, $snippet, $pictures and $size.
     $kind: top (picture above the words), mini (a small picture the title runs beside), wide (picture beside the words) or
     row (a story in a list). With no picture a top or wide card is a tinted block of words, and a row is tinted.
     $pictures turns the picture off, and $size is the picture's size on the page. $section shows the story's section, $author its writers, and $dek the excerpt, where someone wrote one.
+    $snippet, safe HTML from Teme's search, takes the excerpt's place.
 --}}
 @php
     $kind ??= 'top';
@@ -21,7 +22,9 @@
     @endunless
     <div class="words">
         @include('theme::partials.headline', ['title' => $item->title, 'url' => $item->url, 'level' => $level])
-        @if ($words !== '')
+        @if (trim((string) ($snippet ?? '')) !== '')
+            <p class="dek">{!! $snippet !!}</p>
+        @elseif ($words !== '')
             <p class="dek">{{ $words }}</p>
         @endif
         <p class="meta">@if (($section ?? true) && $item->kicker !== null)<a href="{{ $item->kicker->url }}">{{ $item->kicker->name }}</a>, @endif<time datetime="{{ $item->published->format(DATE_ATOM) }}">{{ $item->publishedText }}</time>@if (($author ?? false) && $item->authors !== []), @include('theme::partials.authors', ['authors' => $item->authors, 'inside' => true])@endif</p>
