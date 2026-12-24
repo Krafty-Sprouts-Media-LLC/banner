@@ -1,0 +1,12 @@
+{
+  "assets/css/theme.css": {
+    "file": "assets/theme-01ba4719.css",
+    "src": "assets/css/theme.css",
+    "isEntry": true
+  },
+  "assets/js/theme.js": {
+    "file": "assets/theme-01ba4719.js",
+    "src": "assets/js/theme.js",
+    "isEntry": true
+  }
+}

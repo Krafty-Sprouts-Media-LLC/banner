@@ -1,0 +1,66 @@
+{
+    "manifest": 1,
+    "code": "banner",
+    "name": "Banner",
+    "version": "0.1.0",
+    "description": "A bold magazine theme that sizes every headline by the length of its title, so long titles never break the page.",
+    "author": "Krafty Sprouts Media, LLC",
+    "author_url": "https://kraftysprouts.com",
+    "homepage": "https://github.com/Krafty-Sprouts-Media-LLC/banner",
+    "license": "MIT",
+    "requires": { "teme": ">=1.23.0 <2.0" },
+    "title_separator": "|",
+    "per_page": 11,
+    "breadcrumbs": true,
+    "layout": { "content": 760, "wide": 880, "full": null },
+    "images": {
+        "content": "(min-width: 69rem) 760px, 100vw",
+        "wide": "(min-width: 69rem) 880px, 100vw",
+        "feature": "(min-width: 69rem) 880px, 100vw",
+        "cover": "(min-width: 56rem) 820px, 100vw",
+        "card": "(min-width: 56rem) 400px, (min-width: 37.5rem) 50vw, 100vw",
+        "row": "(min-width: 37.5rem) 300px, 100vw",
+        "thumb": "148px",
+        "avatar": "128px",
+        "logo": "480px"
+    },
+    "tokens": {
+        "base": "#ffffff",
+        "contrast": "#111318",
+        "muted": "#4a4f5a",
+        "rule": "#c9cdd6",
+        "accent": "#ffd60a",
+        "on-accent": "#111318",
+        "font-heading": "'Sofia Sans Condensed', 'Arial Narrow', sans-serif",
+        "font-body": "'Sofia Sans', 'Segoe UI', system-ui, sans-serif",
+        "font-mono": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "custom_tokens": { "surface": "#eef0f3", "dark": "#111318" },
+    "navigations": {
+        "primary": "Section bar: your sections",
+        "network": "Publisher line: your sister sites",
+        "footer": "Footer: pages such as About and Contact",
+        "social": "Follow icons"
+    },
+    "regions": {
+        "beside": { "label": "Beside the article, such as most read", "max": 4 },
+        "after-content": { "label": "After the article", "max": 5 },
+        "ad-top": { "label": "Above the header, every page", "group": "Ad placements", "size": "970x90", "max": 3 },
+        "ad-beside": { "label": "Beside the article, first", "group": "Ad placements", "size": "300x250", "max": 3 },
+        "ad-beside-stay": { "label": "Beside the article, staying in view, computers only", "group": "Ad placements", "size": "300x250", "minWidth": 1101, "max": 3 },
+        "ad-end": { "label": "Above the footer, every page", "group": "Ad placements", "size": "970x250", "max": 3 }
+    },
+    "settings": [
+        { "key": "publisher", "type": "text", "label": "Publisher", "description": "Shown at the top as “A … publication”. The sites it opens are the menu in the Publisher line place. Leave it empty to show no publisher.", "fieldset": "site", "default": "" },
+        { "key": "about", "type": "textarea", "label": "A line about the site", "description": "Shown in the footer, under the site's name.", "fieldset": "site", "default": "" },
+        { "key": "use_brand_colour", "type": "boolean", "label": "Use the site's brand colour in place of yellow", "description": "The colour behind the top headline and the marks on links and buttons. Choose a light one: the words on it are nearly black.", "fieldset": "site", "default": false },
+        { "key": "show_share", "type": "boolean", "label": "Share buttons on articles", "fieldset": "content", "default": true },
+        { "key": "show_contents", "type": "boolean", "label": "A list of the article's headings beside it", "description": "Shown on wide screens, when an article has three or more main headings.", "fieldset": "content", "default": true },
+        { "key": "show_progress", "type": "boolean", "label": "A line that shows how far the reader has read", "fieldset": "content", "default": true },
+        { "key": "show_writer", "type": "boolean", "label": "About the writer, after the article", "fieldset": "content", "default": true }
+    ],
+    "assets": { "manifest": "public/build/manifest.json", "entries": ["assets/css/theme.css", "assets/js/theme.js"] },
+    "composers": [],
+    "cards": { "replaces": [] },
+    "speculation": true
+}
