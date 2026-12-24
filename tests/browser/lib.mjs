@@ -17,6 +17,7 @@ export const php = process.env.PHP_BIN ?? (existsSync(herd) ? herd : 'php');
 // place, bare takes the menus away, edge gives the awkward cases, sections=N gives that many sections, counts=1,2 sets how
 // many stories each front page section has, few and none leave a site with three stories and with none, and posts makes it
 // a posts page. On a list, fill also gives it a parent, children, a description and choices of order.
+// off turns every setting the other way, with a logo and a brand colour, and long makes every text of Banner's 40% longer.
 export const pages = {
     front: '/',
     article:
@@ -55,8 +56,27 @@ export const pages = {
     searchKind: '/?s=dishabiliophobia&section=page',
     searchBlank: '/?s=',
     missing: '/no-such-page/',
+    reply: '/_teme/comment/01erd614b8000000nfce30stj5/reply',
+    refused: '/_teme/comments/pending?show=refused',
+    waiting: '/_teme/comments/pending?show=waiting',
+    older: '/_teme/comments/pending?show=older',
+    locked: '/_teme/comments/pending?show=locked',
+    wrong: '/_teme/comments/pending?show=wrong',
+    broken: '/_teme/comments/pending?show=broken',
+    busy: '/_teme/comments/pending?show=busy',
+    off: '/the-15-most-popular-vegan-protein-sources/?off',
+    longFront: '/?fill&long',
+    longArticle: '/the-15-most-popular-vegan-protein-sources/?fill&long',
+    longComments: '/gotv-error-codes/?long',
+    longList: '/category/dogs/?fill&long',
+    longSearch: '/?s=fear&long',
+    longNone: '/?s=zzqqxx&long',
+    longLost: '/no-such-page/?long',
+    longOlder: '/_teme/comments/pending?show=older&long',
+    longBusy: '/_teme/comments/pending?show=busy&long',
     // The sweep turns these right to left.
     rtlFront: '/?fill&turned',
+    rtlReply: '/_teme/comments/pending?show=refused&turned',
     rtlList: '/category/dogs/?fill&turned',
     rtl: '/the-15-most-popular-vegan-protein-sources/?turned',
 };

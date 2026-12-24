@@ -20,6 +20,6 @@
     <div class="teme-comment-body">{!! $comment->bodyHtml !!}</div>
     @if ($withReply && ! $comment->pending)
         @php($canReply = $comment->replyUrl !== null)
-        <p class="c-actions" data-teme-actions="{{ $comment->name }}"@unless ($canReply) hidden @endunless>@if ($canReply)<a class="c-reply" href="{{ $comment->replyUrl }}" rel="nofollow" data-teme-reply="{{ $comment->id }}">{{ __('Reply') }}<span class="vh"> {{ __('to :name', ['name' => $comment->name]) }}</span></a>@endif</p>
+        <p class="c-actions" data-teme-actions="{{ $comment->name }}"@unless ($canReply) hidden @endunless>@if ($canReply)<a class="c-reply" href="{{ $comment->replyUrl }}" rel="nofollow" data-teme-reply="{{ $comment->id }}"><span aria-hidden="true">{{ __('Reply') }}</span><span class="vh">{{ __('Reply to :name', ['name' => $comment->name]) }}</span></a>@endif</p>
     @endif
 </article>

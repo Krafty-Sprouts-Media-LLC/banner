@@ -96,7 +96,7 @@
             @endif
         </div>
     </article>
-    @if ($page->related !== [])
+    @if ($page->related !== [] && $on('show_related'))
         <div class="wrap">
             <section class="block" aria-labelledby="banner-next-h">
                 <header><h2 id="banner-next-h">{{ __('Read next') }}</h2></header>

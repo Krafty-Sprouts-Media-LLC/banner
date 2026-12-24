@@ -35,7 +35,7 @@
                 <header>
                     <h2 id="{{ $id }}">@if ($home !== null)<a href="{{ $home->url }}">{{ $heading }}</a>@else{{ $heading }}@endif</h2>
                     @if ($home !== null)
-                        <p><a href="{{ $home->url }}">{{ __('All stories') }}<span class="vh"> {{ __('in :name', ['name' => $heading]) }}</span></a></p>
+                        <p><a href="{{ $home->url }}"><span aria-hidden="true">{{ __('All stories') }}</span><span class="vh">{{ __('All stories in :name', ['name' => $heading]) }}</span></a></p>
                     @endif
                 </header>
             @endif

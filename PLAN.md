@@ -16,8 +16,8 @@ The approved design is the working demo in `workshop/Demo/banner/`. Open `index.
 | 1 | The frame of every page (header, section bar, phone menu, search, footer, top ad) and the article page with its sidebar, sharing and comments | Done, 24/12/2026 |
 | 2 | The front page: top story, top row, a block for each section, Latest with page numbers, the ad places | Done, 24/12/2026 |
 | 3 | Category, tag, date, writer and search pages, plain pages and "page not found" | Done, 24/12/2026 |
-| 4 | The theme's settings, the reply and password pages, error pages, and every printed word ready for translation | Next |
-| 5 | Checks on real content, screenshots and version 0.1.0 | |
+| 4 | The theme's settings, the reply and password pages, error pages, and every printed word ready for translation | Done, 24/12/2026 |
+| 5 | Checks on real content, screenshots and version 0.1.0 | Next |
 
 The detailed steps are in `docs/superpowers/plans/`.
 
@@ -118,6 +118,10 @@ Checked against Teme 2.14.0 on 24/12/2026. What a theme is given hasn't changed 
 - **A category shows the ones above and under it.** The demo had none to show.
 - **A writer's picture** comes from the stories they are credited on, since Teme doesn't give it to their page. With none, their initials show.
 - **Later pages have the list alone,** without the top story, the sections or their ads.
+
+- **Replies, passwords and errors** weren't in the demo. They take the article's band and the comment form's look, and their words are Teme's own.
+- **Two settings were added:** Read next can be turned off, and the site's name can stand beside a logo that is only a mark.
+- **Every text is a whole phrase,** listed in `lang/en.json` for translators. No translation ships yet.
 
 ## Open
 

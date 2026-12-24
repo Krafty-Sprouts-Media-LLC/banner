@@ -20,13 +20,13 @@
         <nav class="pages" aria-label="{{ __('Pages of comments') }}">
             <ol>
                 @if ($comments->pagination->previous !== null)
-                    <li><a href="{{ $comments->pagination->previous }}" rel="prev">{{ __('Older') }}<span class="vh"> {{ __('comments') }}</span></a></li>
+                    <li><a class="turn" href="{{ $comments->pagination->previous }}" rel="prev">{{ __('Older comments') }}</a></li>
                 @endif
                 @foreach ($comments->pagination->pages() as $link)
-                    <li>@if ($link['number'] === null)<span class="gap" aria-hidden="true">…</span>@elseif ($link['current'])<span aria-current="page"><span class="vh">{{ __('Page') }} </span>{{ $link['number'] }}</span>@else<a href="{{ $link['url'] }}"><span class="vh">{{ __('Page') }} </span>{{ $link['number'] }}</a>@endif</li>
+                    <li>@if ($link['number'] === null)<span class="gap" aria-hidden="true">…</span>@elseif ($link['current'])<span aria-current="page"><span class="vh">{{ __('Page :page', ['page' => $link['number']]) }}</span><span aria-hidden="true">{{ $link['number'] }}</span></span>@else<a href="{{ $link['url'] }}"><span class="vh">{{ __('Page :page', ['page' => $link['number']]) }}</span><span aria-hidden="true">{{ $link['number'] }}</span></a>@endif</li>
                 @endforeach
                 @if ($comments->pagination->next !== null)
-                    <li><a href="{{ $comments->pagination->next }}" rel="next">{{ __('Newer') }}<span class="vh"> {{ __('comments') }}</span></a></li>
+                    <li><a class="turn" href="{{ $comments->pagination->next }}" rel="next">{{ __('Newer comments') }}</a></li>
                 @endif
             </ol>
         </nav>

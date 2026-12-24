@@ -3,7 +3,7 @@
     @if ($comment->removed)
         <div class="c-comment c-removed"@if ($comment->legacyId !== null) id="comment-{{ $comment->legacyId }}"@endif><span class="c-avatar is-empty" aria-hidden="true"></span><p>{{ __('This comment was removed.') }}</p></div>
     @elseif ($comment->kind !== 'comment')
-        <p class="c-comment c-ping"@if ($comment->legacyId !== null) id="comment-{{ $comment->legacyId }}"@endif><span>{{ __('Linked from') }} <a href="{{ $comment->url }}" rel="ugc nofollow">{{ $comment->name }}</a></span><time datetime="{{ $comment->iso }}">{{ $comment->dateText }}</time></p>
+        <p class="c-comment c-ping"@if ($comment->legacyId !== null) id="comment-{{ $comment->legacyId }}"@endif><span>{!! strtr(e(__('Linked from :name')), [':name' => '<a href="'.e($comment->url).'" rel="ugc nofollow">'.e($comment->name).'</a>']) !!}</span><time datetime="{{ $comment->iso }}">{{ $comment->dateText }}</time></p>
     @else
         @include('theme::partials.comment-card', ['comment' => $comment, 'withReply' => true])
     @endif

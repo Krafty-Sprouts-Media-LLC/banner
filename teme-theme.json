@@ -75,11 +75,13 @@
     "settings": [
         { "key": "publisher", "type": "text", "label": "Publisher", "description": "Shown at the top as “A … publication”. The sites it opens are the menu in the Publisher line place. Leave it empty to show no publisher.", "fieldset": "site", "default": "" },
         { "key": "about", "type": "textarea", "label": "A line about the site", "description": "Shown in the footer, under the site's name.", "fieldset": "site", "default": "" },
+        { "key": "show_name_with_logo", "type": "boolean", "label": "Show the site's name beside the logo", "description": "For a logo that is only a mark. With no logo the name always shows.", "fieldset": "site", "default": false },
         { "key": "use_brand_colour", "type": "boolean", "label": "Use the site's brand colour in place of yellow", "description": "The colour behind the top headline and the marks on links and buttons. Teme turns the words on it black or white, whichever is easier to read.", "fieldset": "site", "default": false },
         { "key": "show_share", "type": "boolean", "label": "Share buttons on articles", "fieldset": "content", "default": true },
         { "key": "show_contents", "type": "boolean", "label": "A list of the article's headings beside it", "description": "Shown on wide screens, when an article has three or more main headings.", "fieldset": "content", "default": true },
         { "key": "show_progress", "type": "boolean", "label": "A line that shows how far the reader has read", "fieldset": "content", "default": true },
-        { "key": "show_writer", "type": "boolean", "label": "About the writer, after the article", "fieldset": "content", "default": true }
+        { "key": "show_writer", "type": "boolean", "label": "About the writer, after the article", "fieldset": "content", "default": true },
+        { "key": "show_related", "type": "boolean", "label": "Read next, after the article", "description": "Up to three stories that share its sections or tags.", "fieldset": "content", "default": true }
     ],
     "assets": { "manifest": "public/build/manifest.json", "entries": ["assets/css/theme.css", "assets/js/theme.js"] },
     "composers": [],

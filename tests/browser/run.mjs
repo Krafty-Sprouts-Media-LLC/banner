@@ -71,7 +71,7 @@ try {
     if (wanted.length) {
         const from = Date.now();
         const save = async (p, name, path) => {
-            const due = name.startsWith('missing') ? 404 : 200;
+            const due = path.startsWith('/no-such') ? 404 : 200;
             const ask = () => fetch(at(p) + path, { signal: AbortSignal.timeout(200_000) });
             let answer = await ask();
             // Once more: a busy computer can run a page past PHP's time limit.

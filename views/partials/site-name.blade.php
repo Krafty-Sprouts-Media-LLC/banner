@@ -1,2 +1,3 @@
-{{-- The site's logo or its name, as a link home. --n is the name's length, which sizes it to stay on one line. --}}
-<a href="{{ $language->home }}" style="--n:{{ max(6, mb_strlen($site->name)) }}">@if ($site->logo !== null)<x-teme::image :id="$site->logo->id" context="logo" :alt="$site->logo->alt" />@else{{ $site->name }}@endif</a>
+{{-- The site's logo or its name, or both when the owner asks for it, as a link home. --n is the name's length, which sizes it to stay on one line. --}}
+@php($both = $site->logo !== null && ($themeSettings['show_name_with_logo'] ?? false))
+<a href="{{ $language->home }}"@if ($both) class="both"@endif style="--n:{{ max(6, mb_strlen($site->name) + ($both ? 4 : 0)) }}">@if ($site->logo !== null)<x-teme::image :id="$site->logo->id" context="logo" :alt="$both ? '' : $site->logo->alt" :decorative="$both" />@endif @if ($both)<span>{{ $site->name }}</span>@elseif ($site->logo === null){{ $site->name }}@endif</a>

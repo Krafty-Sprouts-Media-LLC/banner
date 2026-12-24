@@ -1,8 +1,13 @@
 // Every page Banner draws, at three widths: what must hold wherever a reader lands.
-import { browser, pages, report, site } from './lib.mjs';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { browser, pages, report, site, theme } from './lib.mjs';
 
 const chrome = await browser();
 const { ok, finish } = report();
+const words = Object.keys(JSON.parse(readFileSync(join(theme, 'lang/en.json'), 'utf8'))).filter(
+    (text) => !/:[a-z]/.test(text),
+);
 const asked = new Set();
 const waiting = Object.entries(pages);
 // Three tabs share the pages between them.
@@ -18,7 +23,7 @@ await Promise.all(
             for (const width of [375, 768, 1366]) {
                 await page.setViewportSize({ width, height: 800 });
                 await page.waitForTimeout(80);
-                const problems = await page.evaluate(look, width);
+                const problems = await page.evaluate(look, [width, words]);
                 ok(`${name} at ${width}`, problems.length === 0, problems);
             }
         }
@@ -42,7 +47,7 @@ ok('page 2 repeats nothing from page 1', first.length > 6 && again.length === 0,
 await chrome.close();
 finish(chrome.errors);
 
-function look(width) {
+function look([width, words]) {
     const out = [];
     const all = (q) => [...document.querySelectorAll(q)];
     const root = document.documentElement;
@@ -86,7 +91,7 @@ function look(width) {
         if (hed.scrollWidth > hed.clientWidth + 1) out.push(`runs out of its card: ${words.slice(0, 30)}`);
     }
     // The frame: header, bar, footer and places for ads.
-    for (const q of ['.head .name', '.bar-name', '.foot .name'])
+    for (const q of location.search === '?off' ? [] : ['.head .name', '.bar-name', '.foot .name'])
         for (const e of shown(q)) if (lines(e) !== 1) out.push(`${q} is on ${lines(e)} lines`);
     if (!shown('.bar').length) out.push('no bar');
     if (!shown('.foot').length) out.push('no footer');
@@ -123,7 +128,7 @@ function look(width) {
             out.push('the footer name runs into the sections');
     }
     const inWords =
-        '.hed, .t-plain, .prose, .meta, .pic, .byline, .who, .said, .c-head, .ad-space, .beside, .publisher ul, form p, .crumb, .extra';
+        '.hed, .t-plain, .stand, .prose, .meta, .pic, .byline, .who, .said, .c-head, .ad-space, .beside, .publisher ul, form p, .crumb, .extra';
     for (const e of shown('a, button, summary'))
         if (
             !e.closest(inWords) &&
@@ -143,14 +148,19 @@ function look(width) {
         if (aPage && all('.byline, .writer, .side, .share-list').length)
             out.push('a plain page dressed as a story');
         if (!aPage && !shown('.byline').length) out.push('no byline');
-        if (!aPage && !all('.share-list a[href^="https://www.facebook.com/sharer/sharer.php?u=http"]').length)
+        if (
+            !aPage &&
+            location.search !== '?off' &&
+            !all('.share-list a[href^="https://www.facebook.com/sharer/sharer.php?u=http"]').length
+        )
             out.push('no Facebook share link');
         if (edge && all('.hero').length) out.push('a story with no picture has a place for one');
-        if (edge && all('.byline .by a, .writer h2 a').length) out.push('a writer with no page is linked');
+        if (edge && all('.byline [rel=author], .writer h2 a').length)
+            out.push('a writer with no page is linked');
         if (edge && document.querySelector('.writer .avatar')?.textContent.trim() !== 'AL')
             out.push('no initials for the writer');
         const headings = all('.prose h2').length;
-        if (!aPage && headings >= 3 && all('.contents a').length !== headings)
+        if (!aPage && location.search !== '?off' && headings >= 3 && all('.contents a').length !== headings)
             out.push(`${all('.contents a').length} in the contents list for ${headings} headings`);
         if (filled && !shown('.side .beside').length) out.push('nothing beside the article');
         if (filled && all('.beside .block').length) out.push('a front page section beside an article');
@@ -281,9 +291,10 @@ function look(width) {
         out.push('not the front page template');
     if (/@(include|if|else|end|php|foreach)|\{\{|\$[a-z]+->/i.test(document.body.innerText))
         out.push('the page shows its own code');
-    const elsewhere = /^\/($|page|category|tag|author|no-such|\d{4}\/)/;
+    const elsewhere = /^\/($|page|_teme|category|tag|author|no-such|\d{4}\/)/;
     if (!elsewhere.test(location.pathname) && !document.querySelector('.story')) out.push('not an article');
     lists();
+    last();
     if (
         location.pathname === '/' &&
         !ask.has('s') &&
@@ -391,6 +402,86 @@ function look(width) {
                 out.push('a small headline');
             if (all('.card').length !== 6) out.push(`${all('.card').length} stories offered`);
             if (!root.querySelector('input[name=s]')) out.push('no search');
+        }
+    }
+
+    // Replies, older comments, passwords and errors; every setting switched; and every text of Banner's marked and longer.
+    function last() {
+        const show = ask.get('show') ?? (location.pathname.endsWith('/reply') ? 'reply' : null);
+        const see = (q) => shown(q).length > 0;
+        if (show !== null) {
+            const h1 = document.querySelector('main h1');
+            if (!h1 || Number.parseFloat(getComputedStyle(h1).fontSize) < 26) out.push('no headline of ours');
+            if (['reply', 'refused', 'waiting', 'locked', 'wrong'].includes(show) && h1?.id !== 'page-h')
+                out.push('core can’t find the page’s heading');
+            if (['locked', 'wrong'].includes(show)) {
+                const field = document.querySelector('form[action="/_teme/unlock"] input[type=password]');
+                if (!field || field.getBoundingClientRect().height < 44)
+                    out.push('no field for the password');
+                if (
+                    show === 'wrong' &&
+                    getComputedStyle(document.querySelector('#teme-password-error')).color !==
+                        'rgb(179, 18, 47)'
+                )
+                    out.push('the refusal doesn’t stand out');
+            }
+            if (['reply', 'refused'].includes(show) && (!see('form[data-teme-form]') || !see('.c-comment')))
+                out.push('no form, or not the comment it answers');
+            if (show === 'refused' && all('[aria-invalid=true]').length < 3)
+                out.push('the mistakes aren’t marked');
+            if (show === 'refused')
+                for (const e of shown('.teme-error'))
+                    if (getComputedStyle(e).color !== 'rgb(179, 18, 47)')
+                        out.push('a mistake in plain words');
+            for (const e of shown('[aria-invalid=true]'))
+                if (getComputedStyle(e).borderTopColor !== 'rgb(179, 18, 47)')
+                    out.push('a refused field looks like any other');
+            if (
+                show === 'waiting' &&
+                (!see('.teme-comment-body') || !see('textarea[readonly]') || all('.c-next a').length !== 2)
+            )
+                out.push('the reader’s words, or the way on, are missing');
+            if (
+                show === 'older' &&
+                (!see('main a[href]') ||
+                    !document.querySelector('main').innerText.includes('Read the story') ||
+                    !document.querySelector('main').innerText.includes('Page 2 of 3'))
+            )
+                out.push('no way back to the story');
+            if (['broken', 'busy'].includes(show) && !see('.lost .button'))
+                out.push('no way on from an error');
+        }
+        if (ask.has('off')) {
+            for (const q of ['.share-list', '.contents', '.progress', '.writer', '#banner-next-h'])
+                if (all(q).length) out.push(`${q} is there though it is off`);
+            const band = getComputedStyle(document.querySelector('.band'));
+            if (band.backgroundColor !== 'rgb(27, 42, 107)' || band.color !== 'rgb(255, 255, 255)')
+                out.push(`the brand colour is ${band.backgroundColor} with ${band.color}`);
+            for (const q of [width < 900 ? '.bar-name' : '.head .name', '.foot .name']) {
+                const name = document.querySelector(q);
+                if (!name.querySelector('img') || !/balafama/i.test(name.innerText))
+                    out.push(`${q} lacks the logo or the name`);
+            }
+        }
+        if (ask.has('long')) {
+            const missed = new Set();
+            const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+            for (let node = walk.nextNode(); node; node = walk.nextNode())
+                if (
+                    words.includes(node.data.trim()) &&
+                    !node.parentElement.closest('script, style, .prose, .kinds a:not(:first-child)')
+                )
+                    missed.add(node.data.trim());
+            for (const e of all('[aria-label], [placeholder]'))
+                for (const said of [e.getAttribute('aria-label'), e.getAttribute('placeholder')])
+                    if (words.includes(said)) missed.add(said);
+            if (missed.size) out.push(`not translated: ${[...missed].join(' | ')}`);
+            if (!document.body.innerText.includes('⟦')) out.push('nothing is translated');
+            for (const e of shown(
+                '.button, .kinds a, .sorts a, .pages a, .block header a, .share-list a, .share-list button, .find button',
+            ))
+                if (e.scrollWidth > e.clientWidth + 1)
+                    out.push(`a longer text doesn’t fit: ${e.textContent.trim().slice(0, 30)}`);
         }
     }
 }

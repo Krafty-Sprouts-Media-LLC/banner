@@ -97,6 +97,52 @@ $app->booted(function ($app): void {
             $view->with('page', $copy($page, ['lead' => null, 'leadIsFeatured' => false, 'authors' => [$writer]]));
         });
     }
+    // Pages balafama can't show on its own, drawn at the address core's script asks for waiting comments.
+    if (isset($_GET['show'])) {
+        $router = $app['router'];
+        $router->getRoutes()->refreshNameLookups();
+        $pending = $router->getRoutes()->getByName('teme.comments.pending');
+        $show = function (Illuminate\Http\Request $request) use ($app, $copy): object {
+            $draw = function (string $kind, object $view, ?int $code = null) use ($request): object {
+                App\Http\Site\PublicPage::start($request);
+
+                return App\Http\Site\PublicPage::render($code === null ? new App\Domain\Themes\ViewIntent($kind) : new App\Domain\Themes\ViewIntent($kind, code: $code), $view);
+            };
+            $locked = new App\Domain\Site\ViewModels\ProtectedView('Example Notes for the People Who Subscribe, but Not Yet for Anyone Else', 'post', '/');
+            $reply = fn () => $app->make(App\Domain\Site\RespondViews::class)->reply('01erd614b8000000nfce30stj5');
+            $errors = array_map(fn (string $f): array => ['field' => $f, 'message' => "A made-up message about the $f", 'target' => "c-$f"], ['text', 'name', 'email', 'url']);
+
+            return match ($_GET['show']) {
+                'locked' => $draw('protected', $locked),
+                'wrong' => $draw('protected', $locked->withError('That isn’t the password. Check it, then try again.')),
+                'broken' => $draw('error', new App\Domain\Site\ViewModels\ErrorView(500), 500),
+                'busy' => $draw('error', new App\Domain\Site\ViewModels\ErrorView(429), 429),
+                'refused' => $draw('respond', $copy($reply(), ['hint' => 'A made-up hint about where this goes.', 'form' => $copy($reply()->form, ['errors' => $errors, 'values' => ['text' => 'My words are kept.', 'name' => 'Sample reader', 'email' => 'name']])])),
+                'waiting' => $draw('respond', $copy($reply(), ['heading' => 'Your comment is waiting', 'lead' => ['A made-up line from <strong>Teme</strong>.'], 'context' => null, 'form' => null, 'echoHtml' => '<p>What the reader wrote.</p>', 'keep' => 'What the reader wrote.', 'links' => [['href' => '/', 'text' => 'Back to the story'], ['href' => '/about/', 'text' => 'How comments work']]])),
+                'older' => (function () use ($app, $draw, $copy): object {
+                    $id = Illuminate\Support\Facades\DB::table('comment_stats')->orderByDesc('approved_count')->value('content_id');
+                    $view = $app->make(App\Domain\Site\CommentViews::class)->page(App\Domain\Contents\Models\Content::findOrFail($id), 1, '/a-story/');
+
+                    return $draw('comments', $copy($view, ['comments' => $copy($view->comments, ['current' => 2, 'total' => 3, 'items' => array_slice($view->comments->items, 0, 3), 'pagination' => new App\Domain\Site\ViewModels\Pagination(2, 3, '/a-story/#comments', '/a-story/comments/page/3/')])]));
+                })(),
+            };
+        };
+        $pending->setAction(['uses' => $show] + array_diff_key($pending->getAction(), ['controller' => true]));
+    }
+    // Settings as an owner could have them, put in what this request remembers of them and never in the store behind it.
+    if (isset($_GET['off'])) {
+        $memo = Illuminate\Support\Facades\Cache::memo()->getStore();
+        $settings = $app->make(App\Domain\Settings\SettingsRepository::class);
+        $logo = Illuminate\Support\Facades\DB::table('media')->where('kind', 'image')->whereNull('deleted_at')->where('width', '>', Illuminate\Support\Facades\DB::raw('height * 2'))->orderBy('id')->value('id');
+        foreach (['theme.banner' => ['use_brand_colour' => true, 'show_name_with_logo' => true, 'show_share' => false, 'show_contents' => false, 'show_progress' => false, 'show_writer' => false, 'show_related' => false], 'design' => ['brand' => '#1b2a6b', 'site_logo' => $logo]] as $group => $new) {
+            $settings->group($group);
+            $key = App\Domain\Settings\SettingsRepository::cacheKey($group);
+            (function () use ($key, $new): void {
+                $at = $this->prefix($key);
+                $this->cache[$at] = $new + (array) ($this->cache[$at] ?? []);
+            })->call($memo);
+        }
+    }
     if (isset($_GET['fill']) || isset($_GET['one'])) {
         $views->composer('theme::templates.archive', function ($view) use ($copy, $pictured): void {
             $page = $view->getData()['page'];
@@ -141,6 +187,18 @@ $app->booted(function ($app): void {
         });
     }
     $views->creator('theme::*', function () use ($app, $copy, $pictured): void {
+        // Every text of Banner's, marked and 40% longer.
+        static $long = false;
+        if (isset($_GET['long']) && ! $long) {
+            $long = true;
+            $words = $app->make('translator');
+            $words->get('A text to make it read its files');
+            $made = [];
+            foreach (array_keys((array) json_decode((string) file_get_contents(dirname(__DIR__, 2).'/lang/en.json'), true)) as $text) {
+                $made[$text] = '⟦'.$text.' '.trim(chunk_split(str_repeat('ō', 0).str_repeat('o', max(2, (int) ceil(mb_strlen($text) * .4))), 7, ' ')).'⟧';
+            }
+            (fn () => $this->loaded['*']['*'][$words->getLocale()] = $made + ($this->loaded['*']['*'][$words->getLocale()] ?? []))->call($words);
+        }
         if (isset($_GET['bare'])) {
             return;
         }

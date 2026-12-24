@@ -13,7 +13,7 @@ It was designed for [Animal of Things](https://animalofthings.com/), by [Krafty 
 - **Articles and plain pages,** with sharing, a list of headings, the writer, related stories and comments.
 - **Lists:** categories, tags, dates and writers, with links to change their order when Settings › Reading allows more than one.
 - **Search and "page not found".**
-- **The reply, password and error pages** are still Teme's own, until their stage is built.
+- **Replies, older comments, passwords and errors.**
 
 ## Set it up
 
@@ -21,6 +21,10 @@ It was designed for [Animal of Things](https://animalofthings.com/), by [Krafty 
 2. Under **Settings › Design**, add the publisher's name and a line about the site, and turn off what you don't want on articles.
 3. Under **Content › Regions**, build the front page. Add a **Featured posts** card for each section to *Front page: your first sections*, *sections after the black band* or *your last sections*. Give it the section's name as its heading, choose its category, and say how many stories it shows. Three, four and five each look different. The black band takes one card, such as a plugin's Most read or stories you choose.
 4. In the same place, fill *Beside articles and lists* and *After the article*, and the nine *Ad placements*. A numbered list beside the article, such as a plugin's Most read, is drawn in Banner's style.
+
+## Translate it
+
+Banner is in English. To word it in another language, copy `lang/en.json` to a file named for the language, such as `lang/fr.json` or `lang/pt_BR.json`, and translate the right-hand side of each line. Keep the words that start with a colon, such as `:name`: Teme puts names and numbers there, and they can go anywhere in the sentence. A text you leave out shows in Teme's own translation when it has one, and in English when it hasn't.
 
 ## Licence
 

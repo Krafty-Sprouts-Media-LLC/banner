@@ -325,6 +325,7 @@
         padding-block: 40px 152px;
     }
     .cover .hed,
+    .answer .hed,
     .story .hed {
         --scale: 0.78;
         --min: 1.625rem;
@@ -884,6 +885,7 @@
             padding-block: 24px 28px;
         }
         .cover .hed,
+        .answer .hed,
         .story .hed {
             --scale: 1.02;
             line-height: 1.02;
@@ -2902,7 +2904,7 @@
         margin-bottom: 16px;
         font: 900 2rem/1 var(--head);
     }
-    .teme-comment-form {
+    :is(.teme-comment-form, .teme-password-form) {
         display: grid;
         gap: 20px;
     }
@@ -2917,10 +2919,11 @@
     .teme-remember {
         grid-column: 1 / -1;
     }
-    .teme-comment-form label {
+    :is(.teme-comment-form, .teme-password-form, .teme-field) label {
         font-weight: 700;
     }
-    .teme-comment-form :is(input:not([type='checkbox'], [type='hidden']), textarea) {
+    :is(.teme-comment-form, .teme-password-form, .teme-field)
+        :is(input:not([type='checkbox'], [type='hidden']), textarea) {
         display: block;
         width: 100%;
         max-width: none;
@@ -2932,7 +2935,7 @@
         background: var(--white);
         font: 400 1.0625rem/1.45 var(--ui);
     }
-    .teme-comment-form [aria-invalid='true'] {
+    :is(.teme-comment-form, .teme-password-form) :is(input, textarea)[aria-invalid='true'] {
         border-color: var(--wrong);
     }
     .teme-comment-form [type='checkbox'] {
@@ -3368,7 +3371,7 @@
             min-height: 250px;
         }
     }
-    .lost h1.hed {
+    .lost h1 {
         font: 900 clamp(2.5rem, 6vw, 4.75rem) / 0.98 var(--head);
     }
     .search-page .list-head .wrap {
@@ -3377,5 +3380,91 @@
     .nothing + .block,
     .wrap:has(> .nothing) + .wrap .block {
         margin-top: 0;
+    }
+    /* Replies, older comments, passwords and errors. */
+    .answer .band .wrap {
+        padding-block: 40px 44px;
+    }
+    .answer .band .stand {
+        max-width: 46em;
+        margin-top: 14px;
+    }
+    .answer .band .stand a {
+        text-decoration: underline;
+        text-underline-offset: 0.18em;
+    }
+    .way-on {
+        margin-top: 24px;
+    }
+    .band .button {
+        background: var(--dark);
+        color: var(--white);
+    }
+    .band .button:hover {
+        background: var(--white);
+        color: var(--text);
+    }
+    .narrow {
+        --inside: 760px;
+        margin-top: 40px;
+    }
+    .narrow > * {
+        max-width: var(--inside);
+    }
+    .narrow > .comments {
+        margin-top: 0;
+    }
+    .c-context {
+        padding: 4px 24px;
+        background: var(--surface);
+    }
+    .c-context h2 {
+        margin-block: 18px 10px;
+        font: 900 1.75rem/1 var(--head);
+    }
+    section.c-context {
+        padding-bottom: 20px;
+    }
+    .narrow .teme-field {
+        margin-top: 24px;
+    }
+    .teme-respond .teme-field,
+    .teme-password-form .teme-field {
+        margin-top: 0;
+    }
+    .teme-error {
+        color: var(--wrong);
+        font-weight: 700;
+    }
+    .teme-password-form {
+        max-width: 420px;
+    }
+    .teme-password-form .teme-errors {
+        margin-top: 10px;
+    }
+    .teme-errors a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        text-decoration: underline;
+        text-underline-offset: 0.18em;
+    }
+    .c-next {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 28px 0 0;
+        padding: 0;
+        list-style: none;
+    }
+    /* A logo that is only a mark, with the name beside it. */
+    a.both {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25em;
+    }
+    a.both img {
+        max-width: 3em;
+        max-height: 1em;
     }
 }
