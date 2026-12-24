@@ -17,7 +17,11 @@ for (const [name, path] of Object.entries(pages)) {
         ok(`${name} at ${width}`, problems.length === 0, problems);
     }
 }
-ok('nothing loads from another site', [...asked].every((o) => o === site || o === 'null'), [...asked]);
+ok(
+    'nothing loads from another site',
+    [...asked].every((o) => o === site || o === 'null'),
+    [...asked],
+);
 await chrome.close();
 finish(chrome.errors);
 
@@ -28,8 +32,14 @@ function look(width) {
     if (all('h1').length !== 1) out.push(`${all('h1').length} h1`);
     if (root.scrollWidth > root.clientWidth) out.push(`scrolls sideways: ${root.scrollWidth} > ${width}`);
     if (!all('link[rel=stylesheet][href*="/themes/banner/"]').length) out.push('not drawn by Banner');
-    for (const face of ['800 20px "Sofia Sans Condensed"', '400 20px "Sofia Sans"', '400 20px "Source Serif 4"', '900 20px "Sofia Sans Extra Condensed"'])
-        if (![...document.fonts].some((f) => f.family.replace(/["']/g, '') === face.split('"')[1])) out.push(`no face ${face}`);
+    for (const face of [
+        '800 20px "Sofia Sans Condensed"',
+        '400 20px "Sofia Sans"',
+        '400 20px "Source Serif 4"',
+        '900 20px "Sofia Sans Extra Condensed"',
+    ])
+        if (![...document.fonts].some((f) => f.family.replace(/["']/g, '') === face.split('"')[1]))
+            out.push(`no face ${face}`);
     if (getComputedStyle(document.body).marginTop !== '0px') out.push('the base styles are missing');
     return out;
 }

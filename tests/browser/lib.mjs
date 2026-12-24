@@ -17,7 +17,8 @@ export const php = process.env.PHP_BIN ?? (existsSync(herd) ? herd : 'php');
 // place, bare takes the menus away, edge gives the awkward cases, sections=N gives that many sections.
 export const pages = {
     front: '/',
-    article: '/register-to-attend-famsagas-week-long-health-conference-towards-sustainable-development-18th-24th-november/',
+    article:
+        '/register-to-attend-famsagas-week-long-health-conference-towards-sustainable-development-18th-24th-november/',
     list: '/the-15-most-popular-vegan-protein-sources/',
     comments: '/gotv-error-codes/',
     closed: '/10-best-shoulder-braces-for-pain-and-reasons-why-you-might-need-them/',
