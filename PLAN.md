@@ -13,7 +13,7 @@ The approved design is the working demo in `workshop/Demo/banner/`. Open `index.
 | Stage | What | State |
 |---|---|---|
 | 0 | The design, the name and this plan | Done, 24/12/2026 |
-| 1 | The frame of every page (header, section bar, phone menu, search, footer, top ad) and the article page with its sidebar, sharing and comments | Next, waiting for the owner's yes |
+| 1 | The frame of every page (header, section bar, phone menu, search, footer, top ad) and the article page with its sidebar, sharing and comments | Being built |
 | 2 | The front page: top story, top row, a block for each section, Latest with page numbers, the ad places | |
 | 3 | Category, tag, date, writer and search pages, plain pages and "page not found" | |
 | 4 | The theme's settings, the reply and password pages, error pages, and every printed word ready for translation | |
@@ -79,26 +79,25 @@ Each place belongs to no ad network and takes no room while it is empty.
 | Above the footer, every page | 970 × 250 | 300 × 250 |
 | Inside the article | Ad Placr's work, not the theme's | the same |
 
-## What Teme can't give a theme today
+## Where each part of the demo comes from
 
-Checked against Teme 2.2.0's theme reference on 24/12/2026. Each gap gets an issue on temecms/teme before the stage that meets it, and a line in `FINDINGS.md`.
+Checked against Teme 2.14.0 on 24/12/2026. What a theme is given hasn't changed since 2.2.0, but a **plugin** can now supply much of the rest, as a card the owner places in one of Banner's places. Read from Teme's documents and code, not yet tried: balafama runs 2.2.0.
 
-| In the demo | What Teme gives | What Banner will do |
+| In the demo | In Teme 2.14.0 | What Banner does |
 |---|---|---|
-| "Most read" on the front page, in the sidebar and on category pages | No view counts reach a theme. A plugin can draw its own list in a place the theme offers | Offer the places. They stay hidden until a plugin fills them |
-| The Writers page | No list of all writers | Leave it out, and report the gap |
-| Story counts, such as "All 2,473 stories" and "Search 14,235 stories" | Only the count of the list being shown | Drop the numbers: "All Dogs stories", "Search the stories" |
-| A block for each section on the front page, written into the page | The owner adds a "Featured posts" card for each section, in the order they want | Style that card. The page must cope with any number of sections and stories |
-| Newest and Oldest on a list | Newest, Most read and A to Z, as the site allows | Show the choices Teme gives |
-| An opening sentence on every card | Only one a person wrote by hand | Every card must also look right with none |
-| "More in this section" beside an article | Up to three related stories | Three under the article as "Read next". The sidebar place is the owner's to fill |
-| A Pinterest icon | Teme names many networks, but not Pinterest | Read it from the link's address, as Wari does |
-| A fixed picture shape | No crop a theme can ask for | Crop with the stylesheet. The article page shows the picture whole |
+| "Most read" | A plugin can count visits and draw its own card. Teme's own counter plugin is planned ([#1048](https://github.com/temecms/teme/issues/1048)) but has no code yet | Offers the places, and styles a list in them |
+| "More in this section" beside an article | A plugin's addition to a place is told the article's sections, so it can draw this | Offers the place. The theme itself draws up to three related stories as "Read next" |
+| A block for each section on the front page | The owner adds a Featured posts card for each. The card doesn't tell the theme its category, so the name can't link to it ([#1403](https://github.com/temecms/teme/issues/1403)) | Styles that card, and copes with any number of sections and stories |
+| The Writers page | A plugin can list the writers' names, but not their page, bio or picture ([#1404](https://github.com/temecms/teme/issues/1404)) | Leaves it out for now |
+| Story counts | Only for the list being shown ([#1405](https://github.com/temecms/teme/issues/1405)) | Drops the numbers elsewhere |
+| An opening sentence on every card | Only an excerpt a person wrote ([#1406](https://github.com/temecms/teme/issues/1406)). A plugin's own card can make one | Shows an excerpt when there is one. Every card also looks right with none |
+| Oldest first on a list | Newest, Most read and A to Z. More sorts are planned ([#790](https://github.com/temecms/teme/issues/790), [#1200](https://github.com/temecms/teme/issues/1200)) | Shows the choices Teme gives |
+| A Pinterest icon | Not named by Teme ([#1407](https://github.com/temecms/teme/issues/1407)) | Reads it from the link's address |
+| A fixed picture shape | No crop a theme can ask for | Crops with the stylesheet. The article page shows the picture whole |
 
 ## Needs the owner's yes
 
-- **The fonts.** The demo loads them from Google. The theme must carry its own copies, which means downloading four font families, all under the SIL Open Font License.
-- **A public repository** on GitHub for the theme, as Wari and Vervain have.
+- **A companion plugin** for Most read, More in this section and section blocks with opening sentences. It would be a project of its own, not part of the theme.
 - **Each stage**, before it starts.
 - **Each release.**
 
