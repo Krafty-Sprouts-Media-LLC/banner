@@ -1,0 +1,12 @@
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/
+node_modules/
+vendor/
+public/hot
+# Copies of balafama pages the browser checks work from
+tests/browser/.saved/
+# The executor's own notes
+.superpowers/
