@@ -17,7 +17,7 @@ The approved design is the working demo in `workshop/Demo/banner/`. Open `index.
 | 2 | The front page: top story, top row, a block for each section, Latest with page numbers, the ad places | Done, 24/12/2026 |
 | 3 | Category, tag, date, writer and search pages, plain pages and "page not found" | Done, 24/12/2026 |
 | 4 | The theme's settings, the reply and password pages, error pages, and every printed word ready for translation | Done, 24/12/2026 |
-| 5 | Checks on real content, screenshots and version 0.1.0 | Next |
+| 5 | Checks on real content, screenshots and version 0.1.0 | Done, released 24/12/2026 |
 
 The detailed steps are in `docs/superpowers/plans/`.
 

@@ -2,7 +2,7 @@
 
 Written for the people who run a site. The newest version comes first.
 
-## 0.1.0 - not released
+## 0.1.0 - 24/12/2026
 
 The first version. It needs Teme 1.23.0 or newer.
 
