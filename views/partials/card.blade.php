@@ -1,0 +1,29 @@
+{{--
+    A story as a card, given $item and optionally $kind, $level, $section, $author and $dek.
+    $kind: top (picture above the words), mini (a small picture the title runs beside), wide (picture beside the words) or
+    row (a story in a list). With no picture a top or wide card is a tinted block of words, and a row is tinted.
+    $section shows the story's section, $author its writers, and $dek the excerpt, where someone wrote one.
+--}}
+@php
+    $kind ??= 'top';
+    $level ??= 3;
+    $bare = $item->image === null;
+    $shape = match (true) {
+        $kind === 'row' => 'rowcard'.($bare ? ' nopic' : ''),
+        $kind === 'mini' => $bare ? 'text mini' : 'mini',
+        default => $bare ? 'text' : $kind,
+    };
+    $words = ($dek ?? $bare) && $kind !== 'mini' ? trim((string) $item->standfirst) : '';
+@endphp
+<article class="card {{ $shape }}">
+    @unless ($bare)
+        <a class="pic" href="{{ $item->url }}" tabindex="-1" aria-hidden="true"><x-teme::image :id="$item->image->id" :context="match ($kind) { 'mini' => 'thumb', 'row' => 'row', 'wide' => 'cover', default => 'card' }" :decorative="true" /></a>
+    @endunless
+    <div class="words">
+        @include('theme::partials.headline', ['title' => $item->title, 'url' => $item->url, 'level' => $level])
+        @if ($words !== '')
+            <p class="dek">{{ $words }}</p>
+        @endif
+        <p class="meta">@if (($section ?? true) && $item->kicker !== null)<a href="{{ $item->kicker->url }}">{{ $item->kicker->name }}</a>, @endif<time datetime="{{ $item->published->format(DATE_ATOM) }}">{{ $item->publishedText }}</time>@if (($author ?? false) && $item->authors !== []), @include('theme::partials.authors', ['authors' => $item->authors])@endif</p>
+    </div>
+</article>

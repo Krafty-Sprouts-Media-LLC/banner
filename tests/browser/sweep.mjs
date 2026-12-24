@@ -41,5 +41,24 @@ function look(width) {
         if (![...document.fonts].some((f) => f.family.replace(/["']/g, '') === face.split('"')[1]))
             out.push(`no face ${face}`);
     if (getComputedStyle(document.body).marginTop !== '0px') out.push('the base styles are missing');
+
+    // Headlines: the size follows the title, and none takes too many lines. The edge pages hold titles made to be too long.
+    const lines = (e) => {
+        const range = document.createRange();
+        range.selectNodeContents(e);
+        return new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
+    };
+    const shown = (q) => all(q).filter((e) => e.checkVisibility());
+    for (const hed of shown('.hed')) {
+        const words = hed.textContent.trim();
+        const n = [...words].length;
+        const fit = n <= 45 ? 's' : n <= 80 ? 'm' : n <= 108 ? 'l' : 'xl';
+        if (hed.dataset.fit !== fit) out.push(`${n} letters set as ${hed.dataset.fit}: ${words.slice(0, 30)}`);
+        if (n <= 130 && !location.search.includes('edge') && lines(hed) > (width < 900 ? 5 : 4))
+            out.push(`${lines(hed)} lines: ${words.slice(0, 40)}`);
+        if (hed.scrollWidth > hed.clientWidth + 1) out.push(`runs out of its card: ${words.slice(0, 30)}`);
+    }
+    if (location.pathname === '/' && shown('.card').length < 6) out.push(`${shown('.card').length} stories on the home page`);
+    if (location.search === '?edge' && location.pathname === '/' && all('.card.text img').length) out.push('a story with no picture holds one');
     return out;
 }
