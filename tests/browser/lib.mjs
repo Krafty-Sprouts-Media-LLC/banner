@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 export const theme = fileURLToPath(new URL('../../', import.meta.url));
 export const root = resolve(process.env.TEME_ROOT ?? join(theme, '../../..'));
 export const saved = join(theme, 'tests/browser/.saved');
-export const port = Number(process.env.BANNER_PORT ?? 8199);
+export const port = Number(process.env.BANNER_PORT ?? 8211);
 export const site = `http://127.0.0.1:${port}`;
 const herd = join(homedir(), '.config/herd/bin/php84/php.exe');
 export const php = process.env.PHP_BIN ?? (existsSync(herd) ? herd : 'php');

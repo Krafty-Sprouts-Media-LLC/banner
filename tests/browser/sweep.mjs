@@ -44,21 +44,69 @@ function look(width) {
 
     // Headlines: the size follows the title, and none takes too many lines. The edge pages hold titles made to be too long.
     const lines = (e) => {
-        const range = document.createRange();
-        range.selectNodeContents(e);
-        return new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
+        const tops = new Set();
+        const words = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+        for (let node = words.nextNode(); node; node = words.nextNode()) {
+            if (!node.data.trim()) continue;
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            for (const r of range.getClientRects()) if (r.width > 1) tops.add(Math.round(r.top));
+        }
+        return tops.size;
     };
     const shown = (q) => all(q).filter((e) => e.checkVisibility());
     for (const hed of shown('.hed')) {
         const words = hed.textContent.trim();
         const n = [...words].length;
         const fit = n <= 45 ? 's' : n <= 80 ? 'm' : n <= 108 ? 'l' : 'xl';
-        if (hed.dataset.fit !== fit) out.push(`${n} letters set as ${hed.dataset.fit}: ${words.slice(0, 30)}`);
+        if (hed.dataset.fit !== fit)
+            out.push(`${n} letters set as ${hed.dataset.fit}: ${words.slice(0, 30)}`);
         if (n <= 130 && !location.search.includes('edge') && lines(hed) > (width < 900 ? 5 : 4))
             out.push(`${lines(hed)} lines: ${words.slice(0, 40)}`);
         if (hed.scrollWidth > hed.clientWidth + 1) out.push(`runs out of its card: ${words.slice(0, 30)}`);
     }
-    if (location.pathname === '/' && shown('.card').length < 6) out.push(`${shown('.card').length} stories on the home page`);
-    if (location.search === '?edge' && location.pathname === '/' && all('.card.text img').length) out.push('a story with no picture holds one');
+    // The frame: header, bar, footer and places for ads.
+    for (const q of ['.head .name', '.bar-name', '.foot .name'])
+        for (const e of shown(q)) if (lines(e) !== 1) out.push(`${q} is on ${lines(e)} lines`);
+    if (!shown('.bar').length) out.push('no bar');
+    if (!shown('.foot').length) out.push('no footer');
+    for (const e of shown('.foot .follow span, .head .quick a'))
+        if (!getComputedStyle(e).fontFamily.includes('Sofia Sans'))
+            out.push(`small words in ${getComputedStyle(e).fontFamily.slice(0, 20)}`);
+    const bare = location.search === '?bare';
+    const filled = location.search === '?fill';
+    if (bare && all('.bar nav a, .foot nav').length) out.push('menus drawn with none chosen');
+    if (!filled && all('.ad').length) out.push('an empty ad place takes room');
+    if (filled && all('.ad.ad-top, .ad.ad-end').length !== 2) out.push('the ad places are missing');
+    const asked = /sections=(\d+)/.exec(location.search);
+    if (asked && width === 1366) {
+        const lefts = new Set(all('.foot .wide li').map((e) => Math.round(e.getBoundingClientRect().left)))
+            .size;
+        const want = asked[1] <= 6 ? 1 : asked[1] <= 16 ? 2 : 5;
+        if (lefts !== want) out.push(`${asked[1]} sections in ${lefts} columns, not ${want}`);
+    }
+    const about = document.querySelector('.foot .about .name');
+    const wide = document.querySelector('.foot .wide');
+    if (about && wide) {
+        const range = document.createRange();
+        range.selectNodeContents(about);
+        const [a, b] = [range.getBoundingClientRect(), wide.getBoundingClientRect()];
+        if (a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom)
+            out.push('the footer name runs into the sections');
+    }
+    const inWords =
+        '.hed, .prose, .meta, .pic, .byline, .who, .said, .c-head, .ad-space, .beside, .publisher ul, form p, .crumb, .extra';
+    for (const e of shown('a, button, summary'))
+        if (
+            !e.closest(inWords) &&
+            !e.classList.contains('skip') &&
+            !/teme/.test(e.className) &&
+            e.getBoundingClientRect().height < 43.5
+        )
+            out.push(`small target: ${e.textContent.trim().slice(0, 20) || e.getAttribute('aria-label')}`);
+    if (location.pathname === '/' && shown('.card').length < 6)
+        out.push(`${shown('.card').length} stories on the home page`);
+    if (location.search === '?edge' && location.pathname === '/' && all('.card.text img').length)
+        out.push('a story with no picture holds one');
     return out;
 }

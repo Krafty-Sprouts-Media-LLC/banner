@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { pages, php, port, root, saved, site } from './lib.mjs';
 
 const here = fileURLToPath(new URL('./', import.meta.url));
-const all = ['sweep'];
+const all = ['sweep', 'behaviour'];
 const asked = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const unknown = asked.filter((a) => !all.includes(a));
 if (unknown.length) {

@@ -163,29 +163,34 @@
     }
 
     /* ---------- Top of the page ---------- */
+    /* A place for an ad: the word over it, and its room held before the ad arrives. Nothing is drawn while it is empty. */
     .ad {
-        display: grid;
-        place-items: center;
-    }
-    .ad span {
-        display: grid;
-        place-items: center;
-        width: 100%;
-        max-width: var(--w);
-        height: var(--h);
-        background: var(--surface);
+        padding-inline: var(--gutter);
+        text-align: center;
         color: var(--text-muted);
+    }
+    .ad > p {
+        padding-block: 4px;
         font-size: 0.8125rem;
+        line-height: 1.4;
     }
-    .ad.top {
-        padding: 12px var(--gutter);
+    .ad-space {
+        display: grid;
+        place-items: center;
+        min-height: 250px;
+        overflow: hidden;
     }
-    .ad.end {
-        padding: var(--between) var(--gutter) 0;
+    .ad-top {
+        padding-block: 4px 12px;
     }
-    main .wrap > .ad,
-    .in > .ad {
-        margin-top: var(--between);
+    .ad-top .ad-space {
+        min-height: 90px;
+    }
+    .ad-end {
+        padding-top: var(--between);
+    }
+    .side .ad {
+        padding-inline: 0;
     }
     .publisher {
         font-size: 0.875rem;
@@ -837,13 +842,8 @@
         }
     }
     @media (max-width: 899px) {
-        .ad span {
-            max-width: 320px;
-            height: 100px;
-        }
-        .ad:not(.top) span {
-            max-width: 300px;
-            height: 250px;
+        .ad-top .ad-space {
+            min-height: 100px;
         }
         .line,
         .tagline {
@@ -2153,9 +2153,6 @@
             max-width: none;
             margin-inline-start: 80px;
         }
-        .side .ad span {
-            max-width: none;
-        }
     }
     .contents ol {
         max-height: calc(100vh - 470px);
@@ -2197,7 +2194,7 @@
         font: 900 clamp(4rem, 9vw, 7.5rem)/0.84 var(--name);
         text-transform: uppercase;
     }
-    .about {
+    .intro {
         max-width: 38em;
         font: 400 1.1875rem/1.45 var(--read);
         text-wrap: pretty;
@@ -2317,9 +2314,6 @@
     .rowcard .dek {
         margin-top: 10px;
         font-size: 1.0625rem;
-    }
-    .ad-row .ad span {
-        max-width: 728px;
     }
     .people {
         display: grid;
@@ -2560,9 +2554,6 @@
             grid-template-columns: minmax(0, 1fr);
             gap: 40px;
         }
-        .with-rail .rail .ad span {
-            height: 250px;
-        }
     }
     @media (max-width: 899px) {
         .with-rail .rowcard .pic {
@@ -2582,6 +2573,98 @@
         .rowcard .hed {
             --scale: 0.62;
             --min: 1.375rem;
+        }
+    }
+
+    /* ==================== What the theme adds to the design ==================== */
+    /* The site's name stays on one line: --n is its length, and a letter is about .39 of the type's size. */
+    .name a,
+    .bar-name a {
+        display: inline-block;
+    }
+    .mast .name a {
+        font-size: clamp(2rem, calc(min(52vw, 700px) / (var(--n) * 0.39)), 7.25rem);
+        white-space: nowrap;
+    }
+    .about .name a {
+        font-size: clamp(1.75rem, calc(400px / (var(--n) * 0.39)), 4rem);
+        white-space: nowrap;
+    }
+    .bar-name a {
+        font-size: clamp(1.25rem, calc(220px / (var(--n) * 0.39)), 2rem);
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+    }
+    .name img,
+    .bar-name img {
+        width: auto;
+        max-width: 100%;
+        max-height: 112px;
+    }
+    .bar-name img {
+        max-height: 36px;
+    }
+    .page-title {
+        margin-block: 40px 28px;
+        font: 900 clamp(2.5rem, 5vw, 4rem) / 0.95 var(--head);
+    }
+    /* Core's search block, in the search panel. */
+    .suggest {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .suggest label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+    .suggest input {
+        height: 48px;
+        padding: 0 14px;
+        border: 0;
+        border-radius: 0;
+        background: var(--field);
+        color: var(--white);
+    }
+    .suggest button {
+        height: 48px;
+        padding: 0 20px;
+        border: 0;
+        background: var(--accent);
+        color: var(--on-accent);
+        font: 800 1.1875rem/1 var(--head);
+    }
+    .suggest [role='listbox'] {
+        position: static;
+        grid-column: 1 / -1;
+        margin: 12px 0 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: inherit;
+        box-shadow: none;
+    }
+    .suggest [role='option'] {
+        padding: 12px 14px;
+        font: 700 1.1875rem/1.15 var(--head);
+        cursor: pointer;
+    }
+    .suggest [role='option']:hover,
+    .suggest [aria-selected='true'] {
+        background: var(--accent);
+        color: var(--on-accent);
+    }
+    @media (max-width: 1180px) {
+        .mast .name a {
+            font-size: clamp(2rem, calc(64vw / (var(--n) * 0.39)), 7.25rem);
+        }
+    }
+    @media (max-width: 899px) {
+        .about .name a {
+            font-size: clamp(1.75rem, calc(86vw / (var(--n) * 0.39)), 3.5rem);
         }
     }
 }

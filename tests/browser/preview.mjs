@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = fileURLToPath(new URL('./', import.meta.url));
 const root = resolve(process.env.TEME_ROOT ?? join(here, '../../../../..'));
-const port = Number(process.env.BANNER_PORT ?? 8197);
+const port = Number(process.env.BANNER_PORT ?? 8212);
 const herd = join(homedir(), '.config/herd/bin/php84/php.exe');
 const php = process.env.PHP_BIN ?? (existsSync(herd) ? herd : 'php');
 
