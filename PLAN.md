@@ -91,7 +91,7 @@ Checked against Teme 2.14.0 on 24/12/2026. What a theme is given hasn't changed 
 | The Writers page | A plugin can list the writers' names, but not their page, bio or picture ([#1404](https://github.com/temecms/teme/issues/1404)) | Leaves it out for now |
 | Story counts | Only for the list being shown ([#1405](https://github.com/temecms/teme/issues/1405)) | Drops the numbers elsewhere |
 | An opening sentence on every card | Only an excerpt a person wrote ([#1406](https://github.com/temecms/teme/issues/1406)). A plugin's own card can make one | Shows an excerpt when there is one. Every card also looks right with none |
-| Oldest first on a list | Newest, Most read and A to Z. More sorts are planned ([#790](https://github.com/temecms/teme/issues/790), [#1200](https://github.com/temecms/teme/issues/1200)) | Shows the choices Teme gives |
+| Oldest first on a list | Newest, Most read and A to Z. More sorts are planned ([#790](https://github.com/temecms/teme/issues/790), [#1200](https://github.com/temecms/teme/issues/1200)) | Names the way a list is sorted when it isn't newest first. Stage 3 adds the choices to every list, the front page's too |
 | A Pinterest icon | Not named by Teme ([#1407](https://github.com/temecms/teme/issues/1407)) | Reads it from the link's address |
 | A fixed picture shape | No crop a theme can ask for | Crops with the stylesheet. The article page shows the picture whole |
 
@@ -110,7 +110,7 @@ Checked against Teme 2.14.0 on 24/12/2026. What a theme is given hasn't changed 
 - **Copy link** is one button among the share buttons. The demo also printed the address in a field.
 
 - **The first seven stories** come from Teme's latest posts: the top story, three beside it and three in a row. Latest carries on after them, so nothing is drawn twice. Pinned posts come first.
-- **"Also today" became "Also new".** The stories beside the top one aren't always from today.
+- **"Also today" became "More stories".** The stories beside the top one aren't always from today, and pinned ones can be old.
 - **A section's layout follows how many stories its card shows:** one is wide, two or three stand in a row, four are a wide one over three small ones, five a large one beside four small ones, and more add rows of three.
 - **The front page's sections go in three places,** before the black band, after it, and last. The first of the last is the one on grey.
 - **Later pages have the list alone,** without the top story, the sections or their ads.

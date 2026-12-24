@@ -17,6 +17,7 @@
         "content": "(min-width: 69rem) 760px, 100vw",
         "wide": "(min-width: 69rem) 880px, 100vw",
         "feature": "(min-width: 69rem) 880px, 100vw",
+        "lead": "(min-width: 82rem) 1248px, 100vw",
         "cover": "(min-width: 56rem) 820px, 100vw",
         "card": "(min-width: 56rem) 400px, (min-width: 37.5rem) 50vw, 100vw",
         "row": "(min-width: 37.5rem) 300px, 100vw",

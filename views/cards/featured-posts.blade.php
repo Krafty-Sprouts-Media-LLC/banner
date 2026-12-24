@@ -68,7 +68,7 @@
             @endif
             <ul>
                 @foreach ($items as $item)
-                    <li><a href="{{ $item->url }}">{{ $item->title }}</a></li>
+                    <li>@if ($item->url !== '')<a href="{{ $item->url }}">{{ $item->title }}</a>@else{{ $item->title }}@endif</li>
                 @endforeach
             </ul>
         </section>

@@ -104,9 +104,9 @@ $app->booted(function ($app): void {
         $views->composer('theme::templates.latest', function ($view) use ($copy, $case): void {
             $page = $view->getData()['page'];
             $view->with('page', match ($case) {
-                'few' => $copy($page, ['lead' => $copy($page->lead, ['image' => null]), 'featured' => [], 'feed' => $copy($page->feed, ['items' => array_slice($page->feed->items, 0, 2), 'pagination' => new App\Domain\Site\ViewModels\Pagination(1, 1, null, null)])]),
+                'few' => $copy($page, ['lead' => $copy($page->lead, ['image' => null, 'authors' => [], 'url' => '']), 'featured' => [], 'feed' => $copy($page->feed, ['sorts' => ['current' => 'a-z', 'options' => [['key' => 'a-z', 'label' => 'A to Z', 'url' => '/', 'current' => true]]], 'items' => array_slice($page->feed->items, 0, 2), 'pagination' => new App\Domain\Site\ViewModels\Pagination(1, 1, null, null)])]),
                 'none' => $copy($page, ['lead' => null, 'featured' => [], 'feed' => $copy($page->feed, ['items' => [], 'pagination' => new App\Domain\Site\ViewModels\Pagination(1, 1, null, null)])]),
-                'posts' => $copy($page, ['feed' => $copy($page->feed, ['subject' => new App\Domain\Site\ViewModels\Subject('posts', 'All our stories')])]),
+                'posts' => $copy($page, ['lead' => $copy($page->lead, ['url' => '']), 'feed' => $copy($page->feed, ['subject' => new App\Domain\Site\ViewModels\Subject('posts', 'All our stories')])]),
             });
         });
     }
@@ -151,6 +151,9 @@ $app->booted(function ($app): void {
         if (isset($_GET['counts'])) {
             $made['front-first'] = $region(implode('', array_map(fn (string $n): string => $card('front-first', "Set of $n", (int) $n), explode(',', $_GET['counts']))));
             $made['front-band'] = $region($card('front-band', 'Chosen by us', 4));
+            $plain = '<h2>A plain heading</h2><p class="t-plain">Words the owner wrote, with <a href="/about/">a link</a> in them.</p><figure><figcaption class="t-caption" style="color: var(--teme-muted)">A caption</figcaption></figure>';
+            $made['front-band']['html'] .= $plain;
+            $made['front-last'] = $region($plain.$card('front-last', 'Words on grey', 3, [], false));
             $made['front-second'] = $region($card('front-second', null, 3).$card('front-second', 'Words only', 5, [], false));
         } else {
             $made['front-first'] = $region($card('front-first', $named, 5).$card('front-first', 'Example birds', 3));

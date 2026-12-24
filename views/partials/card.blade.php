@@ -17,7 +17,7 @@
 @endphp
 <article class="card {{ $shape }}">
     @unless ($bare)
-        <a class="pic" href="{{ $item->url }}" tabindex="-1" aria-hidden="true"><x-teme::image :id="$item->image->id" :context="$size ?? match ($kind) { 'mini' => 'thumb', 'row' => 'row', 'wide' => 'cover', default => 'card' }" :decorative="true" /></a>
+        <{{ $tag = $item->url === '' ? 'span' : 'a' }} class="pic"@if ($tag === 'a') href="{{ $item->url }}" tabindex="-1"@endif aria-hidden="true"><x-teme::image :id="$item->image->id" :context="$size ?? match ($kind) { 'mini' => 'thumb', 'row' => 'row', 'wide' => 'cover', default => 'card' }" :decorative="true" /></{{ $tag }}>
     @endunless
     <div class="words">
         @include('theme::partials.headline', ['title' => $item->title, 'url' => $item->url, 'level' => $level])

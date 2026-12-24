@@ -121,7 +121,7 @@ function look(width) {
             out.push('the footer name runs into the sections');
     }
     const inWords =
-        '.hed, .prose, .meta, .pic, .byline, .who, .said, .c-head, .ad-space, .beside, .publisher ul, form p, .crumb, .extra';
+        '.hed, .t-plain, .prose, .meta, .pic, .byline, .who, .said, .c-head, .ad-space, .beside, .publisher ul, form p, .crumb, .extra';
     for (const e of shown('a, button, summary'))
         if (
             !e.closest(inWords) &&
@@ -212,6 +212,12 @@ function look(width) {
             out.push('a posts page without its name');
         if (ask.has('few') && (all('.also, .first').length || all('.rows .card').length !== 2))
             out.push('three stories are shared out wrongly');
+        if (all('.latest-page a[href=""]').length) out.push('a link to nowhere');
+        if (ask.has('few') && !document.querySelector('.cover .meta').textContent.trim().startsWith('In '))
+            out.push('a small letter begins the line');
+        if (ask.has('few') && document.querySelector('.latest h2').textContent.trim() !== 'A to Z')
+            out.push('an A to Z list called Latest');
+        if (ask.has('posts') && all('.rows h3').length) out.push('a heading level skipped');
         if (ask.has('few') && all('.cover .pic').length)
             out.push('a top story with no picture has a place for one');
         if (
@@ -227,9 +233,28 @@ function look(width) {
         if (!ask.has('few') && !ask.has('none') && !shown('.pages [aria-current="page"]').length)
             out.push('no page numbers');
         const places = all('.ad-front, .ad-front-middle, .ad-front-latest, .ad-latest').length;
-        if (filled && places !== 4) out.push(`${places} places for ads, not 4`);
+        if (filled && places !== (ask.has('none') ? 3 : 4)) out.push(`${places} places for ads, not 4`);
         if (filled) {
             const band = document.querySelector('.front-band');
+            for (const a of all('.t-plain a'))
+                if (!getComputedStyle(a).textDecorationLine.includes('underline'))
+                    out.push('a link that doesn’t look like one');
+            const caption = document.querySelector('.front-band .t-caption');
+            if (caption && getComputedStyle(caption).color !== 'rgb(185, 189, 199)')
+                out.push('a caption too dark for the black band');
+            for (const p of all('.sections .t-plain')) {
+                const gap =
+                    p.getBoundingClientRect().top - p.previousElementSibling.getBoundingClientRect().bottom;
+                if (gap > 32) out.push(`${Math.round(gap)}px between a heading and its words`);
+                const above = p.closest('.sections').previousElementSibling.getBoundingClientRect().bottom;
+                if (p.previousElementSibling.getBoundingClientRect().top - above < 40)
+                    out.push('a card touches what is above it');
+            }
+            for (const e of all(
+                '.front-last .teme-region > .block .card.text:not(.mini) .words',
+            ))
+                if (getComputedStyle(e).backgroundColor !== 'rgb(255, 255, 255)')
+                    out.push('grey words on grey');
             if (!band || getComputedStyle(band).backgroundColor !== 'rgb(17, 19, 24)')
                 out.push('no black band');
             if (!ask.has('counts') && !document.querySelector('.block > header h2 a[href*="/"]'))
