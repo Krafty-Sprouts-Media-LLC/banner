@@ -5,7 +5,10 @@
 --}}
 @php($ads = ! $__env->hasSection('no-ads'))
 <x-teme::document>
-    <span id="top"></span>
+    <span id="banner-top"></span>
+    @if ($isFront)
+        <h1 class="vh">{{ $site->name }}</h1>
+    @endif
     @includeWhen($ads, 'theme::partials.ad', ['region' => 'ad-top'])
     @include('theme::partials.header')
     @include('theme::partials.bar', ['progress' => $__env->hasSection('progress')])

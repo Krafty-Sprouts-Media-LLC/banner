@@ -87,7 +87,7 @@ $app->booted(function ($app): void {
         $titles = ['Example Lets You Keep a Found Deer, but Only After an Officer Issues You a Free Salvage Tag', 'Types of Eagles', 'How Many Hours You Have to Report a Stray Dog You Find'];
         $list = '<section><h2>Most read</h2><ol>'.implode('', array_map(fn (string $t): string => '<li><a href="/">'.$t.'</a></li>', $titles)).'</ol></section>';
         $made = ['beside' => $region($list), 'after-content' => $region('<p>A card after the article.</p>')];
-        foreach (['ad-top' => null, 'ad-beside' => null, 'ad-beside-stay' => null, 'ad-end' => null] as $slug => $min) {
+        foreach (['ad-top' => null, 'ad-beside' => null, 'ad-beside-stay' => 1101, 'ad-end' => null] as $slug => $min) {
             $made[$slug] = $region('<span class="fake">'.$slug.'</span>', $min);
         }
         (fn () => $this->drawn = $made + $this->drawn)->call($app->make(App\Domain\Regions\Regions::class));

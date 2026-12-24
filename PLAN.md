@@ -75,7 +75,7 @@ Each place belongs to no ad network and takes no room while it is empty.
 | Front page, before Latest | 970 × 90 | 300 × 250 |
 | Beside Latest, staying in view | 300 × 600 | 300 × 250, under the list |
 | In a category's list, after the fifth story | 728 × 90 | 300 × 250 |
-| Beside an article, twice | 300 × 250 | 300 × 250, after the article |
+| Beside an article, twice | 300 × 250 | The first only, after the article |
 | Above the footer, every page | 970 × 250 | 300 × 250 |
 | Inside the article | Ad Placr's work, not the theme's | the same |
 

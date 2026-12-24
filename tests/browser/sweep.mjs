@@ -3,20 +3,27 @@ import { browser, pages, report, site } from './lib.mjs';
 
 const chrome = await browser();
 const { ok, finish } = report();
-const page = await chrome.page();
 const asked = new Set();
-page.on('request', (r) => asked.add(new URL(r.url()).origin));
-for (const [name, path] of Object.entries(pages)) {
-    await page.goto(site + path);
-    if (name === 'rtl') await page.evaluate(() => (document.documentElement.dir = 'rtl'));
-    await page.evaluate(() => document.fonts.ready);
-    for (const width of [375, 768, 1366]) {
-        await page.setViewportSize({ width, height: 800 });
-        await page.waitForTimeout(80);
-        const problems = await page.evaluate(look, width);
-        ok(`${name} at ${width}`, problems.length === 0, problems);
-    }
-}
+const waiting = Object.entries(pages);
+// Three tabs share the pages between them.
+await Promise.all(
+    [1, 2, 3].map(async () => {
+        const page = await chrome.page();
+        page.on('request', (r) => asked.add(new URL(r.url()).origin));
+        for (let next = waiting.shift(); next; next = waiting.shift()) {
+            const [name, path] = next;
+            await page.goto(site + path);
+            if (name === 'rtl') await page.evaluate(() => (document.documentElement.dir = 'rtl'));
+            await page.evaluate(() => document.fonts.ready);
+            for (const width of [375, 768, 1366]) {
+                await page.setViewportSize({ width, height: 800 });
+                await page.waitForTimeout(80);
+                const problems = await page.evaluate(look, width);
+                ok(`${name} at ${width}`, problems.length === 0, problems);
+            }
+        }
+    }),
+);
 ok(
     'nothing loads from another site',
     [...asked].every((o) => o === site || o === 'null'),
@@ -30,6 +37,7 @@ function look(width) {
     const all = (q) => [...document.querySelectorAll(q)];
     const root = document.documentElement;
     if (all('h1').length !== 1) out.push(`${all('h1').length} h1`);
+    if (!all('h1').some((e) => e.checkVisibility())) out.push('the h1 is hidden');
     if (root.scrollWidth > root.clientWidth) out.push(`scrolls sideways: ${root.scrollWidth} > ${width}`);
     if (!all('link[rel=stylesheet][href*="/themes/banner/"]').length) out.push('not drawn by Banner');
     for (const face of [
@@ -78,9 +86,13 @@ function look(width) {
     if (bare && all('.bar nav a, .foot nav').length) out.push('menus drawn with none chosen');
     if (!filled && all('.ad').length) out.push('an empty ad place takes room');
     if (filled && all('.ad.ad-top, .ad.ad-end').length !== 2) out.push('the ad places are missing');
+    if (width <= 1100 && all('.ad-beside-stay').some((e) => e.checkVisibility()))
+        out.push('room kept for an ad that only computers get');
     if (filled && !document.querySelector('details.publisher li a')) out.push('no list of sister sites');
-    if (filled && !document.querySelector('.publisher summary')?.textContent.includes('An Example')) out.push('A Example');
-    if (filled && !document.querySelector('.foot .about')?.textContent.includes('made-up line')) out.push('no line about the site');
+    if (filled && !document.querySelector('.publisher summary')?.textContent.includes('An Example'))
+        out.push('A Example');
+    if (filled && !document.querySelector('.foot .about')?.textContent.includes('made-up line'))
+        out.push('no line about the site');
     const asked = /sections=(\d+)/.exec(location.search);
     if (asked && width === 1366) {
         const lefts = new Set(all('.foot .wide li').map((e) => Math.round(e.getBoundingClientRect().left)))

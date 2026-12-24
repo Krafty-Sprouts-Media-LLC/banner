@@ -68,8 +68,8 @@
                 @endif
                 @unless ($plain)
                     @if ($on('show_share'))
-                        <section class="share-end" aria-labelledby="share-h">
-                            <h2 id="share-h">{{ __('Share this story') }}</h2>
+                        <section class="share-end" aria-labelledby="banner-share-h">
+                            <h2 id="banner-share-h">{{ __('Share this story') }}</h2>
                             @include('theme::partials.share', ['title' => $page->title, 'address' => $address, 'words' => true])
                         </section>
                     @endif
@@ -98,8 +98,8 @@
     </article>
     @if ($page->related !== [])
         <div class="wrap">
-            <section class="block" aria-labelledby="next-h">
-                <header><h2 id="next-h">{{ __('Read next') }}</h2></header>
+            <section class="block" aria-labelledby="banner-next-h">
+                <header><h2 id="banner-next-h">{{ __('Read next') }}</h2></header>
                 <div class="grid three">
                     @foreach ($page->related as $related)
                         @include('theme::partials.card', ['item' => $related['item'], 'level' => 3])

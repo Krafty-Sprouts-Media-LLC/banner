@@ -14,7 +14,7 @@ It was designed for [Animal of Things](https://animalofthings.com/), by [Krafty 
 
 ## Set it up
 
-1. Under **Content › Navigation**, give its places a menu. Each is optional: **Section bar** (your sections), **Publisher line** (your sister sites), **Footer** (pages such as About) and **Follow icons** (your social pages).
+1. Under **Content › Navigation**, give its places a menu. Each is optional: **Section bar** (your sections), **Publisher line** (your sister sites), **Footer** (pages such as About) and **Follow icons** (your social pages). Links placed under another link in a menu aren't drawn; those under a heading are.
 2. Under **Settings › Design**, add the publisher's name and a line about the site, and turn off what you don't want on articles.
 3. Under **Content › Regions**, fill *Beside the article* and *After the article*, and the four *Ad placements*. A numbered list beside the article, such as a plugin's Most read, is drawn in Banner's style.
 

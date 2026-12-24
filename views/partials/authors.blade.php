@@ -1,2 +1,6 @@
 {{-- "By" and an item's authors, given $authors, each linked to their page unless $plain. Nothing when it credits no one. --}}
-@if ($authors !== []){{ __('By') }} @foreach ($authors as $author){{ $loop->first ? '' : ($loop->last ? ' '.__('and').' ' : ', ') }}@if (! ($plain ?? false) && $author->url !== '')<a href="{{ $author->url }}" rel="author">{{ $author->name }}</a>@else{{ $author->name }}@endif @endforeach @endif
+@php
+    $names = array_map(fn ($author): string => ! ($plain ?? false) && $author->url !== '' ? '<a href="'.e($author->url).'" rel="author">'.e($author->name).'</a>' : e($author->name), $authors);
+    $last = array_pop($names);
+@endphp
+@if ($last !== null){{ __('By') }} {!! $names === [] ? $last : implode(', ', $names).' '.e(__('and')).' '.$last !!}@endif

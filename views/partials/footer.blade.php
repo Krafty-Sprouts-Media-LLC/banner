@@ -1,11 +1,11 @@
 {{-- The foot of the page: a search, then the site's name with a line about it, its sections, its pages and its sister sites. Each column is drawn only when it has something, and the sections' columns follow how many there are. --}}
 @php($publisher = trim((string) ($themeSettings['publisher'] ?? '')))
 @php($words = trim((string) ($themeSettings['about'] ?? '')))
-<footer class="foot" id="foot">
-    <div class="seek" id="seek">
+<footer class="foot" id="banner-foot">
+    <div class="seek" id="banner-seek">
         <div class="wrap">
             <h2>{{ __('Looking for something?') }}</h2>
-            @include('theme::partials.find', ['id' => 'find-foot', 'look' => 'light'])
+            @include('theme::partials.find', ['id' => 'banner-find-foot', 'look' => 'light'])
         </div>
     </div>
     <div class="wrap cols">
@@ -18,8 +18,8 @@
         </div>
         @foreach (['primary' => [__('Sections'), 'wide'], 'footer' => [__('The site'), ''], 'network' => [__('Our publications'), '']] as $slot => [$title, $class])
             @if (($navigation[$slot] ?? []) !== [])
-                <nav class="col {{ $class }}" aria-labelledby="foot-{{ $slot }}">
-                    <h2 id="foot-{{ $slot }}">{{ $title }}</h2>
+                <nav class="col {{ $class }}" aria-labelledby="banner-foot-{{ $slot }}">
+                    <h2 id="banner-foot-{{ $slot }}">{{ $title }}</h2>
                     <ul>@include('theme::partials.links', ['items' => $navigation[$slot]])</ul>
                 </nav>
             @endif
@@ -27,6 +27,6 @@
     </div>
     <div class="wrap base">
         <p>{{ __('© :year :name. All rights reserved.', ['year' => $site->year, 'name' => $publisher === '' ? $site->name : $publisher]) }}</p>
-        <a href="#top">{{ __('Back to top') }}@include('theme::partials.icon', ['name' => 'arrow-up', 'size' => 16])</a>
+        <a href="#banner-top">{{ __('Back to top') }}@include('theme::partials.icon', ['name' => 'arrow-up', 'size' => 16])</a>
     </div>
 </footer>

@@ -15,10 +15,15 @@ addEventListener('click', (e) => {
         e.preventDefault();
         const panel = document.getElementById(open.dataset.open);
         panel.showModal();
-        if (open.dataset.open === 'search') $('input', panel).focus();
+        if (open.dataset.open === 'banner-search') $('input', panel).focus();
     }
-    if (e.target.closest?.('[data-close]') || e.target.matches?.('dialog'))
-        e.target.closest('dialog').close();
+    if (e.target.closest?.('[data-close]')) e.target.closest('dialog').close();
+    // The dark around a panel closes it. A click there is the dialog's own, so its place tells it from a blank spot inside.
+    if (e.target.matches?.('dialog') && e.detail) {
+        const box = e.target.getBoundingClientRect();
+        if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom)
+            e.target.close();
+    }
 });
 // The two openers are links that act as buttons, so the space bar works them too.
 addEventListener('keydown', (e) => {
@@ -27,25 +32,32 @@ addEventListener('keydown', (e) => {
     e.target.click();
 });
 
-// Copy link, and the device's own share sheet where it has one: hidden until here, since neither works without a script.
+// Copy link, and the device's own share sheet where it has one: hidden until here, since neither works without a script,
+// and Copy link only where the browser allows it.
 const copied = document.createElement('p');
 copied.className = 'vh';
 copied.setAttribute('role', 'status');
 for (const button of document.querySelectorAll('[data-copy], [data-share]')) {
-    if (button.dataset.share !== undefined && !navigator.share) continue;
+    const sharing = button.dataset.share !== undefined;
+    if (sharing ? !navigator.share : !navigator.clipboard?.writeText) continue;
+    const words = $('span', button);
+    const before = words.textContent;
+    let timer;
     button.closest('[hidden]').hidden = false;
     document.body.append(copied);
     button.addEventListener('click', async () => {
-        if (button.dataset.share !== undefined) {
+        if (sharing) {
             navigator.share({ title: button.dataset.share, url: button.dataset.address }).catch(() => {});
             return;
         }
-        await navigator.clipboard.writeText(button.dataset.copy);
-        const words = $('span', button);
-        const before = words.textContent;
-        words.textContent = copied.textContent = button.dataset.done;
-        button.classList.add('done');
-        setTimeout(() => {
+        const done = await navigator.clipboard.writeText(button.dataset.copy).then(
+            () => true,
+            () => false,
+        );
+        words.textContent = copied.textContent = done ? button.dataset.done : button.dataset.failed;
+        button.classList.toggle('done', done);
+        clearTimeout(timer);
+        timer = setTimeout(() => {
             words.textContent = before;
             copied.textContent = '';
             button.classList.remove('done');

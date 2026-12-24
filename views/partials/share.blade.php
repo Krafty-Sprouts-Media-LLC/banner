@@ -11,6 +11,6 @@
     @foreach ($to as $network => [$name, $link])
         <li><a href="{{ $link }}" target="_blank" rel="noopener nofollow">@include('theme::partials.mark', ['network' => $network])@if ($words)<span class="vh">{{ __('Share on') }} </span><span>{{ $name }}</span>@else<span class="vh">{{ __('Share on :name', ['name' => $name]) }}</span>@endif</a></li>
     @endforeach
-    <li hidden><button type="button" data-copy="{{ $address }}" data-done="{{ __('Copied') }}">@include('theme::partials.icon', ['name' => 'link'])<span @class(['vh' => ! $words])>{{ __('Copy link') }}</span></button></li>
+    <li hidden><button type="button" data-copy="{{ $address }}" data-done="{{ __('Copied') }}" data-failed="{{ __('Couldn’t copy') }}">@include('theme::partials.icon', ['name' => 'link'])<span @class(['vh' => ! $words])>{{ __('Copy link') }}</span></button></li>
     <li hidden><button type="button" data-share="{{ $title }}" data-address="{{ $address }}">@include('theme::partials.icon', ['name' => 'share'])<span @class(['vh' => ! $words])>{{ __('More ways to share') }}</span></button></li>
 </ul>

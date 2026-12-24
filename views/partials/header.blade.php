@@ -1,6 +1,6 @@
 {{--
     The top of the page on computers: who publishes the site, which opens the list of its sister sites, then search, the
-    site's name and the follow icons. Phones have the bar instead. The site's name is the home page's one h1.
+    site's name and the follow icons. Phones have the bar instead.
 --}}
 @php
     $publisher = trim((string) ($themeSettings['publisher'] ?? ''));
@@ -24,9 +24,9 @@
         </div>
     @endif
     <div class="wrap mast">
-        @include('theme::partials.find', ['id' => 'find-top', 'look' => 'dark'])
+        @include('theme::partials.find', ['id' => 'banner-find-top', 'look' => 'dark'])
         <div class="brand">
-            <{{ $isFront ? 'h1' : 'p' }} class="name">@include('theme::partials.site-name')</{{ $isFront ? 'h1' : 'p' }}>
+            <p class="name">@include('theme::partials.site-name')</p>
             @if ($site->tagline !== '')
                 <p class="tagline">{{ $site->tagline }}</p>
             @endif
