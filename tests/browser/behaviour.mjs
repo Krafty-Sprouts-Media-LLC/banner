@@ -33,6 +33,42 @@ ok('which lists the sections', (await page.locator('#menu .menu-list a').count()
 await page.locator('#menu [data-close]').click();
 ok('and Close closes it', !(await open('menu')));
 
+// An article: the contents list follows the reader, the line fills, and Copy link copies.
+const story = await chrome.page({
+    viewport: { width: 1366, height: 800 },
+    permissions: ['clipboard-read', 'clipboard-write'],
+});
+await story.goto(site + pages.list);
+await story.evaluate(() => {
+    const h = document.querySelectorAll('.prose h2')[2];
+    scrollTo(0, h.getBoundingClientRect().top + scrollY - 100);
+});
+const marked = await story
+    .waitForFunction(
+        () =>
+            document.querySelector('.contents .here')?.hash.slice(1) ===
+            document.querySelectorAll('.prose h2')[2].id,
+        null,
+        { timeout: 8000 },
+    )
+    .then(
+        () => true,
+        () => false,
+    );
+ok('the contents list marks the part being read', marked);
+const filled = await story.evaluate(() =>
+    Number.parseFloat(document.querySelector('.progress i').style.scale),
+);
+ok('the line shows how far', filled > 0 && filled < 1, filled);
+const copy = story.locator('.share-end [data-copy]').first();
+await copy.click();
+ok(
+    'Copy link copies the address',
+    (await story.evaluate(() => navigator.clipboard.readText())) === site + pages.list,
+    await story.evaluate(() => navigator.clipboard.readText()),
+);
+ok('and says so', (await copy.textContent()).includes('Copied'));
+
 // With no script the same buttons are links to the sections and the search in the footer.
 const plain = await chrome.page({ viewport: { width: 375, height: 800 }, javaScriptEnabled: false });
 await plain.goto(site + pages.front);
@@ -44,5 +80,10 @@ for (const which of ['menu', 'search']) {
         target,
     );
 }
+await plain.goto(site + pages.list);
+ok(
+    'with no script an article has no Copy button that does nothing',
+    (await plain.locator('[data-copy]:visible').count()) === 0,
+);
 await chrome.close();
 finish(chrome.errors);

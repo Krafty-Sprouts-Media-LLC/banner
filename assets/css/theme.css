@@ -2667,4 +2667,119 @@
             font-size: clamp(1.75rem, calc(86vw / (var(--n) * 0.39)), 3.5rem);
         }
     }
+    /* An article. */
+    .top-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px 24px;
+        margin-top: 24px;
+    }
+    .top-row .byline {
+        margin-top: 0;
+    }
+    .story .band .stand {
+        max-width: 46em;
+        margin-top: 16px;
+    }
+    img.avatar {
+        object-fit: cover;
+    }
+    .hero figcaption {
+        margin-top: 8px;
+        font-size: 0.9375rem;
+        color: var(--text-muted);
+    }
+    .prose table {
+        display: block;
+        overflow-x: auto;
+        font: 400 1rem/1.45 var(--ui);
+        border-collapse: collapse;
+    }
+    .prose :is(th, td) {
+        padding-block: 12px;
+        padding-inline: 0 16px;
+        border-bottom: 1px solid var(--teme-rule);
+        text-align: start;
+        vertical-align: top;
+    }
+    .prose :is(p, li, td, a) {
+        overflow-wrap: break-word;
+    }
+    .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 40px;
+    }
+    .tags a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding-inline: 14px;
+        background: var(--surface);
+        font: 700 1.125rem/1 var(--head);
+    }
+    .tags a:hover {
+        background: var(--accent);
+        color: var(--on-accent);
+    }
+    .contents ol {
+        margin: 0;
+        list-style: none;
+    }
+    /* Whatever the site puts beside the article: a heading like the boxes', and a numbered list like Most read's. */
+    .beside :is(h2, h3) {
+        padding: 13px 16px;
+        background: var(--dark);
+        color: var(--white);
+        font: 800 1.375rem/1 var(--head);
+    }
+    .beside ol {
+        margin: 0;
+        padding: 20px 0 0;
+        list-style: none;
+        counter-reset: place;
+    }
+    .beside ol > li {
+        display: grid;
+        grid-template-columns: 36px minmax(0, 1fr);
+        gap: 14px;
+        margin: 0;
+        font: 700 1.1875rem/1.14 var(--head);
+        counter-increment: place;
+    }
+    .beside ol > li + li {
+        margin-top: 18px;
+    }
+    .beside ol > li::before {
+        content: counter(place);
+        display: grid;
+        place-items: center;
+        height: 36px;
+        background: var(--accent);
+        color: var(--on-accent);
+        font: 900 1.5rem/1 var(--head);
+    }
+    @media (min-width: 1101px) {
+        .with-side.alone {
+            grid-template-columns: minmax(0, 960px);
+        }
+        .read-row.no-rail {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .main > .tags {
+            margin-inline-start: 80px;
+        }
+    }
+    .contents a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+    }
+    .writer-name a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
 }

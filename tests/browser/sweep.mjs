@@ -104,6 +104,34 @@ function look(width) {
             e.getBoundingClientRect().height < 43.5
         )
             out.push(`small target: ${e.textContent.trim().slice(0, 20) || e.getAttribute('aria-label')}`);
+    // An article: its band, its text beside its sidebar, and what a story without a picture or a known writer shows.
+    if (document.body.innerText && location.pathname !== '/') {
+        const aPage = location.pathname === '/about/';
+        const edge = location.search === '?edge';
+        if (!shown('.story .band h1.hed').length) out.push('no headline on the band');
+        if (!shown('.story .prose').length) out.push('no text');
+        if (all('.story img').some((i) => i.complete && !i.naturalWidth && i.loading !== 'lazy'))
+            out.push('a broken picture');
+        if (aPage && all('.byline, .writer, .side, .share-list').length)
+            out.push('a plain page dressed as a story');
+        if (!aPage && !shown('.byline').length) out.push('no byline');
+        if (!aPage && !all('.share-list a[href^="https://www.facebook.com/sharer/sharer.php?u=http"]').length)
+            out.push('no Facebook share link');
+        if (edge && all('.hero').length) out.push('a story with no picture has a place for one');
+        if (edge && all('.byline .by a, .writer h2 a').length) out.push('a writer with no page is linked');
+        if (edge && document.querySelector('.writer .avatar')?.textContent.trim() !== 'AL')
+            out.push('no initials for the writer');
+        const headings = all('.prose h2').length;
+        if (!aPage && headings >= 3 && all('.contents a').length !== headings)
+            out.push(`${all('.contents a').length} in the contents list for ${headings} headings`);
+        if (filled && !shown('.side .beside').length) out.push('nothing beside the article');
+        const [text, side] = [document.querySelector('.prose'), document.querySelector('.side')];
+        if (width === 1366 && side) {
+            const [t, d] = [text.getBoundingClientRect(), side.getBoundingClientRect()];
+            const gap = document.documentElement.dir === 'rtl' ? t.left - d.right : d.left - t.right;
+            if (gap < 24 || gap > 64) out.push(`${Math.round(gap)}px between the text and the sidebar`);
+        }
+    }
     if (location.pathname === '/' && shown('.card').length < 6)
         out.push(`${shown('.card').length} stories on the home page`);
     if (location.search === '?edge' && location.pathname === '/' && all('.card.text img').length)

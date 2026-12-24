@@ -41,7 +41,7 @@ $app->booted(function ($app): void {
         (fn () => $this->point())->call($active);
     });
     $copy = function (object $o, array $new): object {
-        $values = array_merge(get_object_vars($o), $new);
+        $values = array_merge((fn (): array => get_object_vars($this))->call($o), $new);
         $class = new ReflectionClass($o);
 
         return $class->newInstanceArgs(array_map(fn ($p) => $values[$p->getName()], $class->getConstructor()->getParameters()));
