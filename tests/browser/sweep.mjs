@@ -13,7 +13,7 @@ await Promise.all(
         for (let next = waiting.shift(); next; next = waiting.shift()) {
             const [name, path] = next;
             await page.goto(site + path);
-            if (name === 'rtl') await page.evaluate(() => (document.documentElement.dir = 'rtl'));
+            if (name.startsWith('rtl')) await page.evaluate(() => (document.documentElement.dir = 'rtl'));
             await page.evaluate(() => document.fonts.ready);
             for (const width of [375, 768, 1366]) {
                 await page.setViewportSize({ width, height: 800 });
@@ -29,6 +29,15 @@ ok(
     [...asked].every((o) => o === site || o === 'null'),
     [...asked],
 );
+// Page 2 goes on from page 1: nothing shown again.
+const both = await chrome.page();
+const stories = async (path) => {
+    await both.goto(site + path);
+    return both.evaluate(() => [...document.querySelectorAll('.latest-page .hed a')].map((a) => a.href));
+};
+const first = await stories(pages.front);
+const again = (await stories(pages.page2)).filter((href) => first.includes(href));
+ok('page 2 repeats nothing from page 1', first.length > 6 && again.length === 0, [first.length, ...again]);
 await chrome.close();
 finish(chrome.errors);
 
@@ -36,7 +45,9 @@ function look(width) {
     const out = [];
     const all = (q) => [...document.querySelectorAll(q)];
     const root = document.documentElement;
-    if (all('h1').length !== 1) out.push(`${all('h1').length} h1`);
+    // The preview can't tell Teme it draws a posts page, so that one has the home page's heading too.
+    const postsPage = location.search === '?posts';
+    if (all('h1').length !== (postsPage ? 2 : 1)) out.push(`${all('h1').length} h1`);
     if (!all('h1').some((e) => e.checkVisibility())) out.push('the h1 is hidden');
     if (root.scrollWidth > root.clientWidth) out.push(`scrolls sideways: ${root.scrollWidth} > ${width}`);
     if (!all('link[rel=stylesheet][href*="/themes/banner/"]').length) out.push('not drawn by Banner');
@@ -82,7 +93,7 @@ function look(width) {
         if (!getComputedStyle(e).fontFamily.includes('Sofia Sans'))
             out.push(`small words in ${getComputedStyle(e).fontFamily.slice(0, 20)}`);
     const bare = location.search === '?bare';
-    const filled = location.search === '?fill';
+    const filled = new URLSearchParams(location.search).has('fill');
     if (bare && all('.bar nav a, .foot nav').length) out.push('menus drawn with none chosen');
     if (!filled && all('.ad').length) out.push('an empty ad place takes room');
     if (filled && all('.ad.ad-top, .ad.ad-end').length !== 2) out.push('the ad places are missing');
@@ -120,7 +131,7 @@ function look(width) {
         )
             out.push(`small target: ${e.textContent.trim().slice(0, 20) || e.getAttribute('aria-label')}`);
     // An article: its band, its text beside its sidebar, and what a story without a picture or a known writer shows.
-    if (document.body.innerText && location.pathname !== '/') {
+    if (document.body.innerText && location.pathname !== '/' && !location.pathname.startsWith('/page/')) {
         const aPage = location.pathname === '/about/';
         const edge = location.search === '?edge';
         if (!shown('.story .band h1.hed').length) out.push('no headline on the band');
@@ -140,6 +151,8 @@ function look(width) {
         if (!aPage && headings >= 3 && all('.contents a').length !== headings)
             out.push(`${all('.contents a').length} in the contents list for ${headings} headings`);
         if (filled && !shown('.side .beside').length) out.push('nothing beside the article');
+        if (filled && all('.beside .block').length) out.push('a front page section beside an article');
+        if (filled && !all('.beside .picks .card').length) out.push('no chosen stories beside the article');
         if (width === 1366 && document.querySelector('.side') && !all('.hero').length) {
             const by = Math.abs(
                 document.querySelector('.prose').getBoundingClientRect().top -
@@ -176,7 +189,72 @@ function look(width) {
             if (gap < 24 || gap > 64) out.push(`${Math.round(gap)}px between the text and the sidebar`);
         }
     }
-    if (location.pathname === '/' && shown('.card').length < 6)
+    for (const e of shown('.meta')) if (/, By /.test(e.textContent)) out.push('a capital By inside a line');
+    for (const e of shown('.block header p a'))
+        if (e.offsetHeight > 48) out.push('All stories is on two lines');
+    for (const head of shown('.block > header'))
+        for (const e of head.children)
+            if (
+                e.getBoundingClientRect().right > head.getBoundingClientRect().right + 1 ||
+                e.getBoundingClientRect().left < head.getBoundingClientRect().left - 1
+            )
+                out.push(`${e.textContent.trim().slice(0, 20)} runs past the edge`);
+    // The front page, and the pages after it.
+    const ask = new URLSearchParams(location.search);
+    if (document.querySelector('.latest-page')) {
+        const own = all('.cover .hed a, .also .hed a, .first .hed a, .rows .hed a').map((a) => a.href);
+        if (!ask.has('edge') && new Set(own).size !== own.length) out.push('a story is drawn twice');
+        const covers = all('.cover').length;
+        const alone = location.pathname !== '/' || ask.has('posts');
+        if (covers !== (alone || ask.has('none') ? 0 : 1)) out.push(`${covers} top stories`);
+        if (alone && all('.also, .first, .ad-front').length) out.push('more than the list on a later page');
+        if (ask.has('posts') && !shown('h1').some((e) => e.textContent.trim() === 'All our stories'))
+            out.push('a posts page without its name');
+        if (ask.has('few') && (all('.also, .first').length || all('.rows .card').length !== 2))
+            out.push('three stories are shared out wrongly');
+        if (ask.has('few') && all('.cover .pic').length)
+            out.push('a top story with no picture has a place for one');
+        if (
+            ask.has('none') &&
+            !document.querySelector('.latest-page').innerText.includes('Nothing published yet')
+        )
+            out.push('an empty site says nothing');
+        if (![...ask.keys()].some((k) => ['few', 'none', 'posts'].includes(k)) && !alone) {
+            if (all('.also .card').length !== 3 || all('.first .card').length !== 3)
+                out.push('not three and three');
+            if (!all('.rows .card').length) out.push('nothing in Latest');
+        }
+        if (!ask.has('few') && !ask.has('none') && !shown('.pages [aria-current="page"]').length)
+            out.push('no page numbers');
+        const places = all('.ad-front, .ad-front-middle, .ad-front-latest, .ad-latest').length;
+        if (filled && places !== 4) out.push(`${places} places for ads, not 4`);
+        if (filled) {
+            const band = document.querySelector('.front-band');
+            if (!band || getComputedStyle(band).backgroundColor !== 'rgb(17, 19, 24)')
+                out.push('no black band');
+            if (!ask.has('counts') && !document.querySelector('.block > header h2 a[href*="/"]'))
+                out.push('no section name leads to its page');
+            const grey = all('.front-last .block').map(
+                (e) => getComputedStyle(e).backgroundColor !== 'rgba(0, 0, 0, 0)',
+            );
+            if (!ask.has('counts') && String(grey) !== 'true,false') out.push(`grey sections: ${grey}`);
+        }
+        // No row of a section stops short of its edge.
+        if (width >= 768)
+            for (const grid of all('.block .grid, .first')) {
+                const edge = grid.getBoundingClientRect();
+                const ends = [...grid.children].map((e) => e.getBoundingClientRect());
+                const low = Math.max(...ends.map((r) => r.top));
+                const last = ends.filter((r) => Math.abs(r.top - low) < 2);
+                const reach = Math.max(...last.map((r) => r.right)) - Math.min(...last.map((r) => r.left));
+                if (edge.width - reach > 2)
+                    out.push(
+                        `a gap of ${Math.round(edge.width - reach)}px ends ${grid.closest('.block')?.querySelector('h2')?.textContent ?? 'the row'}`,
+                    );
+            }
+    } else if (location.pathname === '/' || location.pathname.startsWith('/page/'))
+        out.push('not the front page template');
+    if (location.pathname === '/' && !ask.has('few') && !ask.has('none') && shown('.card').length < 6)
         out.push(`${shown('.card').length} stories on the home page`);
     if (location.search === '?edge' && location.pathname === '/' && all('.card.text img').length)
         out.push('a story with no picture holds one');

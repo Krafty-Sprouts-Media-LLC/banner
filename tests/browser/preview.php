@@ -47,16 +47,49 @@ $app->booted(function ($app): void {
         return $class->newInstanceArgs(array_map(fn ($p) => $values[$p->getName()], $class->getConstructor()->getParameters()));
     };
     $views = Illuminate\Support\Facades\View::getFacadeRoot();
+    // Real stories that have pictures, under made-up titles of every length, as the flagship's are.
+    $pictured = function () use ($app, $copy): array {
+        static $made = null;
+        $field = App\Domain\Fields\BuiltInFields::FEATURED_IMAGE;
+        $ids = $made !== null ? [] : Illuminate\Support\Facades\DB::table('contents')->join('content_revisions', 'content_revisions.id', '=', 'contents.published_revision_id')
+            ->where('contents.type', 'post')->whereNotNull('contents.published_at')->whereRaw("contents.fields->?->>'id' is not null", [$field])
+            ->orderByDesc('contents.published_at')->limit(60)->pluck('contents.id')->map(fn ($id): string => (string) $id)->all();
+        $titles = [
+            'Example State Lets You Hunt Possums Year-Round, but Killing a Nuisance Possum Without a Damage Permit Can Still Get You Cited',
+            'Example Holds Dog Owners Liable for Unprovoked Bites by Statute, but Provocation and Trespassing Can End a Claim',
+            'The Law Gives You 48 Hours to Report a Stray Dog You Find',
+            'Example Lets You Keep a Road-Killed Deer, but Only After Law Enforcement Issues You a Salvage Tag',
+            'Example Tracks Thousands of Wildlife Crashes a Year, but November Is the Month Your Odds of Hitting a Deer Peak',
+            'Big Cat Ownership Laws: What Is Banned and Who Is Exempt',
+            'Beaver Season Runs November 1 to April 15, but Body-Gripping Traps Still Need an Emergency Permit',
+            'Types of Eagles',
+            'Example Requires Dead Animals to Be Disposed of Within 72 Hours, and You Cannot Dump Them on Someone Else’s Land',
+            'Are There Coral Snakes Here? What Lives Here and What Doesn’t',
+            'Example Bans Shining Deer With Lights After 11 p.m., but Owners Can Watch Wildlife Earlier on Their Own Land',
+            'Can You Keep an Elk You Hit? What the Law Actually Says',
+        ];
+
+        return $made ??= array_map(fn ($s, int $i) => $copy($s, ['title' => $titles[$i % 12], 'standfirst' => $i % 3 === 0 ? 'A made-up opening sentence, about as long as the ones the flagship’s writers give their stories.' : null]), $all = array_values(array_filter($app->make(App\Domain\Site\ListingViews::class)->items($ids), fn ($s) => $s->image !== null)), array_keys($all));
+    };
+    if (isset($_GET['fill'])) {
+        $views->composer('theme::templates.latest', function ($view) use ($copy, $pictured): void {
+            $page = $view->getData()['page'];
+            $all = $pictured();
+            $view->with('page', $copy($page, ['lead' => $all[0], 'featured' => [], 'feed' => $copy($page->feed, ['items' => array_slice($all, 1, 11)])]));
+        });
+    }
     if (isset($_GET['edge'])) {
         // A title that can't break, a very long one, and stories with no picture and a writer with no account.
-        $views->composer('theme::partials.story-list', function ($view) use ($copy): void {
-            $items = $view->getData()['items'];
+        $views->composer('theme::templates.latest', function ($view) use ($copy): void {
+            $page = $view->getData()['page'];
+            $items = $page->feed->items;
             $plain = ['image' => null, 'standfirst' => null];
-            $view->with('items', [
+            $made = [
                 $copy($items[0], ['title' => str_repeat('Unbreakable', 6), ...$plain]),
                 $copy($items[0], ['title' => rtrim(str_repeat('A very long title that goes on ', 7)), ...$plain]),
                 ...$items,
-            ]);
+            ];
+            $view->with('page', $copy($page, ['lead' => $copy($page->lead, ['title' => str_repeat('Unbreakable', 9), ...$plain]), 'feed' => $copy($page->feed, ['items' => $made])]));
         });
         $views->composer('theme::templates.single', function ($view) use ($copy): void {
             $page = $view->getData()['page'];
@@ -64,7 +97,20 @@ $app->booted(function ($app): void {
             $view->with('page', $copy($page, ['lead' => null, 'leadIsFeatured' => false, 'authors' => [$writer]]));
         });
     }
-    $views->creator('theme::*', function () use ($app): void {
+    foreach (['few', 'none', 'posts'] as $case) {
+        if (! isset($_GET[$case])) {
+            continue;
+        }
+        $views->composer('theme::templates.latest', function ($view) use ($copy, $case): void {
+            $page = $view->getData()['page'];
+            $view->with('page', match ($case) {
+                'few' => $copy($page, ['lead' => $copy($page->lead, ['image' => null]), 'featured' => [], 'feed' => $copy($page->feed, ['items' => array_slice($page->feed->items, 0, 2), 'pagination' => new App\Domain\Site\ViewModels\Pagination(1, 1, null, null)])]),
+                'none' => $copy($page, ['lead' => null, 'featured' => [], 'feed' => $copy($page->feed, ['items' => [], 'pagination' => new App\Domain\Site\ViewModels\Pagination(1, 1, null, null)])]),
+                'posts' => $copy($page, ['feed' => $copy($page->feed, ['subject' => new App\Domain\Site\ViewModels\Subject('posts', 'All our stories')])]),
+            });
+        });
+    }
+    $views->creator('theme::*', function () use ($app, $copy, $pictured): void {
         if (isset($_GET['bare'])) {
             return;
         }
@@ -77,9 +123,12 @@ $app->booted(function ($app): void {
             'social' => ['label' => 's', 'tree' => [$link('Facebook', 'https://facebook.com/example', [], 'facebook'), $link('Pinterest', 'https://www.pinterest.com/example/', [], 'none'), $link('Threads', 'https://threads.com/example', [], 'threads'), $link('X', 'https://x.com/example', [], 'x')]],
         ];
         (fn () => $this->slots ??= $slots)->call($app->make(App\Domain\Menus\SlotMenus::class));
-        if (! isset($_GET['fill'])) {
+        // Once: the cards made below are views too.
+        static $filled = false;
+        if (! isset($_GET['fill']) || $filled) {
             return;
         }
+        $filled = true;
         $design = $app->make(App\Domain\Design\SiteDesign::class);
         $own = ['publisher' => 'Example Media', 'about' => 'A made-up line about the site, for its readers.'] + $design->themeSettings();
         (fn () => $this->themeSettings = $own)->call($design);
@@ -87,7 +136,30 @@ $app->booted(function ($app): void {
         $titles = ['Example Lets You Keep a Found Deer, but Only After an Officer Issues You a Free Salvage Tag', 'Types of Eagles', 'How Many Hours You Have to Report a Stray Dog You Find'];
         $list = '<section><h2>Most read</h2><ol>'.implode('', array_map(fn (string $t): string => '<li><a href="/">'.$t.'</a></li>', $titles)).'</ol></section>';
         $made = ['beside' => $region($list), 'after-content' => $region('<p>A card after the article.</p>')];
-        foreach (['ad-top' => null, 'ad-beside' => null, 'ad-beside-stay' => 1101, 'ad-end' => null] as $slug => $min) {
+        // Sections as the owner would add them: core's Featured posts cards, on real stories.
+        $stories = $pictured();
+        $turn = 0;
+        $named = array_values(array_filter($stories, fn ($s) => $s->kicker !== null))[0]->kicker->name;
+        $card = function (string $slug, ?string $heading, int $count, array $change = [], bool $images = true) use ($stories, $copy, &$turn): string {
+            // Each section starts at another story, except the one that has to hold the story filed under its name.
+            $own = array_map(fn (int $i) => $stories[($turn + $i) % count($stories)], range(0, $count - 1));
+            $turn += $count;
+            $own[0] = $change === [] ? $own[0] : $copy($own[0], $change);
+
+            return view('theme::cards.featured-posts', ['heading' => $heading, 'items' => $own, 'images' => $images, 'region' => $slug, 'regionInfo' => new Teme\Contracts\Cards\CardRegion($slug, 'banner')])->render();
+        };
+        if (isset($_GET['counts'])) {
+            $made['front-first'] = $region(implode('', array_map(fn (string $n): string => $card('front-first', "Set of $n", (int) $n), explode(',', $_GET['counts']))));
+            $made['front-band'] = $region($card('front-band', 'Chosen by us', 4));
+            $made['front-second'] = $region($card('front-second', null, 3).$card('front-second', 'Words only', 5, [], false));
+        } else {
+            $made['front-first'] = $region($card('front-first', $named, 5).$card('front-first', 'Example birds', 3));
+            $made['front-band'] = $region($list);
+            $made['front-second'] = $region($card('front-second', 'Example insects', 3, ['image' => null, 'standfirst' => 'A made-up opening sentence, for a story that has no picture of its own.']));
+            $made['front-last'] = $region($card('front-last', 'Example reptiles', 4).$card('front-last', 'Example mammals', 3));
+        }
+        $made['beside']['html'] .= $card('beside', 'Example picks', 3);
+        foreach (['ad-front' => null, 'ad-front-middle' => null, 'ad-front-latest' => null, 'ad-latest' => null, 'ad-top' => null, 'ad-beside' => null, 'ad-beside-stay' => 1101, 'ad-end' => null] as $slug => $min) {
             $made[$slug] = $region('<span class="fake">'.$slug.'</span>', $min);
         }
         (fn () => $this->drawn = $made + $this->drawn)->call($app->make(App\Domain\Regions\Regions::class));

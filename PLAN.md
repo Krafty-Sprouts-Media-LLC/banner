@@ -14,12 +14,12 @@ The approved design is the working demo in `workshop/Demo/banner/`. Open `index.
 |---|---|---|
 | 0 | The design, the name and this plan | Done, 24/12/2026 |
 | 1 | The frame of every page (header, section bar, phone menu, search, footer, top ad) and the article page with its sidebar, sharing and comments | Done, 24/12/2026 |
-| 2 | The front page: top story, top row, a block for each section, Latest with page numbers, the ad places | Next |
-| 3 | Category, tag, date, writer and search pages, plain pages and "page not found" | |
+| 2 | The front page: top story, top row, a block for each section, Latest with page numbers, the ad places | Done, 24/12/2026 |
+| 3 | Category, tag, date, writer and search pages, plain pages and "page not found" | Next |
 | 4 | The theme's settings, the reply and password pages, error pages, and every printed word ready for translation | |
 | 5 | Checks on real content, screenshots and version 0.1.0 | |
 
-The detailed steps for stage 1 are in `docs/superpowers/plans/2026-12-24-banner-stage-1.md`.
+The detailed steps are in `docs/superpowers/plans/`.
 
 ## Decided
 
@@ -87,7 +87,7 @@ Checked against Teme 2.14.0 on 24/12/2026. What a theme is given hasn't changed 
 |---|---|---|
 | "Most read" | A plugin can count visits and draw its own card. Teme's own counter plugin is planned ([#1048](https://github.com/temecms/teme/issues/1048)) but has no code yet | Offers the places, and styles a list in them |
 | "More in this section" beside an article | A plugin's addition to a place is told the article's sections, so it can draw this | Offers the place. The theme itself draws up to three related stories as "Read next" |
-| A block for each section on the front page | The owner adds a Featured posts card for each. The card doesn't tell the theme its category, so the name can't link to it ([#1403](https://github.com/temecms/teme/issues/1403)) | Styles that card, and copes with any number of sections and stories |
+| A block for each section on the front page | The owner adds a Featured posts card for each. The card doesn't tell the theme its category, so the name can't link to it ([#1403](https://github.com/temecms/teme/issues/1403)) | Styles that card for any number of stories. Its name links to the section when a story in it is filed under a section of that name |
 | The Writers page | A plugin can list the writers' names, but not their page, bio or picture ([#1404](https://github.com/temecms/teme/issues/1404)) | Leaves it out for now |
 | Story counts | Only for the list being shown ([#1405](https://github.com/temecms/teme/issues/1405)) | Drops the numbers elsewhere |
 | An opening sentence on every card | Only an excerpt a person wrote ([#1406](https://github.com/temecms/teme/issues/1406)). A plugin's own card can make one | Shows an excerpt when there is one. Every card also looks right with none |
@@ -108,6 +108,12 @@ Checked against Teme 2.14.0 on 24/12/2026. What a theme is given hasn't changed 
 - **The footer asks "Looking for something?"** The demo's words were about animals.
 - **The writer's box** shows a writer's bio and page. Website and social links are only on a writer's own page, because Teme doesn't give them to an article.
 - **Copy link** is one button among the share buttons. The demo also printed the address in a field.
+
+- **The first seven stories** come from Teme's latest posts: the top story, three beside it and three in a row. Latest carries on after them, so nothing is drawn twice. Pinned posts come first.
+- **"Also today" became "Also new".** The stories beside the top one aren't always from today.
+- **A section's layout follows how many stories its card shows:** one is wide, two or three stand in a row, four are a wide one over three small ones, five a large one beside four small ones, and more add rows of three.
+- **The front page's sections go in three places,** before the black band, after it, and last. The first of the last is the one on grey.
+- **Later pages have the list alone,** without the top story, the sections or their ads.
 
 ## Open
 

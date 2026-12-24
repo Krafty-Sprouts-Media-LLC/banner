@@ -583,17 +583,18 @@
         font-size: 2.75rem;
     }
 
-    .pages {
+    .pages ol {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         gap: 4px;
+    }
+    .pages {
         margin-top: 56px;
         font: 700 1.25rem/1 var(--head);
         font-variant-numeric: tabular-nums;
     }
-    .pages a,
-    .pages span {
+    .pages li > :is(a, span) {
         display: grid;
         place-items: center;
         min-width: 48px;
@@ -608,7 +609,7 @@
         background: var(--dark);
         color: var(--white);
     }
-    .pages .next {
+    .pages .turn {
         margin-inline-start: 12px;
         padding-inline: 20px;
         background: var(--surface);
@@ -985,6 +986,7 @@
         .list {
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
+        .text-two > :first-child,
         .three > :first-child:nth-last-child(3) {
             grid-column: span 2;
         }
@@ -2516,20 +2518,20 @@
         --scale: 0.8;
     }
     /* One section on a tint, from edge to edge, to break the run of white. */
-    .block.tint {
+    .front-last .block:first-child {
         padding-block: 56px 64px;
         background: var(--surface);
         box-shadow: 0 0 0 100vmax var(--surface);
         clip-path: inset(0 -100vmax);
     }
-    .block.tint > header {
+    .front-last .block:first-child > header {
         padding-top: 18px;
     }
-    .tint .card.wide,
-    .tint header p a {
+    .front-last .block:first-child .card.wide,
+    .front-last .block:first-child header p a {
         background: var(--white);
     }
-    .tint header p a:hover {
+    .front-last .block:first-child header p a:hover {
         background: var(--accent);
         color: var(--on-accent);
     }
@@ -2546,7 +2548,7 @@
         .cover.in-band .hed {
             --scale: 1.02;
         }
-        .block.tint {
+        .front-last .block:first-child {
             padding-block: 40px 48px;
         }
     }
@@ -2743,7 +2745,7 @@
         list-style: none;
     }
     /* Whatever the site puts beside the article: a heading like the boxes', and a numbered list like Most read's. */
-    .beside :is(h2, h3) {
+    .beside :is(h2, h3):not(.hed) {
         padding: 13px 16px;
         background: var(--dark);
         color: var(--white);
@@ -3029,5 +3031,178 @@
         .with-side {
             display: block;
         }
+    }
+    /* The front page. */
+    .cover .band .meta {
+        color: var(--on-accent);
+    }
+    .under.only-pic {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .cover.no-pic .band .wrap {
+        padding-bottom: 48px;
+    }
+    .cover.no-pic .under {
+        display: block;
+        margin-top: 0;
+    }
+    .cover.no-pic .also {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px var(--gap);
+        padding-top: 40px;
+    }
+    .cover.no-pic .also h2 {
+        grid-column: 1 / -1;
+    }
+    .ad:is(.ad-front, .ad-front-middle, .ad-front-latest) {
+        margin-top: 64px;
+    }
+    .ad:is(.ad-front, .ad-front-latest) .ad-space {
+        min-height: 90px;
+    }
+    .with-rail .ad-latest {
+        position: sticky;
+        top: 88px;
+        align-self: start;
+        margin: 0;
+    }
+    .ad-latest .ad-space {
+        min-height: 600px;
+    }
+    .with-rail:not(:has(.ad-latest)) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .sections .teme-region > * + * {
+        margin-top: var(--between);
+    }
+    .block > header h1 {
+        font: 900 clamp(3rem, 6vw, 4.5rem) / 0.84 var(--name);
+        text-transform: uppercase;
+    }
+    .block header p a {
+        white-space: nowrap;
+    }
+    .nothing {
+        margin-block: 64px;
+        font: 400 1.3125rem/1.42 var(--read);
+    }
+    /* The black band takes any card. A list in it is set large, and a numbered one keeps its numbers. */
+    .front-band {
+        margin-top: var(--between);
+        padding-block: 64px 72px;
+        background: var(--dark);
+        color: var(--white);
+    }
+    .front-band :is(h2, h3) {
+        margin-bottom: 36px;
+        font: 900 3rem/1 var(--head);
+    }
+    .front-band :is(ol, ul) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px 72px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        counter-reset: place;
+    }
+    .front-band li {
+        display: flex;
+        gap: 18px;
+        font: 700 1.625rem/1.12 var(--head);
+        text-wrap: pretty;
+        counter-increment: place;
+    }
+    .front-band ol > li::before {
+        content: counter(place);
+        color: var(--accent-on-dark);
+        font: 900 4rem/0.8 var(--name);
+    }
+    .front-band li a {
+        display: block;
+        margin-block: -10px;
+        padding-block: 10px;
+    }
+    /* An odd number: the first is the largest, and stands beside the next two. */
+    @media (min-width: 900px) {
+        .front-band li:first-child:nth-last-child(odd):not(:only-child) {
+            grid-row: span 2;
+            font-size: 2.5rem;
+            line-height: 1.04;
+        }
+    }
+    .front-band li a:hover {
+        color: var(--accent-on-dark);
+    }
+    .front-band :focus-visible {
+        outline-color: var(--accent-on-dark);
+    }
+    /* Chosen stories in a sidebar, or after an article. */
+    .picks > h2 {
+        padding: 13px 16px;
+        background: var(--dark);
+        color: var(--white);
+        font: 800 1.375rem/1 var(--head);
+    }
+    .picks .stack {
+        display: grid;
+        gap: 24px;
+        padding-top: 20px;
+    }
+    .beside .teme-region > * + * {
+        margin-top: 40px;
+    }
+    @media (max-width: 1100px) {
+        .with-rail .ad-latest {
+            position: static;
+        }
+        .ad-latest .ad-space {
+            min-height: 250px;
+        }
+    }
+    @media (max-width: 899px) {
+        .cover.no-pic .also {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .ad:is(.ad-front, .ad-front-middle, .ad-front-latest) {
+            margin-top: 48px;
+        }
+        .ad:is(.ad-front, .ad-front-latest) .ad-space {
+            min-height: 250px;
+        }
+        .front-band {
+            padding-block: 40px 48px;
+        }
+        .front-band :is(h2, h3) {
+            margin-bottom: 24px;
+            font-size: 2.25rem;
+        }
+        .front-band :is(ol, ul) {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 24px;
+        }
+        .front-band li {
+            font-size: 1.375rem;
+        }
+        .front-band ol > li::before {
+            font-size: 3rem;
+        }
+    }
+    @media (max-width: 599px) {
+        .pages .turn {
+            margin-inline-start: 0;
+        }
+    }
+    .block > header :is(h1, h2) {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+    @media (max-width: 599px) {
+        .block > header {
+            flex-wrap: wrap;
+        }
+    }
+    .pages li:first-child .turn {
+        margin-inline-start: 0;
     }
 }

@@ -16,13 +16,14 @@ A magazine theme for Teme (`krafty-sprouts/banner`, code `banner`), designed for
 | `views/layouts/base.blade.php` | Every page's frame |
 | `views/templates/` | One file for each kind of page. `index` is the floor for those not drawn yet |
 | `views/partials/` | The pieces. Each opens with a comment saying what it is given |
+| `views/cards/featured-posts.blade.php` | Teme's Featured posts card as a front page section, a list on the black band, or a sidebar list |
 | `views/partials/headline.blade.php` | The headline rule: a title's length to `data-fit` |
 | `assets/css/theme.css`, `assets/js/theme.js` | The sources |
 | `public/build/` | What `node build.mjs` writes. Committed, never edited by hand |
 | `tests/` | The checks, below |
 | `../../Demo/banner/` | The approved design as working pages. Not in this repository: it holds a site's own articles |
 
-Some rules in `theme.css` wait for stages 2 and 3: the front page's and the lists'.
+Some rules in `theme.css` wait for stage 3, the lists'.
 
 ## Rules
 
@@ -49,10 +50,10 @@ node tests/words.mjs                     # every word can be translated
 node tests/version.mjs                   # one version, within Teme's budgets
 node tests/browser/run.mjs               # every page, at three widths, and what the script does
 node tests/browser/run.mjs --saved sweep # one check, on the pages saved last time
-node tests/browser/preview.mjs           # balafama wearing Banner, at http://127.0.0.1:8212/. Ctrl+C stops it
+node tests/browser/preview.mjs           # balafama wearing Banner, at http://127.0.0.1:8312/. Ctrl+C stops it
 ```
 
-The preview is read-only: it wears Banner, with made-up menus, in its own memory only. Add `?fill` for made-up cards and ads in every place, `?bare` for no menus, `?edge` for the awkward cases and `?sections=25` for that many sections. Balafama's own theme is never changed.
+The preview is read-only: it wears Banner, with made-up menus, in its own memory only. Add `?fill` for made-up cards, titles and ads in every place, `?fill&counts=1,2,6` for sections of those sizes, `?few` and `?none` for a new site, `?bare` for no menus, `?edge` for the awkward cases and `?sections=25` for that many sections. Balafama's own theme is never changed.
 
 And from `balafama/`: `TEME_THEME_PATHS=workshop/themes/banner php artisan teme:theme:check banner`.
 

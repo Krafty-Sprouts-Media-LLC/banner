@@ -9,6 +9,7 @@ It was designed for [Animal of Things](https://animalofthings.com/), by [Krafty 
 ## What it draws so far
 
 - **Every page:** the header, a bar of sections that stays in view, a menu and a search panel, and the footer.
+- **The front page,** with your sections, a black band, and the latest stories.
 - **Articles and plain pages,** with sharing, a list of headings, the writer, related stories and comments.
 - **Everything else** falls to a simple page that lists the newest stories, until its stage is built.
 
@@ -16,7 +17,8 @@ It was designed for [Animal of Things](https://animalofthings.com/), by [Krafty 
 
 1. Under **Content › Navigation**, give its places a menu. Each is optional: **Section bar** (your sections), **Publisher line** (your sister sites), **Footer** (pages such as About) and **Follow icons** (your social pages). Links placed under another link in a menu aren't drawn; those under a heading are.
 2. Under **Settings › Design**, add the publisher's name and a line about the site, and turn off what you don't want on articles.
-3. Under **Content › Regions**, fill *Beside the article* and *After the article*, and the four *Ad placements*. A numbered list beside the article, such as a plugin's Most read, is drawn in Banner's style.
+3. Under **Content › Regions**, build the front page. Add a **Featured posts** card for each section to *Front page: your first sections*, *sections after the black band* or *your last sections*. Give it the section's name as its heading, choose its category, and say how many stories it shows. Three, four and five each look different. The black band takes one card, such as a plugin's Most read or stories you choose.
+4. In the same place, fill *Beside the article* and *After the article*, and the eight *Ad placements*. A numbered list beside the article, such as a plugin's Most read, is drawn in Banner's style.
 
 ## Licence
 

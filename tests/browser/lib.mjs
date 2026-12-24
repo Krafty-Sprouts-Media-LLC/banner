@@ -8,13 +8,15 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 export const theme = fileURLToPath(new URL('../../', import.meta.url));
 export const root = resolve(process.env.TEME_ROOT ?? join(theme, '../../..'));
 export const saved = join(theme, 'tests/browser/.saved');
-export const port = Number(process.env.BANNER_PORT ?? 8211);
+export const port = Number(process.env.BANNER_PORT ?? 8311);
 export const site = `http://127.0.0.1:${port}`;
 const herd = join(homedir(), '.config/herd/bin/php84/php.exe');
 export const php = process.env.PHP_BIN ?? (existsSync(herd) ? herd : 'php');
 
 // Real pages of balafama. The words after a ? are switches preview.php reads: fill puts made-up cards and ads in every
-// place, bare takes the menus away, edge gives the awkward cases, sections=N gives that many sections.
+// place, bare takes the menus away, edge gives the awkward cases, sections=N gives that many sections, counts=1,2 sets how
+// many stories each front page section has, few and none leave a site with three stories and with none, and posts makes it
+// a posts page.
 export const pages = {
     front: '/',
     article:
@@ -31,7 +33,14 @@ export const pages = {
     sections3: '/?sections=3',
     sections7: '/?sections=7',
     sections25: '/?sections=25',
-    // The sweep turns this one right to left.
+    page2: '/page/2/',
+    frontFilled: '/?fill',
+    counts: '/?fill&counts=1,2,6,7,8,11',
+    few: '/?few',
+    none: '/?none',
+    posts: '/?posts',
+    // The sweep turns these two right to left.
+    rtlFront: '/?fill&turned',
     rtl: '/the-15-most-popular-vegan-protein-sources/?turned',
 };
 const byAddress = Object.fromEntries(Object.entries(pages).map(([name, path]) => [path, name]));

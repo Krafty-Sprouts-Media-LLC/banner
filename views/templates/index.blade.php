@@ -6,6 +6,6 @@
         @unless ($isFront)
             <h1 class="page-title">{{ __('Newest stories') }}</h1>
         @endunless
-        <x-teme::items type="post" :limit="6" partial="partials.story-list" />
+        <x-teme::items type="post" :limit="6" partial="partials.newest" />
     </div>
 @endsection

@@ -55,9 +55,17 @@
         "social": "Follow icons"
     },
     "regions": {
+        "front-first": { "label": "Front page: your first sections", "max": 8 },
+        "front-band": { "label": "Front page: the black band, such as most read", "max": 1 },
+        "front-second": { "label": "Front page: sections after the black band", "max": 8 },
+        "front-last": { "label": "Front page: your last sections, the first on grey", "max": 8 },
         "beside": { "label": "Beside the article, such as most read", "max": 4 },
         "after-content": { "label": "After the article", "max": 5 },
         "ad-top": { "label": "Above the header, every page", "group": "Ad placements", "size": "970x90", "max": 3 },
+        "ad-front": { "label": "Front page, after the top stories", "group": "Ad placements", "size": "970x90", "max": 3 },
+        "ad-front-middle": { "label": "Front page, between sections", "group": "Ad placements", "size": "970x250", "max": 3 },
+        "ad-front-latest": { "label": "Front page, before Latest", "group": "Ad placements", "size": "970x90", "max": 3 },
+        "ad-latest": { "label": "Beside Latest, staying in view", "group": "Ad placements", "size": "300x600", "max": 3 },
         "ad-beside": { "label": "Beside the article, first", "group": "Ad placements", "size": "300x250", "max": 3 },
         "ad-beside-stay": { "label": "Beside the article, staying in view, computers only", "group": "Ad placements", "size": "300x250", "minWidth": 1101, "max": 3 },
         "ad-end": { "label": "Above the footer, every page", "group": "Ad placements", "size": "970x250", "max": 3 }
