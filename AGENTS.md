@@ -36,7 +36,7 @@ A magazine theme for Teme (`krafty-sprouts/banner`, code `banner`), designed for
 8. **Every printed word goes through `__()`,** in plain English and as a whole phrase with a `:place` for each name, never in pieces, and every direction is logical (`inline-start`, never `left`).
 9. **Never commit a site's articles, people or pictures.** This repository is public.
 10. **Never run Teme's tests on balafama.** They empty its database.
-11. **A release waits for the owner's yes, every time.**
+11. **A release waits for the owner's yes, every time.** On the yes: date the changelog's heading (`## 1.2.3 - dd/MM/yyyy`), commit, push, then `git tag -a v1.2.3 -m "Banner 1.2.3"` and push the tag. The workflow checks it and publishes the release. Never move or delete a pushed tag.
 
 A gap in Teme goes on temecms/teme's issues and into `FINDINGS.md`, never worked around in silence.
 
@@ -45,16 +45,21 @@ A gap in Teme goes on temecms/teme's issues and into `FINDINGS.md`, never worked
 ```bash
 node build.mjs                           # after any change to assets/
 php tests/logic/run.php                  # the headline rule
+php tests/logic/opening.php              # when an excerpt is shown over the text
 node tests/words.mjs                     # every word can be translated, and lang/en.json lists them (--write puts it right)
 node tests/version.mjs                   # one version, within Teme's budgets
 node tests/browser/run.mjs               # every page, at three widths, and what the script does
 node tests/browser/run.mjs --saved sweep # one check, on the pages saved last time
+node tests/browser/real.mjs              # some 70 real articles that hold every kind of block; minutes, so run it before a release
+node tests/browser/screenshots.mjs       # the pictures in screenshots/, all made up, with the preview running
 node tests/browser/preview.mjs           # balafama wearing Banner, at http://127.0.0.1:8312/. Ctrl+C stops it
 ```
 
 The preview is read-only: it wears Banner, with made-up menus, in its own memory only. Add `?fill` for made-up cards, titles and ads in every place, `?fill&counts=1,2,6` for sections of those sizes, `?few` and `?none` for a new site, `?fill` or `?one` on a list, `?off` for every setting switched, `?long` for texts 40% longer, `?bare` for no menus, `?edge` for the awkward cases and `?sections=25` for that many sections. Balafama's own theme is never changed.
 
 And from `balafama/`: `TEME_THEME_PATHS=workshop/themes/banner php artisan teme:theme:check banner`.
+
+`BANNER_STORIES=<folder>` gives `real.mjs` articles from another site, as `stories.json` and `contents.json`. Keep that folder out of this repository.
 
 The checks measure; they don't see. Look at the changed pages yourself, on a phone and a computer.
 

@@ -4,7 +4,7 @@ Written for the people who run a site. The newest version comes first.
 
 ## 0.1.0 - not released
 
-Being built in stages. So far:
+The first version. It needs Teme 1.23.0 or newer.
 
 - The frame of every page: a header with search, the site's name and follow icons; a bar of sections that stays in view; a menu and a search panel, on phones too; and a footer whose columns follow how many sections there are.
 - Headlines sized by the length of their title, so long and short ones take about the same room.

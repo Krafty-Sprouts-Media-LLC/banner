@@ -47,7 +47,6 @@ export const pages = {
     tagEmpty: '/tag/festive/',
     date: '/2020/03/',
     writer: '/author/iamkingsleyf/',
-    writerOne: '/author/abdullahi/',
     listFilled: '/category/dogs/?fill',
     listOne: '/category/health/?one',
     writerFilled: '/author/iamkingsleyf/?fill',

@@ -29,9 +29,7 @@
                 <x-teme::around-title where="before" />
                 @include('theme::partials.headline', ['title' => $page->title, 'level' => $isFront ? 2 : 1])
                 <x-teme::around-title where="after" />
-                @if (($page->standfirst ?? '') !== '')
-                    <p class="stand">{{ $page->standfirst }}</p>
-                @endif
+                @include('theme::partials.opening', ['excerpt' => $page->standfirst, 'body' => $page->bodyHtml])
                 @unless ($plain)
                     <div class="top-row">
                         @include('theme::partials.byline', ['page' => $page])

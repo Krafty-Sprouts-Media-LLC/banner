@@ -112,6 +112,17 @@ $app->booted(function ($app): void {
             $reply = fn () => $app->make(App\Domain\Site\RespondViews::class)->reply('01erd614b8000000nfce30stj5');
             $errors = array_map(fn (string $f): array => ['field' => $f, 'message' => "A made-up message about the $f", 'target' => "c-$f"], ['text', 'name', 'email', 'url']);
 
+            // For tests/browser/real.mjs: articles that between them hold every kind of block, the longest and shortest, and the pages.
+            if ($_GET['show'] === 'real') {
+                $of = fn (string $where, string $order, int $many): array => array_column(Illuminate\Support\Facades\DB::select("select '/' || p.path || '/' as u from contents c join content_revisions r on r.id = c.published_revision_id join paths p on p.target_id = c.id::text and p.is_current and p.target_type = 'content' where c.status = 'published' and c.deleted_at is null and c.visibility = 'public' and $where order by $order limit $many"), 'u');
+                $urls = [...$of("c.type = 'page'", 'c.id', 30), ...$of("c.type = 'post'", 'length(r.title) desc', 5), ...$of("c.type = 'post'", 'length(r.title)', 3), ...$of("c.type = 'post'", 'r.word_count desc', 3), ...$of("c.type = 'post'", 'r.word_count', 3), ...$of("c.type = 'post'", 'md5(c.id::text)', 10)];
+                foreach (['orderedList', 'horizontalRule', 'embed', 'image', 'table', 'button', 'blockquote', 'imported', 'codeBlock', 'faq', 'plugin-card'] as $type) {
+                    $urls = [...$urls, ...$of("r.document->'content' @> '[{\"type\": \"$type\"}]'", 'md5(c.id::text)', 3)];
+                }
+
+                return response()->json(array_values(array_unique($urls)));
+            }
+
             return match ($_GET['show']) {
                 'locked' => $draw('protected', $locked),
                 'wrong' => $draw('protected', $locked->withError('That isn’t the password. Check it, then try again.')),
@@ -128,6 +139,18 @@ $app->booted(function ($app): void {
             };
         };
         $pending->setAction(['uses' => $show] + array_diff_key($pending->getAction(), ['controller' => true]));
+    }
+    // One of the flagship's articles, from the file BANNER_STORIES names, as Teme's importer would bring it in. Never kept.
+    if (isset($_GET['story']) && is_dir((string) getenv('BANNER_STORIES'))) {
+        $views->composer('theme::templates.single', function ($view) use ($app, $copy): void {
+            $read = fn (string $file): array => json_decode((string) file_get_contents(getenv('BANNER_STORIES')."/$file.json"), true);
+            $slug = (string) $_GET['story'];
+            $story = $read('stories')['stories'][$slug];
+            $ids = new App\Domain\Cards\HeadingIds;
+            $document = $app->make(App\Domain\ManageApi\HtmlBodies::class)->convert($read('contents')[$slug])['document'];
+            $body = $app->make(App\Domain\Cards\DocumentRenderer::class)->html($document, new App\Domain\Cards\RenderContext($app->make(App\Domain\Cards\LinkResolver::class), headings: $ids));
+            $view->with('page', $copy($view->getData()['page'], ['title' => $story['title'], 'standfirst' => $story['excerpt'], 'bodyHtml' => $body, 'headings' => $ids->outline(), 'lead' => null, 'leadIsFeatured' => false, 'comments' => null, 'related' => []]));
+        });
     }
     // Settings as an owner could have them, put in what this request remembers of them and never in the store behind it.
     if (isset($_GET['off'])) {

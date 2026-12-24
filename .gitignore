@@ -10,3 +10,5 @@ public/hot
 tests/browser/.saved/
 # The executor's own notes
 .superpowers/
+# Pictures taken while working
+/undefined/

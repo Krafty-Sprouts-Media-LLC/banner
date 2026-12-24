@@ -1,6 +1,7 @@
 // The version is the same everywhere: node tests/version.mjs
 // With a tag, as the release does it: node tests/version.mjs v1.2.3 > notes.md
 // That also asks for a dated heading, and prints the version's changelog as the release's notes.
+import { execFileSync } from 'node:child_process';
 import { gzipSync } from 'node:zlib';
 import { readdirSync, readFileSync } from 'node:fs';
 
@@ -30,6 +31,12 @@ for (const [kind, most] of [
     if (size > most * 1024)
         problems.push(`The ${kind} is ${(size / 1024).toFixed(1)} KB; the most is ${most} KB.`);
 }
+
+// This repository is public, so no picture of a site's own goes into it: only Banner's screenshots, which are made up.
+const kept = execFileSync('git', ['ls-files'], { cwd: new URL('../', import.meta.url), encoding: 'utf8' });
+for (const file of kept.split('\n'))
+    if (/\.(png|jpe?g|webp|gif|avif|html?)$/i.test(file) && !file.startsWith('screenshots/'))
+        problems.push(`${file} is in the repository. Only screenshots/ may hold pictures.`);
 
 if (problems.length) {
     console.error(problems.join('\n'));

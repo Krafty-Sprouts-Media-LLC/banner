@@ -1,0 +1,72 @@
+name: Checks
+
+# On every push: the built files match their sources, and the version agrees. The
+# checks that need Teme and real content run on balafama (see AGENTS.md).
+#
+# On a version tag, once those pass: publishes the GitHub release, with that
+# version's changelog as its notes. A tag is what sites install, so push one only
+# on the owner's yes, and never move or delete it afterwards.
+
+on:
+    push:
+        branches: [main]
+        tags: ['v*']
+    pull_request:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    check:
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - name: The built files are the sources, built
+              run: |
+                  node build.mjs
+                  if [ -n "$(git status --porcelain public/build)" ]; then
+                      git status --short public/build
+                      echo "::error::Run node build.mjs and commit public/build."
+                      exit 1
+                  fi
+
+            - name: One version, within Teme's budgets
+              run: node tests/version.mjs
+
+            - name: Every word can be translated
+              run: node tests/words.mjs
+
+            - name: The headline rule, and the opening sentence
+              run: php tests/logic/run.php && php tests/logic/opening.php
+
+            - name: Scripts parse
+              run: for f in assets/js/*.js tests/browser/*.mjs; do node --check "$f"; done
+
+    release:
+        if: startsWith(github.ref, 'refs/tags/v')
+        needs: check
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        permissions:
+            contents: write
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - name: Publish the release
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  TAG: ${{ github.ref_name }}
+              run: |
+                  node tests/version.mjs "$TAG" > "$RUNNER_TEMP/notes.md"
+                  if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+                      echo "$TAG is already released."
+                  else
+                      gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --title "Banner ${TAG#v}" --notes-file "$RUNNER_TEMP/notes.md"
+                  fi

@@ -334,7 +334,7 @@ function look([width, words]) {
             if (empty && !root.innerText.includes('Nothing here yet')) out.push('an empty list says nothing');
             if (empty && all('.card').length !== 6) out.push('an empty list leads nowhere');
             if (ask.has('one') && all('.rows, .toolbar').length) out.push('a list drawn for one story');
-            if (!empty && !ask.has('one') && !path.includes('abdullahi') && !all('.rows .card').length)
+            if (!empty && !ask.has('one') && !all('.rows .card').length)
                 out.push('no list');
             if (later && !/Page 2 of/.test(root.innerText)) out.push('no page number');
             if (!empty && !/\d stor(y|ies)/.test(document.querySelector('.count')?.textContent ?? ''))

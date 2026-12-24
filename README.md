@@ -1,26 +1,75 @@
 # Banner
 
-A bold magazine theme for [Teme](https://github.com/temecms/teme). A banner headline is one that runs across the whole page. Banner sets its top story that way, and sizes every other headline by the length of its title, so a site with long titles keeps an even page.
+A bold magazine theme for [Teme](https://github.com/temecms/teme) that sizes every headline by the length of its title, so long titles never break the page.
 
-It was designed for [Animal of Things](https://animalofthings.com/), by [Krafty Sprouts Media](https://kraftysprouts.com). Any Teme site will be able to use it.
+It was designed for [Animal of Things](https://animalofthings.com/), by [Krafty Sprouts Media](https://kraftysprouts.com). Any site on Teme 1.23.0 or newer can use it.
 
-> **Not ready to install.** The theme is being built in stages. [PLAN.md](PLAN.md) says what is done and what is next.
+![The front page: a long title running across a yellow band, with three more stories beside its picture](screenshots/front.png)
 
-## What it draws so far
+## What it looks like
 
-- **Every page:** the header, a bar of sections that stays in view, a menu and a search panel, and the footer.
-- **The front page,** with your sections, a black band, and the latest stories.
-- **Articles and plain pages,** with sharing, a list of headings, the writer, related stories and comments.
-- **Lists:** categories, tags, dates and writers, with links to change their order when Settings › Reading allows more than one.
-- **Search and "page not found".**
-- **Replies, older comments, passwords and errors.**
+- **Headlines that fit.** A short title is set large and a long one smaller, so both take about the same room. None is cut off.
+- **A front page** that opens on one story across the whole page, then your own sections, a black band for a list such as most read, and the latest stories.
+- **Articles** with share buttons, a list of the article's headings that follows the reader, the writer, related stories and comments.
+- **Pages of their own** for categories, tags, dates, writers, search, "page not found", replies, passwords and errors.
+- **A bar of your sections** that stays in view, and a full-height menu on phones.
+- **Places for ads** that belong to no ad network and take no room while they are empty.
+
+| An article | A category | On a phone |
+|---|---|---|
+| ![An article with the most read beside it](screenshots/article.png) | ![A category with buttons for the ones around it](screenshots/section.png) | ![The front page on a phone](screenshots/phone.png) |
+
+The stories and pictures in these are made up.
 
 ## Set it up
 
-1. Under **Content › Navigation**, give its places a menu. Each is optional: **Section bar** (your sections), **Publisher line** (your sister sites), **Footer** (pages such as About) and **Follow icons** (your social pages). Links placed under another link in a menu aren't drawn; those under a heading are.
-2. Under **Settings › Design**, add the publisher's name and a line about the site, and turn off what you don't want on articles.
-3. Under **Content › Regions**, build the front page. Add a **Featured posts** card for each section to *Front page: your first sections*, *sections after the black band* or *your last sections*. Give it the section's name as its heading, choose its category, and say how many stories it shows. Three, four and five each look different. The black band takes one card, such as a plugin's Most read or stories you choose.
-4. In the same place, fill *Beside articles and lists* and *After the article*, and the nine *Ad placements*. A numbered list beside the article, such as a plugin's Most read, is drawn in Banner's style.
+1. Add the theme's folder to `TEME_THEME_PATHS`, or install the package, then check it: `php artisan teme:theme:check banner`.
+2. Choose it under **Themes**.
+3. Under **Content › Navigation**, give its places a menu. Each is optional:
+   - **Section bar**: your sections.
+   - **Publisher line**: your sister sites.
+   - **Footer**: pages such as About and Contact. The first three also show at the top.
+   - **Follow icons**: your social pages.
+
+   Links placed under another link in a menu aren't drawn. Those under a heading are.
+4. Under **Settings › Design**, add the publisher's name and a line about the site, and turn off what you don't want on articles.
+5. Under **Content › Regions**, build the front page and fill the places beside and after articles. An empty place shows nothing.
+
+## Setting up the front page
+
+The top story is the newest one you pinned, and the next three pinned stand beside it. With nothing pinned, the newest stories are used.
+
+Under them come your sections. Add a **Featured posts** card for each to *Front page: your first sections*, *sections after the black band* or *your last sections*. The first of your last sections sits on grey. What a section looks like depends on how many stories its card shows:
+
+| Stories | What it looks like |
+|---|---|
+| 1 | One wide story |
+| 2 or 3 | A row |
+| 4 | A wide story over three small ones |
+| 5 | A large story beside four small ones |
+| 6, 9 or 12 | Rows of three |
+| 7 or 10 | A wide story over rows of three |
+| 8 or 11 | A large story beside four small ones, over rows of three |
+
+Give a section the same name as its category, and it gets a link to all of that category's stories.
+
+The **black band** takes one card: a plugin's numbered list, or stories you choose yourself. Banner doesn't count reads.
+
+## Places for ads
+
+| Place | Size on computers | Where |
+|---|---|---|
+| Above the header | 970x90 | Every page with something to read |
+| After the top stories | 970x90 | Front page |
+| Between sections | 970x250 | Front page |
+| Before Latest | 970x90 | Front page |
+| Beside Latest and every list, staying in view | 300x600 | Front page, lists and search |
+| In a list, after the fifth story | 728x90 | Lists and search |
+| Beside articles and lists, first | 300x250 | Articles, lists and search |
+| Beside the article, staying in view | 300x250 | Articles, computers only |
+| Above the footer | 970x250 | Every page with something to read |
+
+Pages with nothing to read, such as errors and passwords, have no ads. On phones the top place keeps room for 320x100 and the others for 300x250.
 
 ## Translate it
 
@@ -28,4 +77,4 @@ Banner is in English. To word it in another language, copy `lang/en.json` to a f
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE). The fonts are Sofia Sans and Source Serif 4, under the SIL Open Font License; their licences are in `public/fonts`. The icons are Phosphor (MIT).
+MIT. See [LICENSE](LICENSE). The fonts are Sofia Sans and Source Serif 4, under the SIL Open Font License; their licences are in `public/fonts`. The icons are Phosphor's, under the MIT licence in `public/PHOSPHOR-LICENSE.txt`.

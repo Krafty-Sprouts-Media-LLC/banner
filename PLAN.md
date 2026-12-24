@@ -123,6 +123,9 @@ Checked against Teme 2.14.0 on 24/12/2026. What a theme is given hasn't changed 
 - **Two settings were added:** Read next can be turned off, and the site's name can stand beside a logo that is only a mark.
 - **Every text is a whole phrase,** listed in `lang/en.json` for translators. No translation ships yet.
 
+- **An article's opening sentence** is left off the band when the text begins with the same words, as the flagship's do.
+- **Quotations, buttons, code and small headings** inside articles have a look of their own. The demo's articles held none.
+
 ## Open
 
 - **Which ad sizes the flagship will really use.** The table above is the design's. The ad network may want others.
