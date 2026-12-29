@@ -462,7 +462,7 @@ function look([width, words]) {
                 out.push(`the brand colour is ${band.backgroundColor} with ${band.color}`);
             for (const q of [width < 900 ? '.bar-name' : '.head .name', '.foot .name']) {
                 const name = document.querySelector(q);
-                if (!name.querySelector('img') || !/balafama/i.test(name.innerText))
+                if (!name.querySelector('img') || name.innerText.trim() === '')
                     out.push(`${q} lacks the logo or the name`);
             }
         }

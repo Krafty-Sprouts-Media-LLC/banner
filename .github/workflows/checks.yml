@@ -1,7 +1,8 @@
 name: Checks
 
 # On every push: the built files match their sources, and the version agrees. The
-# checks that need Teme and real content run on balafama (see AGENTS.md).
+# checks that need Teme and real content run on a site, with
+# node tests/browser/run.mjs.
 #
 # On a version tag, once those pass: publishes the GitHub release, with that
 # version's changelog as its notes. A tag is what sites install, so push one only

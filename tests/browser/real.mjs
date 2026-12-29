@@ -1,5 +1,5 @@
 // Banner on real articles, more than the everyday checks look at: node tests/browser/real.mjs
-// It asks the preview for a mix of balafama's that holds every kind of block. With BANNER_STORIES naming a folder with
+// It asks the preview for a mix of the site's that holds every kind of block. With BANNER_STORIES naming a folder with
 // stories.json and contents.json, it draws those articles too, as Teme's importer would bring them in.
 // It takes some minutes, so run.mjs leaves it out. Everything it saves stays in .saved/, which is never committed.
 import { spawn } from 'node:child_process';

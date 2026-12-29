@@ -1,6 +1,6 @@
 <?php
 
-// balafama wearing Banner, for the browser checks and to look at: tests/browser/run.mjs starts it, and
+// The site wearing Banner, for the browser checks and to look at: tests/browser/run.mjs starts it, and
 // node tests/browser/preview.mjs leaves it running. Read-only and GET only: the active theme, the menus and the made-up
 // places are set in this process's memory, never saved, and the page cache is off.
 // It uses Teme's own classes, so a Teme update may break it. It never ships.
@@ -47,7 +47,7 @@ $app->booted(function ($app): void {
         return $class->newInstanceArgs(array_map(fn ($p) => $values[$p->getName()], $class->getConstructor()->getParameters()));
     };
     $views = Illuminate\Support\Facades\View::getFacadeRoot();
-    // Real stories that have pictures, under made-up titles of every length, as the flagship's are.
+    // Real stories that have pictures, under made-up titles of every length, as a magazine's are.
     $pictured = function () use ($app, $copy): array {
         static $made = null;
         $field = App\Domain\Fields\BuiltInFields::FEATURED_IMAGE;
@@ -69,7 +69,7 @@ $app->booted(function ($app): void {
             'Can You Keep an Elk You Hit? What the Law Actually Says',
         ];
 
-        return $made ??= array_map(fn ($s, int $i) => $copy($s, ['title' => $titles[$i % 12], 'standfirst' => $i % 3 === 0 ? 'A made-up opening sentence, about as long as the ones the flagship’s writers give their stories.' : null]), $all = array_values(array_filter($app->make(App\Domain\Site\ListingViews::class)->items($ids), fn ($s) => $s->image !== null)), array_keys($all));
+        return $made ??= array_map(fn ($s, int $i) => $copy($s, ['title' => $titles[$i % 12], 'standfirst' => $i % 3 === 0 ? 'A made-up opening sentence, about as long as the ones a magazine’s writers give their stories.' : null]), $all = array_values(array_filter($app->make(App\Domain\Site\ListingViews::class)->items($ids), fn ($s) => $s->image !== null)), array_keys($all));
     };
     if (isset($_GET['fill'])) {
         $views->composer('theme::templates.latest', function ($view) use ($copy, $pictured): void {
@@ -97,7 +97,7 @@ $app->booted(function ($app): void {
             $view->with('page', $copy($page, ['lead' => null, 'leadIsFeatured' => false, 'authors' => [$writer]]));
         });
     }
-    // Pages balafama can't show on its own, drawn at the address core's script asks for waiting comments.
+    // Pages a site can't show on its own, drawn at the address core's script asks for waiting comments.
     if (isset($_GET['show'])) {
         $router = $app['router'];
         $router->getRoutes()->refreshNameLookups();
@@ -140,7 +140,7 @@ $app->booted(function ($app): void {
         };
         $pending->setAction(['uses' => $show] + array_diff_key($pending->getAction(), ['controller' => true]));
     }
-    // One of the flagship's articles, from the file BANNER_STORIES names, as Teme's importer would bring it in. Never kept.
+    // An article from another site, from the file BANNER_STORIES names, as Teme's importer would bring it in. Never kept.
     if (isset($_GET['story']) && is_dir((string) getenv('BANNER_STORIES'))) {
         $views->composer('theme::templates.single', function ($view) use ($app, $copy): void {
             $read = fn (string $file): array => json_decode((string) file_get_contents(getenv('BANNER_STORIES')."/$file.json"), true);

@@ -1,4 +1,4 @@
-{{-- The site's social links as icons, from the menu in the Follow icons place. A link with no mark of its own shows its words. Teme doesn't name Pinterest, so its address is read here (see FINDINGS.md). $words shows each link's words beside its icon. --}}
+{{-- The site's social links as icons, from the menu in the Follow icons place. A link with no mark of its own shows its words. Teme doesn't name Pinterest, so its address is read here. $words shows each link's words beside its icon. --}}
 @if (($navigation['social'] ?? []) !== [])
     <ul class="follow" aria-label="{{ __('Follow :name', ['name' => $site->name]) }}">
         @foreach ($navigation['social'] as $item)

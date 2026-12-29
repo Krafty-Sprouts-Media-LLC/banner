@@ -1,9 +1,9 @@
-// Banner's browser checks, on balafama's real content: node tests/browser/run.mjs
+// Banner's browser checks, on a site's real content: node tests/browser/run.mjs
 // Name one or more to run only those: node tests/browser/run.mjs ads parity
 // --saved uses the pages saved last time, for a second look after changing a check rather than the theme.
 //
 // It starts private, read-only previews (preview.php), saves each page once, runs the checks on the copies side by side,
-// and stops the previews. It needs Chrome, balafama's database, and Teme's node_modules.
+// and stops the previews. It needs Chrome, the site's database, and Teme's node_modules.
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, openSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

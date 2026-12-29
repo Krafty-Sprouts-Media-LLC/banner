@@ -38,6 +38,11 @@ for (const file of kept.split('\n'))
     if (/\.(png|jpe?g|webp|gif|avif|html?)$/i.test(file) && !file.startsWith('screenshots/'))
         problems.push(`${file} is in the repository. Only screenshots/ may hold pictures.`);
 
+// Nor do working notes: plans, gaps and instructions stay on the computer they are written on.
+for (const file of kept.split('\n'))
+    if (/^(AGENTS|CLAUDE|PLAN|FINDINGS)\.md$|^docs\//.test(file))
+        problems.push(`${file} is in the repository. Working notes stay out of it.`);
+
 if (problems.length) {
     console.error(problems.join('\n'));
     process.exit(1);

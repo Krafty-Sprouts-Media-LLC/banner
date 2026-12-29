@@ -6,9 +6,9 @@ Thumbs.db
 node_modules/
 vendor/
 public/hot
-# Copies of balafama pages the browser checks work from
+# Copies of pages the browser checks work from
 tests/browser/.saved/
-# The executor's own notes
+# Scratch files
 .superpowers/
 # Pictures taken while working
 /undefined/

@@ -13,7 +13,12 @@ export const site = `http://127.0.0.1:${port}`;
 const herd = join(homedir(), '.config/herd/bin/php84/php.exe');
 export const php = process.env.PHP_BIN ?? (existsSync(herd) ? herd : 'php');
 
-// Real pages of balafama. The words after a ? are switches preview.php reads: fill puts made-up cards and ads in every
+// What differs from site to site, in site.local.json beside this file, which isn't in the repository:
+// a writer with stories, by the last part of their page's address.
+const local = new URL('site.local.json', import.meta.url);
+export const { writer = 'admin' } = existsSync(local) ? JSON.parse(readFileSync(local, 'utf8')) : {};
+
+// Real pages of the site. The words after a ? are switches preview.php reads: fill puts made-up cards and ads in every
 // place, bare takes the menus away, edge gives the awkward cases, sections=N gives that many sections, counts=1,2 sets how
 // many stories each front page section has, few and none leave a site with three stories and with none, and posts makes it
 // a posts page. On a list, fill also gives it a parent, children, a description and choices of order.
@@ -46,10 +51,10 @@ export const pages = {
     tag: '/tag/condition/',
     tagEmpty: '/tag/festive/',
     date: '/2020/03/',
-    writer: '/author/iamkingsleyf/',
+    writer: `/author/${writer}/`,
     listFilled: '/category/dogs/?fill',
     listOne: '/category/health/?one',
-    writerFilled: '/author/iamkingsleyf/?fill',
+    writerFilled: `/author/${writer}/?fill`,
     search: '/?s=fear',
     searchNone: '/?s=zzqqxx%3Cb%3E',
     searchKind: '/?s=dishabiliophobia&section=page',

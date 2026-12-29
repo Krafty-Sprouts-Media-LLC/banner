@@ -1,4 +1,4 @@
-// balafama wearing Banner, to look at while building: node tests/browser/preview.mjs, then open the address it prints.
+// The site wearing Banner, to look at while building: node tests/browser/preview.mjs, then open the address it prints.
 // Read-only (see preview.php). Ctrl+C stops it. BANNER_PORT, TEME_ROOT and PHP_BIN change where it runs and with what.
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
