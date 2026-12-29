@@ -81,19 +81,19 @@ Each place belongs to no ad network and takes no room while it is empty.
 
 ## Where each part of the demo comes from
 
-Checked against Teme 2.14.0 on 24/12/2026. What a theme is given hasn't changed since 2.2.0, but a **plugin** can now supply much of the rest, as a card the owner places in one of Banner's places. Read from Teme's documents and code, not yet tried: balafama runs 2.2.0.
+Checked against Teme 4.12.2 on 29/12/2026, by reading its documents and code. Banner 0.1.0 has run on 2.2.0 only. `FINDINGS.md` lists every gap with its issue.
 
-| In the demo | In Teme 2.14.0 | What Banner does |
+| In the demo | In Teme 4.12.2 | What Banner 0.1.0 does |
 |---|---|---|
-| "Most read" | A plugin can count visits and draw its own card. Teme's own counter plugin is planned ([#1048](https://github.com/temecms/teme/issues/1048)) but has no code yet | Offers the places, and styles a list in them |
-| "More in this section" beside an article | A plugin's addition to a place is told the article's sections, so it can draw this | Offers the place. The theme itself draws up to three related stories as "Read next" |
-| A block for each section on the front page | The owner adds a Featured posts card for each. The card doesn't tell the theme its category, so the name can't link to it ([#1403](https://github.com/temecms/teme/issues/1403)) | Styles that card for any number of stories. Its name links to the section when a story in it is filed under a section of that name |
-| The Writers page | A plugin can list the writers' names, but not their page, bio or picture ([#1404](https://github.com/temecms/teme/issues/1404)) | Leaves it out for now |
-| Story counts | Only for the list being shown ([#1405](https://github.com/temecms/teme/issues/1405)) | Drops the numbers elsewhere |
-| An opening sentence on every card | Only an excerpt a person wrote ([#1406](https://github.com/temecms/teme/issues/1406)). A plugin's own card can make one | Shows an excerpt when there is one. Every card also looks right with none |
-| Oldest first on a list | Newest, Most read and A to Z. More sorts are planned ([#790](https://github.com/temecms/teme/issues/790), [#1200](https://github.com/temecms/teme/issues/1200)) | Shows the choices Teme gives over every list, the front page's too. The site allows them under Settings › Reading |
-| A Pinterest icon | Not named by Teme ([#1407](https://github.com/temecms/teme/issues/1407)) | Reads it from the link's address |
-| A fixed picture shape | No crop a theme can ask for | Crops with the stylesheet. The article page shows the picture whole |
+| "Most read" | Not yet ([#1759](https://github.com/temecms/teme/issues/1759)). A plugin's own card can show one | Offers the places, and styles a list in them |
+| "More in this section" beside an article | Not yet ([#1888](https://github.com/temecms/teme/issues/1888)). A plugin's addition to a place can draw it | Offers the place, and draws up to three related stories as "Read next" |
+| A block for each section on the front page | A Featured posts card for each, which now tells the theme its category | Links the name when a story in it is filed under a section of that name |
+| The Writers page | `<x-teme::writers>` | Leaves it out for now |
+| Story counts | On each category's link, and for the whole site | Drops the numbers elsewhere than the list being shown |
+| An opening sentence on every card | `opening()` on each story | Shows an excerpt when there is one. Every card also looks right with none |
+| Oldest first on a list | Newest, Most read and A to Z. More are planned ([#790](https://github.com/temecms/teme/issues/790), [#1200](https://github.com/temecms/teme/issues/1200)) | Shows the choices Teme gives over every list, the front page's too. The site allows them under Settings › Reading |
+| A Pinterest icon | Named by Teme | Reads it from the link's address |
+| A fixed picture shape | Not yet ([#1994](https://github.com/temecms/teme/issues/1994)) | Crops with the stylesheet. The article page shows the picture whole |
 
 ## Needs the owner's yes
 
