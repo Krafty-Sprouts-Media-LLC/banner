@@ -2,6 +2,10 @@
 
 Written for the people who run a site. The newest version comes first.
 
+## 0.2.3 - not released yet
+
+- The places in the sidebar are called Sidebar under Regions, where they said "Beside". What you have in them stays.
+
 ## 0.2.2 - 01/01/2027
 
 - **A menu for the links at the top right**, called Top links, under Content › Navigation. While it is empty the first three of the footer's links show there, as before.

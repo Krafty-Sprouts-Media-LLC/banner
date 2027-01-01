@@ -35,7 +35,7 @@ The articles and pictures in these are made up.
 
    Links placed under another link in a menu aren't drawn. Those under a heading are.
 4. Under **Themes › Customise**, add the publisher's name and a line about the site, and turn off what you don't want on articles.
-5. Under **Regions**, fill the places beside and after articles. An empty place shows nothing. The **In this article** card lists an article's headings there.
+5. Under **Regions**, fill the sidebar and the place after articles. An empty place shows nothing. The **In this article** card lists an article's headings there.
 
 A writer's links, from *On your author page* in their profile, show on their page and under their articles.
 
@@ -71,10 +71,10 @@ The **black band** takes one card: a plugin's numbered list, or articles you cho
 | After the top articles | 970x90 | Front page |
 | Between sections | 970x250 | Front page |
 | Before Latest | 970x90 | Front page |
-| Beside Latest and every list, staying in view | 300x600 | Front page, lists and search |
+| Sidebar: tall ad that stays in view | 300x600 | Front page, lists and search |
 | In a list, after the fifth article | 728x90 | Lists and search |
-| Beside articles and lists, first | 300x250 | Articles, lists and search |
-| Beside the article, staying in view | 300x250 | Articles, computers only |
+| Sidebar: first ad | 300x250 | Articles, lists and search |
+| Sidebar: ad that stays in view | 300x250 | Articles, computers only |
 | Above the footer | 970x250 | Every page with something to read |
 
 Pages with nothing to read, such as errors and passwords, have no ads. On phones the top place keeps room for 320x100 and the others for 300x250.
