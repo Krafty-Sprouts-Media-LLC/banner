@@ -141,6 +141,12 @@ function look([width, words]) {
     const bare = location.search === '?bare';
     const filled = new URLSearchParams(location.search).has('fill');
     if (bare && all('.bar nav a, .foot nav').length) out.push('menus drawn with none chosen');
+    // Teme's Social links stand in for the Follow icons menu, and only for an empty one.
+    const follows = [...document.querySelectorAll('.foot .follow a')];
+    if (location.search === '?bare&social' && (follows.length !== 6 || all('.foot .follow svg').length !== 5))
+        out.push(`${follows.length} social links in the footer, with ${all('.foot .follow svg').length} icons`);
+    if (location.search === '?social' && (follows.length !== 4 || follows.some((a) => a.href.includes('youtube'))))
+        out.push('Social links shown beside the Follow icons menu');
     if (!filled && all('.ad').length) out.push('an empty ad place takes room');
     if (filled && all('.ad-list').length > 1) out.push('the ad in a list is there twice');
     if (filled && all('.ad.ad-top, .ad.ad-end').length !== 2) out.push('the ad places are missing');

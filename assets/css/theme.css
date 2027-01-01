@@ -1230,6 +1230,7 @@
     }
     .follow {
         display: flex;
+        flex-wrap: wrap;
         justify-content: flex-end;
         gap: 4px;
     }
@@ -1238,6 +1239,10 @@
         place-items: center;
         width: 48px;
         height: 48px;
+    }
+    .follow svg {
+        width: 22px;
+        height: 22px;
     }
     .follow a:hover {
         background: var(--accent);

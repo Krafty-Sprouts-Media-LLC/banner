@@ -51,6 +51,8 @@ export const pages = {
     crimson: '/gotv-error-codes/?tone=crimson',
     grey: '/category/dogs/?tone=grey',
     bare: '/?bare',
+    social: '/?bare&social',
+    menuFirst: '/?social',
     sections3: '/?sections=3',
     sections7: '/?sections=7',
     sections25: '/?sections=25',

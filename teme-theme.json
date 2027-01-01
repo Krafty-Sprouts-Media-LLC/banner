@@ -2,7 +2,7 @@
     "manifest": 1,
     "code": "banner",
     "name": "Banner",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "description": "A bold magazine theme that sizes every headline by the length of its title, so long titles never break the page.",
     "author": "Krafty Sprouts Media, LLC",
     "author_url": "https://kraftysprouts.com",
@@ -10,7 +10,7 @@
     "license": "MIT",
     "screenshot": "screenshots/front.png",
     "screenshots": [
-        { "path": "screenshots/front.png", "caption": "The front page: the top story's long title across the page, with three more beside it" },
+        { "path": "screenshots/front.png", "caption": "The front page: the top article's long title across the page, with three more beside it" },
         { "path": "screenshots/article.png", "caption": "An article, with the most read and its own headings beside it" },
         { "path": "screenshots/section.png", "caption": "A category, with the ones above and under it" },
         { "path": "screenshots/phone.png", "caption": "The front page on a phone" }

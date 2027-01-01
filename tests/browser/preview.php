@@ -182,6 +182,10 @@ $app->booted(function ($app): void {
             $view->with('page', $copy($view->getData()['page'], ['title' => $story['title'], 'standfirst' => $story['excerpt'], 'bodyHtml' => $body, 'headings' => $ids->outline(), 'lead' => null, 'leadIsFeatured' => false, 'comments' => null, 'related' => []]));
         });
     }
+    // Teme's own Social links: networks Banner has a mark for, one it hasn't, and a site that is no network.
+    if (isset($_GET['social'])) {
+        $set('general', ['social_links' => array_map(fn (string $url): array => ['url' => $url, 'name' => ''], ['https://www.facebook.com/example', 'https://x.com/example', 'https://www.pinterest.com/example', 'https://www.instagram.com/example', 'https://www.youtube.com/@example', 'https://news.example.org/us'])]);
+    }
     // Every setting the other way, with a logo and a brand colour.
     if (isset($_GET['off'])) {
         $logo = Illuminate\Support\Facades\DB::table('media')->where('kind', 'image')->whereNull('deleted_at')->where('width', '>', Illuminate\Support\Facades\DB::raw('height * 2'))->orderBy('id')->value('id');

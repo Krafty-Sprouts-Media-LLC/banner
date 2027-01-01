@@ -30,7 +30,7 @@ The articles and pictures in these are made up.
    - **Section bar**: your sections. The colours and the front page follow this menu, so link it to your categories.
    - **Publisher line**: your sister sites.
    - **Footer**: pages such as About and Contact. The first three also show at the top.
-   - **Follow icons**: your social pages.
+   - **Follow icons**: your social pages. Leave it empty to use **Social links** from Settings › General.
 
    Links placed under another link in a menu aren't drawn. Those under a heading are.
 4. Under **Themes › Customise**, add the publisher's name and a line about the site, and turn off what you don't want on articles.
