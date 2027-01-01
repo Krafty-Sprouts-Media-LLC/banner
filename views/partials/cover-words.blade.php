@@ -7,4 +7,8 @@
 @if ($opening !== '')
     <p class="stand">{{ $opening }}</p>
 @endif
-<p class="meta">@include('theme::partials.authors', ['authors' => $by ? $item->authors : [], 'topic' => $in ? $item->kicker : null])@if ($by || $in)<br>@endif<time datetime="{{ $item->published->format(DATE_ATOM) }}">{{ $item->publishedText }}</time></p>
+<p class="meta">
+    @include('theme::partials.authors', ['authors' => $by ? $item->authors : [], 'topic' => $in ? $item->kicker : null])
+    @if ($by || $in)<br>@endif
+
+    @include('theme::partials.date', ['inside' => false])</p>

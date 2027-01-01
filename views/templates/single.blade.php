@@ -1,6 +1,6 @@
 {{--
     An article: its title on the band with who wrote it and ways to share, then its picture and text beside a sidebar of
-    whatever the site puts there, its headings and an ad. A plain page has its title, its picture and its text.
+    whatever the site puts there, more from its section and an ad. A plain page has its title, its picture and its text.
 --}}
 @extends('theme::layouts.base')
 
@@ -9,9 +9,13 @@
     $on = fn (string $key): bool => (bool) ($themeSettings[$key] ?? true);
     $address = str_starts_with($page->url, 'http') ? $page->url : rtrim($site->url, '/').'/'.ltrim($page->url, '/');
     $headings = array_values(array_filter($page->headings, fn (array $heading): bool => $heading['level'] === 2));
-    $contents = ! $plain && $on('show_contents') && count($headings) >= 3;
     $talk = $page->comments !== null && ($page->comments->open || $page->comments->count > 0);
-    $side = $contents;
+    $beside = $plain ? '' : trim(view('theme::partials.place', ['name' => 'beside', 'headings' => $headings])->render());
+    $after = trim(view('theme::partials.place', ['name' => 'after-content', 'headings' => $headings])->render());
+    $more = ! $plain && $on('show_more') && $page->kicker !== null && $page->kicker->count() > 1;
+    $side = $beside !== '' || $more;
+    $caption = trim((string) $page->lead?->caption);
+    $credit = trim((string) $page->lead?->credit);
 @endphp
 @unless ($plain)
     @section('progress', '1')
@@ -19,7 +23,6 @@
 
 @section('main')
     @unless ($plain)
-        @regionHasContent('beside') @php($side = true) @endregionHasContent
         @regionHasContent('ad-beside') @php($side = true) @endregionHasContent
         @regionHasContent('ad-beside-stay') @php($side = true) @endregionHasContent
     @endunless
@@ -48,8 +51,7 @@
         <div @class(['wrap', 'with-side', 'alone' => ! $side])>
             <div class="main">
                 @if ($page->lead !== null && $page->leadIsFeatured)
-                    @php($caption = trim(($page->lead->caption ?? '').' '.($page->lead->credit ?? '')))
-                    <figure class="hero"><x-teme::image :id="$page->lead->id" context="feature" :priority="true" :alt="$page->lead->alt" :decorative="$page->lead->decorative" />@if ($caption !== '')<figcaption>{{ $caption }}</figcaption>@endif</figure>
+                    <figure class="hero"><x-teme::image :id="$page->lead->id" context="feature" :priority="true" :alt="$page->lead->alt" :decorative="$page->lead->decorative" />@if ($caption !== '' || $credit !== '')<figcaption>{{ $caption }} @if ($credit !== '')<span class="credit">{{ $credit }}</span>@endif</figcaption>@endif</figure>
                 @endif
                 <div @class(['read-row', 'no-rail' => $plain || ! $on('show_share'), 'first' => $page->lead === null || ! $page->leadIsFeatured])>
                     @if (! $plain && $on('show_share'))
@@ -75,21 +77,21 @@
                         @include('theme::partials.writer', ['authors' => $page->authors])
                     @endif
                 @endunless
-                @regionHasContent('after-content')
-                    <div class="after"><x-teme::region name="after-content" /></div>
-                @endregionHasContent
+                @if ($after !== '')
+                    <div class="after">{!! $after !!}</div>
+                @endif
                 @include('theme::partials.comments', ['comments' => $page->comments])
             </div>
             @if ($side)
                 <div class="side">
-                    @regionHasContent('beside')
-                        <div class="beside"><x-teme::region name="beside" /></div>
-                    @endregionHasContent
+                    @if ($beside !== '')
+                        <div class="beside">{!! $beside !!}</div>
+                    @endif
                     @include('theme::partials.ad', ['region' => 'ad-beside'])
-                    <div class="stay">
-                        @includeWhen($contents, 'theme::partials.contents', ['headings' => $headings])
-                        @include('theme::partials.ad', ['region' => 'ad-beside-stay'])
-                    </div>
+                    @if ($more)
+                        <x-teme::items type="post" :term="$page->kicker" :limit="4" :unique="true" partial="partials.more-in" />
+                    @endif
+                    <div class="stay">@include('theme::partials.ad', ['region' => 'ad-beside-stay'])</div>
                 </div>
             @endif
         </div>

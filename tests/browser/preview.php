@@ -86,6 +86,18 @@ $app->booted(function ($app): void {
             $view->with('page', $copy($page, ['lead' => $all[0], 'featured' => [], 'feed' => $copy($page->feed, ['items' => array_slice($all, 1, 11)])]));
         });
     }
+    if (isset($_GET['fill'])) {
+        // A picture with a caption and a credit, and a change a week after publishing, not more.
+        $views->composer('theme::templates.single', function ($view) use ($copy, $pictured): void {
+            $page = $view->getData()['page'];
+            $view->with('page', $copy($page, [
+                'lead' => $copy($pictured()[0]->image, ['caption' => 'A made-up caption, long enough to run on to a second line where the screen is a narrow one.', 'credit' => 'Photo by A Reader']),
+                'leadIsFeatured' => true,
+                'updated' => $page->published->modify('+7 days'),
+                'updatedText' => 'A week later',
+            ]));
+        });
+    }
     if (isset($_GET['edge'])) {
         // A title that can't break, a very long one, and stories with no picture and a writer with no account.
         $views->composer('theme::templates.latest', function ($view) use ($copy): void {
@@ -269,7 +281,8 @@ $app->booted(function ($app): void {
         $region = fn (string $html, ?int $min = null): array => ['html' => $html, 'before' => '', 'after' => '', 'start' => '', 'end' => '', 'undeclared' => false, 'minWidth' => $min];
         $titles = ['Example Lets You Keep a Found Deer, but Only After an Officer Issues You a Free Salvage Tag', 'Types of Eagles', 'How Many Hours You Have to Report a Stray Dog You Find'];
         $list = '<section><h2>Most read</h2><ol>'.implode('', array_map(fn (string $t): string => '<li><a href="/">'.$t.'</a></li>', $titles)).'</ol></section>';
-        $made = ['beside' => $region($list), 'after-content' => $region('<p>A card after the article.</p>')];
+        $own = '<div class="card-theme card-theme-contents" data-theme-card="banner:contents">'.view('theme::cards.own.contents')->render().'</div>';
+        $made = ['beside' => $region($own.$list), 'after-content' => $region('<p>A card after the article.</p>')];
         // Sections as the owner would add them: core's Featured posts cards, on real stories.
         $stories = $pictured();
         $turn = 0;
@@ -299,6 +312,8 @@ $app->booted(function ($app): void {
         foreach (['ad-list' => null, 'ad-front' => null, 'ad-front-middle' => null, 'ad-front-latest' => null, 'ad-latest' => null, 'ad-top' => null, 'ad-beside' => null, 'ad-beside-stay' => 1101, 'ad-end' => null] as $slug => $min) {
             $made[$slug] = $region('<span class="fake">'.$slug.'</span>', $min);
         }
+        // An ad that brings its own label, as Ad Placr's does.
+        $made['ad-beside'] = $region('<div class="adplacr"><p class="adplacr__label">Advertisement</p><span class="fake">ad-beside</span></div>');
         (fn () => $this->drawn = $made + $this->drawn)->call($app->make(App\Domain\Regions\Regions::class));
     });
 });

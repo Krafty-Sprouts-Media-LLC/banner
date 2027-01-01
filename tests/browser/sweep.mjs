@@ -200,8 +200,38 @@ function look([width, words]) {
         if (edge && document.querySelector('.writer .avatar')?.textContent.trim() !== 'AL')
             out.push('no initials for the writer');
         const headings = all('.prose h2').length;
-        if (!aPage && location.search !== '?off' && headings >= 3 && all('.contents a').length !== headings)
-            out.push(`${all('.contents a').length} in the contents list for ${headings} headings`);
+        const wanted = filled && headings >= 3 ? headings : 0;
+        if (all('.contents a').length !== wanted)
+            out.push(`${all('.contents a').length} in the contents list, not ${wanted}`);
+        for (const e of all('.contents li').slice(0, 1))
+            if (getComputedStyle(e, '::before').content !== 'none') out.push('the article’s headings are numbered');
+        if (document.body.innerHTML.includes('banner-contents-->')) out.push('the mark of a card is left in the page');
+        if (parseFloat(getComputedStyle(document.querySelector('.prose')).fontSize) < 20)
+            out.push('the text is smaller than 20px');
+        if (!aPage && all('.byline time').length !== 1) out.push(`${all('.byline time').length} dates, not one`);
+        if (filled && document.querySelector('.byline').textContent.includes('A week later'))
+            out.push('a change within a week replaced the date');
+        const caption = document.querySelector('.hero figcaption');
+        if (filled && !caption?.querySelector('.credit')) out.push('no credit under the picture');
+        if (caption) {
+            const [under, above] = [caption, caption.previousElementSibling].map((e) => e.getBoundingClientRect());
+            if (Math.abs(under.top - above.bottom) > 1 || Math.abs(under.width - above.width) > 1)
+                out.push('the caption stands apart from its picture');
+            const words = document.createRange();
+            words.selectNodeContents(caption);
+            if (words.getBoundingClientRect().left < 10) out.push('the caption touches the edge of the screen');
+        }
+        if (all('.more-in .hed a').some((a) => a.pathname === location.pathname))
+            out.push('the article is offered beside itself');
+        const bio = shown('.writer-bio')[0];
+        if (bio && width === 375 && bio.getBoundingClientRect().left - bio.closest('.writer').getBoundingClientRect().left > 24)
+            out.push('the writer’s words are squeezed beside the picture');
+        const more = bio?.parentElement.querySelector('.button');
+        if (more && more.getBoundingClientRect().top - bio.getBoundingClientRect().bottom < 10)
+            out.push('a button touches the writer’s words');
+        for (const ad of shown('.ad:has(.adplacr__label)'))
+            if ([...ad.querySelectorAll('p')].filter((e) => e.checkVisibility()).length !== 1)
+                out.push('an ad labelled twice');
         if (filled && !shown('.side .beside').length) out.push('nothing beside the article');
         if (filled && all('.beside .block').length) out.push('a front page section beside an article');
         if (filled && !all('.beside .picks .card').length) out.push('no chosen stories beside the article');
@@ -510,7 +540,7 @@ function look([width, words]) {
             for (let node = walk.nextNode(); node; node = walk.nextNode())
                 if (
                     words.includes(node.data.trim()) &&
-                    !node.parentElement.closest('script, style, .prose, .kinds a:not(:first-child)')
+                    !node.parentElement.closest('script, style, .prose, .adplacr, .kinds a:not(:first-child)')
                 )
                     missed.add(node.data.trim());
             for (const e of all('[aria-label], [placeholder]'))

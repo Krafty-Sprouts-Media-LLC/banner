@@ -8,6 +8,7 @@
 @php
     $kind ??= 'top';
     $level ??= 3;
+    $named = ($section ?? true) && $item->kicker !== null;
     $bare = $item->image === null || ! ($pictures ?? true);
     $shape = match (true) {
         $kind === 'row' => 'rowcard'.($bare ? ' nopic' : ''),
@@ -27,6 +28,9 @@
         @elseif ($words !== '')
             <p class="dek">{{ $words }}</p>
         @endif
-        <p class="meta">@if (($section ?? true) && $item->kicker !== null)<a href="{{ $item->kicker->url }}">{{ $item->kicker->name }}</a>, @endif<time datetime="{{ $item->published->format(DATE_ATOM) }}">{{ $item->publishedText }}</time>@if (($author ?? false) && $item->authors !== []), @include('theme::partials.authors', ['authors' => $item->authors, 'inside' => true])@endif</p>
+        <p class="meta">
+            @if ($named)<a href="{{ $item->kicker->url }}">{{ $item->kicker->name }}</a>, @endif
+
+            @include('theme::partials.date', ['inside' => $named])@if (($author ?? false) && $item->authors !== []), @include('theme::partials.authors', ['authors' => $item->authors, 'inside' => true])@endif</p>
     </div>
 </article>

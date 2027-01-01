@@ -95,13 +95,23 @@
         { "key": "front_topics", "type": "terms", "taxonomy": "category", "label": "Show these sections instead", "description": "Leave it empty to follow the section menu.", "group": "Sections", "fieldset": "latest", "default": [] },
         { "key": "front_each", "type": "select", "label": "Articles in each section", "description": "Mixed gives neighbouring sections different layouts.", "group": "Sections", "fieldset": "latest", "options": { "mixed": "Mixed, 3 to 5", "3": "3, in a row", "4": "4, a wide one over three", "5": "5, a large one beside four" }, "default": "mixed" },
         { "key": "show_share", "type": "boolean", "label": "Share buttons on articles", "fieldset": "content", "default": true },
-        { "key": "show_contents", "type": "boolean", "label": "A list of the article's headings beside it", "description": "Shown on wide screens, when an article has three or more main headings.", "fieldset": "content", "default": true },
+        { "key": "show_more", "type": "boolean", "label": "More from the same section, beside the article", "description": "Its newest articles, up to four.", "fieldset": "content", "default": true },
         { "key": "show_progress", "type": "boolean", "label": "A line that shows how far the reader has read", "fieldset": "content", "default": true },
         { "key": "show_writer", "type": "boolean", "label": "About the writer, after the article", "fieldset": "content", "default": true },
         { "key": "show_related", "type": "boolean", "label": "Read next, after the article", "description": "Up to three articles that share its sections or tags.", "fieldset": "content", "default": true }
     ],
     "assets": { "manifest": "public/build/manifest.json", "entries": ["assets/css/theme.css", "assets/js/theme.js"] },
     "composers": [],
-    "cards": { "replaces": [] },
+    "cards": {
+        "replaces": [],
+        "provides": {
+            "contents": {
+                "label": "In this article",
+                "description": "A list of the article's main headings, when it has three or more. For the places beside and after an article.",
+                "icon": "list",
+                "keywords": ["contents", "headings", "table of contents"]
+            }
+        }
+    },
     "speculation": true
 }

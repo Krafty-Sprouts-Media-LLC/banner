@@ -5,6 +5,6 @@
     @endif
     <p class="meta">
         @include('theme::partials.authors', ['authors' => $page->authors, 'topic' => $page->kicker])
-        <br><time datetime="{{ $page->published->format(DATE_ATOM) }}">{{ $page->publishedText }}</time>@if ($page->updated !== null), {!! strtr(e(__('updated :date')), [':date' => '<time datetime="'.e($page->updated->format(DATE_ATOM)).'">'.e($page->updatedText).'</time>']) !!}@endif
+        <br>@include('theme::partials.date', ['item' => $page])
     </p>
 </div>

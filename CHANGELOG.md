@@ -8,6 +8,13 @@ It needs Teme 5.0 or newer.
 
 - **A colour for each section.** Every page wears the colour of its own section, and the front page that of its top article. Each section in your section menu gets a colour by its place there, and you can give up to three another. After the update this is on: to keep the site as it was, choose **Yellow and black** under Themes › Customise › Site › Colours.
 - **The front page builds its sections by itself**, from the categories in your section menu and in its order. Choose how many, which ones, and how many articles each shows, under Customise › Latest posts. No article shows twice. Sections you added by hand under Regions stay, after these. Set the number to 0 to have only your own.
+- **One date on an article and in every list:** when it was published, or "Updated …" in its place when it was changed more than 7 days later.
+- **More in the same section**, beside every article. Turn it off under Customise › Content.
+- **The list of an article's headings is a card now**, called In this article. After the update it no longer shows by itself: to have it, add the card under Regions, to "Beside articles and lists" or "After the article".
+- A caption and a credit stand on a strip under their picture, and no longer touch the edge of a phone's screen.
+- Article text is 20px on phones, as on computers.
+- About the writer: on phones the bio has the full width, and the button no longer touches it.
+- An ad from Ad Placr shows the word Advertisement once.
 - A card, or the top article, shows the article's opening words when nobody wrote an excerpt.
 - A section's button says how many articles it has, and the search field how many there are on the site.
 - A section you add by hand links to its category whatever you call it.

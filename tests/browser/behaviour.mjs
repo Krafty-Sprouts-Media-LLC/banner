@@ -33,12 +33,12 @@ ok('which lists the sections', (await page.locator('#banner-menu .menu-list a').
 await page.locator('#banner-menu [data-close]').click();
 ok('and Close closes it', !(await open('banner-menu')));
 
-// An article: the contents list follows the reader, the line fills, and Copy link copies.
+// An article with the card "In this article" beside it: the list follows the reader, the line fills, and Copy link copies.
 const story = await chrome.page({
     viewport: { width: 1366, height: 800 },
     permissions: ['clipboard-read', 'clipboard-write'],
 });
-await story.goto(site + pages.list);
+await story.goto(site + pages.filled);
 await story.evaluate(() => {
     const h = document.querySelectorAll('.prose h2')[2];
     scrollTo(0, h.getBoundingClientRect().top + scrollY - 100);
