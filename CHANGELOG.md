@@ -2,7 +2,7 @@
 
 Written for the people who run a site. The newest version comes first.
 
-## 0.2.3 - not released yet
+## 0.2.3 - 01/01/2027
 
 - The places in the sidebar are called Sidebar under Regions, where they said "Beside". What you have in them stays.
 
