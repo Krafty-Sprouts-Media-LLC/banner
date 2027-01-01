@@ -2320,6 +2320,10 @@
         margin-top: 10px;
         font: 800 1.25rem/1 var(--head);
     }
+    .list-head .at {
+        margin-top: 8px;
+        color: var(--text-muted);
+    }
     .person .lh {
         align-items: start;
         gap: 16px 32px;

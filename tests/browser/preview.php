@@ -199,9 +199,15 @@ $app->booted(function ($app): void {
     if (isset($_GET['tone'])) {
         $views->composer('theme::partials.tone', fn ($view) => $view->with('paths', ['/only/']));
     }
-    if (isset($_GET['fill']) || isset($_GET['one'])) {
+    if (isset($_GET['fill']) || isset($_GET['one']) || isset($_GET['pictured'])) {
         $views->composer('theme::templates.archive', function ($view) use ($copy, $pictured): void {
             $page = $view->getData()['page'];
+            // Stories with pictures and nothing beside them, as most sites have; pictured=5 for a short list.
+            if (isset($_GET['pictured'])) {
+                $view->with('page', $copy($page, ['items' => array_slice($pictured(), 0, (int) $_GET['pictured'] ?: 11)]));
+
+                return;
+            }
             if (isset($_GET['one'])) {
                 $view->with('page', $copy($page, ['subject' => $copy($page->subject, ['title' => 'Conservationists']), 'items' => array_slice($page->items, 0, 1), 'total' => 1, 'pagination' => new App\Domain\Site\ViewModels\Pagination(1, 1, null, null)]));
 

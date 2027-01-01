@@ -1,7 +1,7 @@
 {{--
     The top story, given $item and $beside, up to three more. Its headline runs across the band with its opening sentence
     and writer, and its picture overlaps the band. With no picture the others stand in a row under the band.
-    On a list, $aside puts the words beside the picture instead, $signed false leaves out the writer, and $within is the address
+    On a short list, $aside puts the words beside the picture instead. On any list, $signed false leaves out the writer, and $within is the address
     of the section the list is of, which isn't named again.
 --}}
 @php
@@ -30,7 +30,7 @@
                 <section class="also aside" aria-labelledby="banner-also-h">
                     <h2 id="banner-also-h">{{ __('More articles') }}</h2>
                     @foreach ($beside as $other)
-                        @include('theme::partials.card', ['item' => $other, 'kind' => 'mini', 'pictures' => false])
+                        @include('theme::partials.card', ['item' => $other, 'kind' => 'mini', 'pictures' => false, 'section' => $within === null || $other->kicker?->url !== $within])
                     @endforeach
                 </section>
             @endif

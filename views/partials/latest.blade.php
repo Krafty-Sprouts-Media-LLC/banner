@@ -9,9 +9,7 @@
         @else
             <h2 id="banner-latest-h">{{ $chosen[0]['label'] ?? __('Latest') }}</h2>
         @endif
-        @if ($pagination->current > 1)
-            <p>{{ $pagination->total === null ? __('Page :page', ['page' => $pagination->current]) : __('Page :page of :total', ['page' => $pagination->current, 'total' => \Illuminate\Support\Number::format($pagination->total, locale: app()->getLocale())]) }}</p>
-        @endif
+        @include('theme::partials.at')
         @include('theme::partials.sorts', ['at' => 'banner-latest-h'])
     </header>
     <div class="with-rail">

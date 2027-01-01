@@ -369,7 +369,7 @@ function look([width, words]) {
                         `a gap of ${Math.round(edge.width - reach)}px ends ${grid.closest('.block')?.querySelector('h2')?.textContent ?? 'the row'}`,
                     );
             }
-    } else if ((location.pathname === '/' && !ask.has('s')) || location.pathname.startsWith('/page/'))
+    } else if (!ask.has('s') && (location.pathname === '/' || location.pathname.startsWith('/page/')))
         out.push('not the front page template');
     if (/@(include|if|else|end|php|foreach)|\{\{|\$[a-z]+->/i.test(document.body.innerText))
         out.push('the page shows its own code');
@@ -405,6 +405,8 @@ function look([width, words]) {
         if (!root) return void out.push(`not drawn as ${want}`);
         const own = all('.cover .hed a, .rows .hed a').map((a) => a.href);
         if (new Set(own).size !== own.length) out.push('a story is drawn twice');
+        if (ask.has('s') && path.includes('/page/') !== /Page \d+ of/.test(root.innerText))
+            out.push('the page number is missing, or on the first page');
         const later = path.includes('/page/');
         const empty = path.includes('festive');
         if (list) {
@@ -415,7 +417,12 @@ function look([width, words]) {
             if (ask.has('one') && all('.rows, .toolbar').length) out.push('a list drawn for one story');
             if (!empty && !ask.has('one') && !all('.rows .card').length)
                 out.push('no list');
-            if (later && !/Page 2 of/.test(root.innerText)) out.push('no page number');
+            if (/Page \d+ of/.test(root.innerText) !== later) out.push('the page number is missing, or on the first page');
+            // Beside the first story's picture: the next three, or its own words where the list is short.
+            const next = all('.also .hed a').length;
+            const pictured = all('.cover .pic').length > 0;
+            if (next !== (pictured && all('.rows .card').length + next >= 6 ? 3 : 0))
+                out.push(`${next} stories beside the first one's picture`);
             if (!empty && !/\d articles?/.test(document.querySelector('.count')?.textContent ?? ''))
                 out.push('no count of articles');
             const here = document.querySelector('.list-head h1').textContent.trim();

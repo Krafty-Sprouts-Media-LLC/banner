@@ -2,6 +2,11 @@
 
 Written for the people who run a site. The newest version comes first.
 
+## 0.2.2 - not released yet
+
+- On a category's, tag's or writer's page the next three articles stand beside the first one's picture, as on the front page, where there was an empty space. A short list, of six articles or fewer, stays as it was.
+- The page number of a list or a search stands under its count, and only from page 2 on.
+
 ## 0.2.1 - 01/01/2027
 
 - The follow icons at the top, in the menu and in the footer come from **Social links**, under Settings › General, when the Follow icons menu is empty. A menu you already have there stays in use.

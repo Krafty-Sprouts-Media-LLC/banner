@@ -19,6 +19,7 @@
                 @include('theme::partials.find', ['id' => 'banner-find-page', 'look' => 'large', 'value' => $search?->query ?? ''])
                 @if ($found)
                     <p class="count" role="status">{{ $search->totalCapped ? __('More than :count results for “:query”', ['count' => $count, 'query' => $search->query]) : ($search->total === 1 ? __('1 result for “:query”', ['query' => $search->query]) : __(':count results for “:query”', ['count' => $count, 'query' => $search->query])) }}</p>
+                    @include('theme::partials.at', ['pagination' => $page->pagination])
                 @elseif ($asked)
                     <p class="count" role="status">{{ __('Nothing matches “:query”', ['query' => $search->query]) }}</p>
                     <p class="intro">{{ __('Check the spelling, or try a shorter or more general word.') }}</p>

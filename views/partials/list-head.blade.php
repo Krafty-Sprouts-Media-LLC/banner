@@ -49,6 +49,7 @@
                 @if ($total !== null && $total > 0)
                     <p class="count">{{ $total === 1 ? __('1 article') : __(':count articles', ['count' => $number($total)]) }}</p>
                 @endif
+                @include('theme::partials.at', ['pagination' => $page->pagination])
                 @includeWhen(($subject?->links ?? []) !== [], 'theme::partials.reach', ['links' => $subject?->links, 'name' => $title])
             </div>
         </div>
