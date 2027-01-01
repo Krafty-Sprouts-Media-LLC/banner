@@ -9,6 +9,7 @@
                 @if (($person->bio ?? '') !== '')
                     <p class="writer-bio">{{ $person->bio }}</p>
                 @endif
+                @includeWhen(($person->links ?? []) !== [], 'theme::partials.reach', ['links' => $person->links, 'name' => $person->name])
                 @if ($person->url !== '')
                     <p><a class="button" href="{{ $person->url }}">{{ __('All articles by :name', ['name' => $person->name]) }}@include('theme::partials.icon', ['name' => 'arrow-right', 'size' => 18])</a></p>
                 @endif

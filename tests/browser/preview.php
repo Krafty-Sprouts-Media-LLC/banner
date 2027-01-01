@@ -87,12 +87,22 @@ $app->booted(function ($app): void {
         });
     }
     if (isset($_GET['fill'])) {
-        // A picture with a caption and a credit, and a change a week after publishing, not more.
+        // A picture with a caption and a credit, a change a week after publishing, not more, and a writer with links.
+        $profiles = new App\Domain\People\PublicProfiles;
+        (function (): void {
+            $links = [['X', 'https://x.com/example'], ['Facebook', 'https://www.facebook.com/example'], ['LinkedIn', 'https://www.linkedin.com/in/example'], ['Instagram', 'https://www.instagram.com/example']];
+            $this->read['made-up'] = ['role' => null, 'coverage' => null, 'links' => array_map(fn (array $l) => new App\Domain\Site\ViewModels\ProfileLink(...$l), $links)];
+        })->call($profiles);
+        $app->instance(App\Domain\People\PublicProfiles::class, $profiles);
         $views->composer('theme::templates.single', function ($view) use ($copy, $pictured): void {
             $page = $view->getData()['page'];
             $view->with('page', $copy($page, [
                 'lead' => $copy($pictured()[0]->image, ['caption' => 'A made-up caption, long enough to run on to a second line where the screen is a narrow one.', 'credit' => 'Photo by A Reader']),
                 'leadIsFeatured' => true,
+                'authors' => [$copy($page->authors[0], [
+                    'bio' => 'A made-up bio, longer than most, so that it runs on over several lines where the screen is a narrow one. It says what the writer covers, where the facts come from, and how often the dates and rules in their articles are looked at again.',
+                    'account' => 'made-up',
+                ])],
                 'updated' => $page->published->modify('+7 days'),
                 'updatedText' => 'A week later',
             ]));

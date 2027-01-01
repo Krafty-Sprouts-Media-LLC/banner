@@ -103,7 +103,9 @@ const dress = ({ pictures, titles, sections, words, topic }) => {
     all('.beside ol a, .front-band li a').forEach(
         (link, n) => (link.textContent = titles[(n + 2) % titles.length]),
     );
-    all('.picks').forEach((box) => box.remove());
+    all('.picks:not(.more-in)').forEach((box) => box.remove());
+    for (const head of all('.more-in h2')) head.textContent = 'More in Mammals';
+    for (const link of all('.more-in .box-foot a')) link.childNodes[0].textContent = 'All 128 articles';
     for (const name of all('.name a, .bar-name a')) {
         name.textContent = 'Wild & Tame';
         name.style.setProperty('--n', 11);
@@ -153,7 +155,7 @@ const dress = ({ pictures, titles, sections, words, topic }) => {
             intro.textContent =
                 'From the fox at the bottom of the garden to the bats in the loft: how they live, and how to live beside them.';
         const count = head.querySelector('.count');
-        if (count) count.textContent = '128 stories';
+        if (count) count.textContent = '128 articles';
         ['All animals', topic, 'Foxes', 'Deer', 'Bats', 'Hedgehogs'].forEach((name, n) => {
             const link = head.querySelectorAll('.kinds a')[n];
             if (link) link.textContent = name;
@@ -168,10 +170,10 @@ const dress = ({ pictures, titles, sections, words, topic }) => {
 mkdirSync(out, { recursive: true });
 const chrome = await chromium.launch({ channel: 'chrome' });
 const shots = [
-    ['front', '/?fill', 1366, 1024, null],
-    ['article', '/the-15-most-popular-vegan-protein-sources/?fill', 1366, 1024, 'Mammals'],
+    ['front', '/?fill&tone=orange', 1366, 1024, null],
+    ['article', '/the-15-most-popular-vegan-protein-sources/?fill&tone=orange', 1366, 1024, 'Mammals'],
     ['section', '/category/dogs/?fill', 1366, 1024, 'Mammals'],
-    ['phone', '/?fill', 390, 844, null],
+    ['phone', '/?fill&tone=orange', 390, 844, null],
 ];
 for (const [name, path, width, height, topic] of shots) {
     const page = await chrome.newPage({

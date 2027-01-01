@@ -71,6 +71,11 @@
                         <section class="share-end" aria-labelledby="banner-share-h">
                             <h2 id="banner-share-h">{{ __('Share this article') }}</h2>
                             @include('theme::partials.share', ['title' => $page->title, 'address' => $address, 'words' => true])
+                            <div class="copy-row">
+                                <label class="vh" for="banner-address">{{ __('This article’s address') }}</label>
+                                <input id="banner-address" type="text" readonly value="{{ $address }}">
+                                <button type="button" data-copy="{{ $address }}" data-done="{{ __('Copied') }}" data-failed="{{ __('Couldn’t copy') }}" hidden><span>{{ __('Copy') }}</span></button>
+                            </div>
                         </section>
                     @endif
                     @if ($on('show_writer'))

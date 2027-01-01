@@ -1820,6 +1820,7 @@
     }
     .copy-row button:hover {
         background: var(--white);
+        color: var(--dark);
     }
     .share-end :focus-visible {
         outline-color: var(--accent);
@@ -2201,7 +2202,7 @@
             align-self: start;
             margin: 0;
         }
-        .writer :is(.writer-bio, .writer-name ~ p) {
+        .writer :is(.writer-bio, .reach, .writer-name ~ p) {
             grid-column: 1 / -1;
         }
         .writer .writer-bio {

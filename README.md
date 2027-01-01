@@ -4,67 +4,74 @@ A bold magazine theme for [Teme](https://github.com/temecms/teme) that sizes eve
 
 It was designed for [Animal of Things](https://animalofthings.com/), by [Krafty Sprouts Media](https://kraftysprouts.com). Any site on Teme 5.0 or newer can use it.
 
-![The front page: a long title running across a yellow band, with three more stories beside its picture](screenshots/front.png)
+![The front page: a long title running across a band of colour, with three more articles beside its picture](screenshots/front.png)
 
 ## What it looks like
 
 - **Headlines that fit.** A short title is set large and a long one smaller, so both take about the same room. None is cut off.
-- **A front page** that opens on one story across the whole page, then your own sections, a black band for a list such as most read, and the latest stories.
-- **Articles** with share buttons, a list of the article's headings that follows the reader, the writer, related stories and comments.
+- **A colour for each section**, worn by its page and its articles, or yellow and black everywhere.
+- **A front page** that opens on one article across the whole page, then builds your sections by itself, with a dark band for a list such as most read, and the latest articles.
+- **Articles** with share buttons, more from the same section, the writer, related articles and comments.
 - **Pages of their own** for categories, tags, dates, writers, search, "page not found", replies, passwords and errors.
 - **A bar of your sections** that stays in view, and a full-height menu on phones.
 - **Places for ads** that belong to no ad network and take no room while they are empty.
 
 | An article | A category | On a phone |
 |---|---|---|
-| ![An article with the most read beside it](screenshots/article.png) | ![A category with buttons for the ones around it](screenshots/section.png) | ![The front page on a phone](screenshots/phone.png) |
+| ![An article with a list of its headings beside it](screenshots/article.png) | ![A category with buttons for the ones around it](screenshots/section.png) | ![The front page on a phone](screenshots/phone.png) |
 
-The stories and pictures in these are made up.
+The articles and pictures in these are made up.
 
 ## Set it up
 
 1. Add the theme's folder to `TEME_THEME_PATHS`, or install the package, then check it: `php artisan teme:theme:check banner`.
 2. Choose it under **Themes**.
 3. Under **Content › Navigation**, give its places a menu. Each is optional:
-   - **Section bar**: your sections.
+   - **Section bar**: your sections. The colours and the front page follow this menu, so link it to your categories.
    - **Publisher line**: your sister sites.
    - **Footer**: pages such as About and Contact. The first three also show at the top.
    - **Follow icons**: your social pages.
 
    Links placed under another link in a menu aren't drawn. Those under a heading are.
-4. Under **Settings › Design**, add the publisher's name and a line about the site, and turn off what you don't want on articles.
-5. Under **Content › Regions**, build the front page and fill the places beside and after articles. An empty place shows nothing.
+4. Under **Themes › Customise**, add the publisher's name and a line about the site, and turn off what you don't want on articles.
+5. Under **Regions**, fill the places beside and after articles. An empty place shows nothing. The **In this article** card lists an article's headings there.
+
+A writer's links, from *On your author page* in their profile, show on their page and under their articles.
+
+## Colours
+
+Each category in your section menu gets a colour by its place there. Under **Themes › Customise › Site › Colours** you can give up to three another one, or choose **Yellow and black** for the whole site, with your own brand colour in place of the yellow if you like.
 
 ## Setting up the front page
 
-The top story is the newest one you pinned, and the next three pinned stand beside it. With nothing pinned, the newest stories are used.
+The top article is the newest one you pinned, and the next three pinned stand beside it. With nothing pinned, the newest articles are used.
 
-Under them come your sections. Add a **Featured posts** card for each to *Front page: your first sections*, *sections after the black band* or *your last sections*. The first of your last sections sits on grey. What a section looks like depends on how many stories its card shows:
+Under them come your sections, built from the categories in your section menu and in its order. Under **Themes › Customise › Latest posts** choose how many, which ones, and how many articles each shows. No article shows twice.
 
-| Stories | What it looks like |
+To build one yourself, add a **Featured posts** card to *Front page: your first sections*, *sections after the black band* or *your last sections*. Yours come after Banner's own; set the number of sections to 0 to have only yours. What one looks like depends on how many articles its card shows:
+
+| Articles | What it looks like |
 |---|---|
-| 1 | One wide story |
+| 1 | One wide article |
 | 2 or 3 | A row |
-| 4 | A wide story over three small ones |
-| 5 | A large story beside four small ones |
+| 4 | A wide one over three small ones |
+| 5 | A large one beside four small ones |
 | 6, 9 or 12 | Rows of three |
-| 7 or 10 | A wide story over rows of three |
-| 8 or 11 | A large story beside four small ones, over rows of three |
+| 7 or 10 | A wide one over rows of three |
+| 8 or 11 | A large one beside four small ones, over rows of three |
 
-Give a section the same name as its category, and it gets a link to all of that category's stories.
-
-The **black band** takes one card: a plugin's numbered list, or stories you choose yourself. Banner doesn't count reads.
+The **black band** takes one card: a plugin's numbered list, or articles you choose yourself. Banner doesn't count reads.
 
 ## Places for ads
 
 | Place | Size on computers | Where |
 |---|---|---|
 | Above the header | 970x90 | Every page with something to read |
-| After the top stories | 970x90 | Front page |
+| After the top articles | 970x90 | Front page |
 | Between sections | 970x250 | Front page |
 | Before Latest | 970x90 | Front page |
 | Beside Latest and every list, staying in view | 300x600 | Front page, lists and search |
-| In a list, after the fifth story | 728x90 | Lists and search |
+| In a list, after the fifth article | 728x90 | Lists and search |
 | Beside articles and lists, first | 300x250 | Articles, lists and search |
 | Beside the article, staying in view | 300x250 | Articles, computers only |
 | Above the footer | 970x250 | Every page with something to read |

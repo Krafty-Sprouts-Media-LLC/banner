@@ -2,7 +2,7 @@
 
 Written for the people who run a site. The newest version comes first.
 
-## 0.2.0 - not released yet
+## 0.2.0 - 01/01/2027
 
 It needs Teme 5.0 or newer.
 
@@ -13,7 +13,8 @@ It needs Teme 5.0 or newer.
 - **The list of an article's headings is a card now**, called In this article. After the update it no longer shows by itself: to have it, add the card under Regions, to "Beside articles and lists" or "After the article".
 - A caption and a credit stand on a strip under their picture, and no longer touch the edge of a phone's screen.
 - Article text is 20px on phones, as on computers.
-- About the writer: on phones the bio has the full width, and the button no longer touches it.
+- About the writer, under an article, shows the links they put under "On your author page" in their profile. On phones the bio has the full width, and the button no longer touches it.
+- Share this article has the article's address with a Copy button.
 - An ad from Ad Placr shows the word Advertisement once.
 - A card, or the top article, shows the article's opening words when nobody wrote an excerpt.
 - A section's button says how many articles it has, and the search field how many there are on the site.

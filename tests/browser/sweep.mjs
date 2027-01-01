@@ -229,6 +229,11 @@ function look([width, words]) {
         const more = bio?.parentElement.querySelector('.button');
         if (more && more.getBoundingClientRect().top - bio.getBoundingClientRect().bottom < 10)
             out.push('a button touches the writer’s words');
+        if (filled && shown('.writer .reach a').length !== 4) out.push('the writer’s links are missing');
+        const row = shown('.copy-row')[0];
+        if (row && !row.querySelector('input').value.startsWith('http')) out.push('no address to copy');
+        if (row && Math.abs(row.getBoundingClientRect().right - row.parentElement.querySelector('ul').getBoundingClientRect().right) > 1)
+            out.push('the address is not as wide as the buttons’ row');
         for (const ad of shown('.ad:has(.adplacr__label)'))
             if ([...ad.querySelectorAll('p')].filter((e) => e.checkVisibility()).length !== 1)
                 out.push('an ad labelled twice');

@@ -68,6 +68,14 @@ ok(
     await story.evaluate(() => navigator.clipboard.readText()),
 );
 ok('and says so', (await copy.textContent()).includes('Copied'));
+await story.evaluate(() => navigator.clipboard.writeText('something else'));
+await story.locator('.copy-row button').click();
+ok(
+    'Copy beside the address copies it',
+    (await story.evaluate(() => navigator.clipboard.readText())) ===
+        (await story.locator('.copy-row input').inputValue()),
+    await story.evaluate(() => navigator.clipboard.readText()),
+);
 
 // With no script the same buttons are links to the sections and the search in the footer.
 const plain = await chrome.page({ viewport: { width: 375, height: 800 }, javaScriptEnabled: false });

@@ -1,5 +1,6 @@
 {
     "name": "krafty-sprouts/banner",
+    "version": "0.2.0",
     "description": "Banner, a bold magazine theme for Teme that fits long headlines",
     "type": "teme-theme",
     "license": "MIT",
