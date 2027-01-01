@@ -44,6 +44,68 @@
             --between: 56px;
         }
     }
+    /*
+     * A section's colours, in place of yellow and black, on a page or on a part of the front page (views/partials/tone.blade.php).
+     * --paint is the colour and --ink the words on it, at 5.9 to 1 or more. Everything dark is a deep shade of the same colour.
+     * Teme's own names follow, so a plugin set to use the site's accent wears it too.
+     */
+    .tone {
+        --accent: var(--paint);
+        --on-accent: var(--ink);
+        --teme-accent: var(--paint);
+        --teme-on-accent: var(--ink);
+        --dark: color-mix(in oklab, var(--paint), #000000 58%);
+        --accent-on-dark: oklch(from var(--paint) max(l, 0.8) c h);
+        --field: color-mix(in oklab, var(--dark), #ffffff 10%);
+        --raised: color-mix(in oklab, var(--dark), #ffffff 14%);
+        --dark-line: color-mix(in oklab, var(--dark), #ffffff 18%);
+        --on-dark-soft: color-mix(in oklab, var(--dark), #ffffff 76%);
+        --ink: #ffffff;
+    }
+    .tone-teal {
+        --paint: #0a6f78;
+    }
+    .tone-sky {
+        --paint: #5bb4ef;
+        --ink: #111318;
+    }
+    .tone-brown {
+        --paint: #7b4527;
+    }
+    .tone-violet {
+        --paint: #5438c9;
+    }
+    .tone-orange {
+        --paint: #ff8048;
+        --ink: #111318;
+    }
+    .tone-blue {
+        --paint: #1c55bd;
+    }
+    .tone-gold {
+        --paint: #f4b63f;
+        --ink: #111318;
+    }
+    .tone-lime {
+        --paint: #b9dd58;
+        --ink: #111318;
+    }
+    .tone-pink {
+        --paint: #ee9cc0;
+        --ink: #111318;
+    }
+    .tone-forest {
+        --paint: #0d5b43;
+    }
+    .tone-crimson {
+        --paint: #b01530;
+    }
+    .tone-grey {
+        --paint: #56616f;
+    }
+    .tone-slate {
+        --paint: #33475c;
+    }
     *,
     *::before,
     *::after {
@@ -402,7 +464,7 @@
         margin-top: 64px;
     }
     .grid + .grid,
-    .card.wide + .grid {
+    .block .card + .grid {
         margin-top: 48px;
     }
     .card {
@@ -2471,6 +2533,9 @@
         padding-top: 18px;
         box-shadow: inset 0 6px var(--dark);
     }
+    .block.tone > header {
+        box-shadow: inset 0 6px var(--accent);
+    }
     .block > header h2 {
         font: 900 clamp(3rem, 6vw, 4.5rem)/0.84 var(--name);
         letter-spacing: 0;
@@ -2520,23 +2585,25 @@
         --scale: 0.8;
     }
     /* One section on a tint, from edge to edge, to break the run of white. */
-    .front-last .teme-region > .block:nth-child(1 of .block) {
+    :is(.front-last .teme-region > .block:nth-child(1 of .block), .own-last > .own:first-child > .block) {
         padding-block: 56px 64px;
         background: var(--surface);
         box-shadow: 0 0 0 100vmax var(--surface);
         clip-path: inset(0 -100vmax);
     }
-    .front-last .teme-region > .block:nth-child(1 of .block) > header {
+    :is(.front-last .teme-region > .block:nth-child(1 of .block), .own-last > .own:first-child > .block) > header {
         padding-top: 18px;
     }
-    .front-last .teme-region > .block:nth-child(1 of .block) .card.wide,
-    .front-last .teme-region > .block:nth-child(1 of .block) .card.text:not(.mini) .words,
-    .front-last .teme-region > .block:nth-child(1 of .block) header p a {
+    :is(.front-last .teme-region > .block:nth-child(1 of .block), .own-last > .own:first-child > .block)
+        :is(.card.wide, .card.text:not(.mini) .words, header p a) {
         background: var(--white);
     }
-    .front-last .teme-region > .block:nth-child(1 of .block) header p a:hover {
+    :is(.front-last .teme-region > .block:nth-child(1 of .block), .own-last > .own:first-child > .block) header p a:hover {
         background: var(--accent);
         color: var(--on-accent);
+    }
+    .own > .block {
+        margin-top: 0;
     }
     @media (max-width: 899px) {
         .lead-list {
@@ -2551,7 +2618,7 @@
         .cover.in-band .hed {
             --scale: 1.02;
         }
-        .front-last .teme-region > .block:nth-child(1 of .block) {
+        :is(.front-last .teme-region > .block:nth-child(1 of .block), .own-last > .own:first-child > .block) {
             padding-block: 40px 48px;
         }
     }

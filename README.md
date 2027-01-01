@@ -2,7 +2,7 @@
 
 A bold magazine theme for [Teme](https://github.com/temecms/teme) that sizes every headline by the length of its title, so long titles never break the page.
 
-It was designed for [Animal of Things](https://animalofthings.com/), by [Krafty Sprouts Media](https://kraftysprouts.com). Any site on Teme 1.23.0 or newer can use it.
+It was designed for [Animal of Things](https://animalofthings.com/), by [Krafty Sprouts Media](https://kraftysprouts.com). Any site on Teme 5.0 or newer can use it.
 
 ![The front page: a long title running across a yellow band, with three more stories beside its picture](screenshots/front.png)
 

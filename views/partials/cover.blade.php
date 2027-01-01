@@ -28,7 +28,7 @@
             @endif
             @if ($beside !== [])
                 <section class="also aside" aria-labelledby="banner-also-h">
-                    <h2 id="banner-also-h">{{ __('More stories') }}</h2>
+                    <h2 id="banner-also-h">{{ __('More articles') }}</h2>
                     @foreach ($beside as $other)
                         @include('theme::partials.card', ['item' => $other, 'kind' => 'mini', 'pictures' => false])
                     @endforeach

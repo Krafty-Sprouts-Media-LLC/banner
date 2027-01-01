@@ -23,7 +23,7 @@
                     <p class="count" role="status">{{ __('Nothing matches “:query”', ['query' => $search->query]) }}</p>
                     <p class="intro">{{ __('Check the spelling, or try a shorter or more general word.') }}</p>
                 @else
-                    <p class="intro">{{ __('Type a word or two to search every story.') }}</p>
+                    <p class="intro">{{ __('Type a word or two to search every article.') }}</p>
                 @endif
                 @if ($asked && (count($search->sections) > 1 || ($search->section !== null && $search->sections !== [])))
                     <nav class="kinds" aria-label="{{ __('Kinds of result') }}">

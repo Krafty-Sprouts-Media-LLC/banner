@@ -10,7 +10,7 @@
                     <p class="writer-bio">{{ $person->bio }}</p>
                 @endif
                 @if ($person->url !== '')
-                    <p><a class="button" href="{{ $person->url }}">{{ __('All stories by :name', ['name' => $person->name]) }}@include('theme::partials.icon', ['name' => 'arrow-right', 'size' => 18])</a></p>
+                    <p><a class="button" href="{{ $person->url }}">{{ __('All articles by :name', ['name' => $person->name]) }}@include('theme::partials.icon', ['name' => 'arrow-right', 'size' => 18])</a></p>
                 @endif
             </div>
         </section>

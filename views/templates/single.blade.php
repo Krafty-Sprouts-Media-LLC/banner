@@ -67,7 +67,7 @@
                 @unless ($plain)
                     @if ($on('show_share'))
                         <section class="share-end" aria-labelledby="banner-share-h">
-                            <h2 id="banner-share-h">{{ __('Share this story') }}</h2>
+                            <h2 id="banner-share-h">{{ __('Share this article') }}</h2>
                             @include('theme::partials.share', ['title' => $page->title, 'address' => $address, 'words' => true])
                         </section>
                     @endif

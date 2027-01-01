@@ -3,7 +3,7 @@
 
 @section('main')
     <div class="wrap">
-        <{{ $isFront ? 'h2' : 'h1' }} class="page-title">{{ __('Newest stories') }}</{{ $isFront ? 'h2' : 'h1' }}>
+        <{{ $isFront ? 'h2' : 'h1' }} class="page-title">{{ __('Newest articles') }}</{{ $isFront ? 'h2' : 'h1' }}>
         <x-teme::items type="post" :limit="6" partial="partials.newest" />
     </div>
 @endsection

@@ -83,6 +83,43 @@ function look([width, words]) {
         return tops.size;
     };
     const shown = (q) => all(q).filter((e) => e.checkVisibility());
+    // Colours: every word can be read on what is behind it, whichever section's colours the page wears.
+    const pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    const rgba = (colour) => {
+        pen.clearRect(0, 0, 1, 1);
+        pen.fillStyle = colour;
+        pen.fillRect(0, 0, 1, 1);
+        return [...pen.getImageData(0, 0, 1, 1).data];
+    };
+    const light = (colour) => {
+        const [r, g, b] = rgba(colour).map((v) => (v / 255 <= 0.04045 ? v / 3294.6 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const contrast = (e) => {
+        let behind = e;
+        while (behind && rgba(getComputedStyle(behind).backgroundColor)[3] < 250) behind = behind.parentElement;
+        const two = [light(getComputedStyle(e).color), behind ? light(getComputedStyle(behind).backgroundColor) : 1];
+        return (Math.max(...two) + 0.05) / (Math.min(...two) + 0.05);
+    };
+    if (location.search.includes('tone=') || location.search.includes('yellow') || location.pathname === '/')
+        for (const e of shown('body *')) {
+            // A plugin's own colours, such as a network's on its share button, aren't Banner's to choose.
+            if (e.closest('.sharely') || ![...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim())) continue;
+            const { fontSize, fontWeight } = getComputedStyle(e);
+            const large = parseFloat(fontSize) >= 24 || (parseFloat(fontSize) >= 18.66 && fontWeight >= 700);
+            if (contrast(e) < (large ? 3 : 4.5))
+                out.push(`hard to read, ${contrast(e).toFixed(1)}: ${e.textContent.trim().slice(0, 24)}`);
+        }
+    const worn = (e) => /tone-(\w+)/.exec(e?.className ?? '')?.[1] ?? null;
+    const plain = location.search.includes('yellow') || location.search === '?off';
+    if ((worn(document.querySelector('.page')) === null) !== plain) out.push('the wrong colour scheme');
+    const own = all('.own .block');
+    if (own.some((e, i) => i > 0 && !plain && !location.search.includes('tone=') && worn(e) === worn(own[i - 1])))
+        out.push('two sections side by side in one colour');
+    if (location.search === '' && location.pathname === '/' && own.length !== 6)
+        out.push(`${own.length} sections, not 6`);
+    const links = all('.cover .hed a, .also .hed a, .first .hed a, .own .hed a, .rows .hed a').map((a) => a.href);
+    if (location.search === '' && new Set(links).size !== links.length) out.push('a section repeats a story');
     for (const hed of shown('.hed')) {
         const words = hed.textContent.trim();
         const n = [...words].length;
@@ -255,8 +292,7 @@ function look([width, words]) {
                 if (!getComputedStyle(a).textDecorationLine.includes('underline'))
                     out.push('a link that doesn’t look like one');
             const caption = document.querySelector('.front-band .t-caption');
-            if (caption && getComputedStyle(caption).color !== 'rgb(185, 189, 199)')
-                out.push('a caption too dark for the black band');
+            if (caption && contrast(caption) < 4.5) out.push('a caption too dark for the dark band');
             for (const p of all('.sections .t-plain')) {
                 const gap =
                     p.getBoundingClientRect().top - p.previousElementSibling.getBoundingClientRect().bottom;
@@ -268,8 +304,7 @@ function look([width, words]) {
             for (const e of all('.front-last .teme-region > .block .card.text:not(.mini) .words'))
                 if (getComputedStyle(e).backgroundColor !== 'rgb(255, 255, 255)')
                     out.push('grey words on grey');
-            if (!band || getComputedStyle(band).backgroundColor !== 'rgb(17, 19, 24)')
-                out.push('no black band');
+            if (!band || light(getComputedStyle(band).backgroundColor) > 0.06) out.push('no dark band');
             if (!ask.has('counts') && !document.querySelector('.block > header h2 a[href*="/"]'))
                 out.push('no section name leads to its page');
             const grey = all('.front-last .block').map(
@@ -277,6 +312,9 @@ function look([width, words]) {
             );
             if (!ask.has('counts') && String(grey) !== 'true,false') out.push(`grey sections: ${grey}`);
         }
+        for (const e of all('.block .card + .grid'))
+            if (e.getBoundingClientRect().top - e.previousElementSibling.getBoundingClientRect().bottom < 24)
+                out.push('small cards touch the one above them');
         // No row of a section stops short of its edge.
         if (width >= 768)
             for (const grid of all('.block .grid, .first')) {
@@ -337,8 +375,8 @@ function look([width, words]) {
             if (!empty && !ask.has('one') && !all('.rows .card').length)
                 out.push('no list');
             if (later && !/Page 2 of/.test(root.innerText)) out.push('no page number');
-            if (!empty && !/\d stor(y|ies)/.test(document.querySelector('.count')?.textContent ?? ''))
-                out.push('no count of stories');
+            if (!empty && !/\d articles?/.test(document.querySelector('.count')?.textContent ?? ''))
+                out.push('no count of articles');
             const here = document.querySelector('.list-head h1').textContent.trim();
             if (
                 path.startsWith('/category') &&
@@ -447,7 +485,7 @@ function look([width, words]) {
             if (
                 show === 'older' &&
                 (!see('main a[href]') ||
-                    !document.querySelector('main').innerText.includes('Read the story') ||
+                    !document.querySelector('main').innerText.includes('Read the article') ||
                     !document.querySelector('main').innerText.includes('Page 2 of 3'))
             )
                 out.push('no way back to the story');

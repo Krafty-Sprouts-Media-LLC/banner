@@ -2,7 +2,7 @@
 <div class="wrap">
     <section class="block" aria-labelledby="banner-new-h">
         <header>
-            <h2 id="banner-new-h">{{ __('Newest stories') }}</h2>
+            <h2 id="banner-new-h">{{ __('Newest articles') }}</h2>
             <p><a href="{{ $language->home }}">{{ __('Go to the front page') }}</a></p>
         </header>
         @if (isset($newest))

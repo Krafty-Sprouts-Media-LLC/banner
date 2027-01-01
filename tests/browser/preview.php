@@ -35,11 +35,19 @@ define('LARAVEL_START', microtime(true));
 require $root.'/vendor/autoload.php';
 $app = require $root.'/bootstrap/app.php';
 $app->booted(function ($app): void {
-    $app->resolving(App\Domain\Themes\ActiveTheme::class, function ($active) use ($app): void {
-        $banner = $app->make(App\Domain\Themes\ThemeRegistry::class)->find('banner') ?? throw new RuntimeException('No theme called banner.');
-        (fn () => [$this->read, $this->theme] = [true, $banner])->call($active);
-        (fn () => $this->point())->call($active);
-    });
+    // Settings as they would be, put in what this request remembers of them and never in the store behind it.
+    $set = function (string $group, array $new) use ($app): void {
+        $memo = Illuminate\Support\Facades\Cache::memo()->getStore();
+        $app->make(App\Domain\Settings\SettingsRepository::class)->group($group);
+        $key = App\Domain\Settings\SettingsRepository::cacheKey($group);
+        (function () use ($key, $new): void {
+            $at = $this->prefix($key);
+            $this->cache[$at] = $new + (array) ($this->cache[$at] ?? []);
+        })->call($memo);
+    };
+    $app->make(App\Domain\Themes\ThemeRegistry::class)->find('banner') ?? throw new RuntimeException('No theme called banner.');
+    $set('design', ['theme' => 'banner']);
+    $app->make(App\Domain\Themes\ActiveTheme::class)->forget();
     $copy = function (object $o, array $new): object {
         $values = array_merge((fn (): array => get_object_vars($this))->call($o), $new);
         $class = new ReflectionClass($o);
@@ -152,19 +160,18 @@ $app->booted(function ($app): void {
             $view->with('page', $copy($view->getData()['page'], ['title' => $story['title'], 'standfirst' => $story['excerpt'], 'bodyHtml' => $body, 'headings' => $ids->outline(), 'lead' => null, 'leadIsFeatured' => false, 'comments' => null, 'related' => []]));
         });
     }
-    // Settings as an owner could have them, put in what this request remembers of them and never in the store behind it.
+    // Every setting the other way, with a logo and a brand colour.
     if (isset($_GET['off'])) {
-        $memo = Illuminate\Support\Facades\Cache::memo()->getStore();
-        $settings = $app->make(App\Domain\Settings\SettingsRepository::class);
         $logo = Illuminate\Support\Facades\DB::table('media')->where('kind', 'image')->whereNull('deleted_at')->where('width', '>', Illuminate\Support\Facades\DB::raw('height * 2'))->orderBy('id')->value('id');
-        foreach (['theme.banner' => ['use_brand_colour' => true, 'show_name_with_logo' => true, 'show_share' => false, 'show_contents' => false, 'show_progress' => false, 'show_writer' => false, 'show_related' => false], 'design' => ['brand' => '#1b2a6b', 'site_logo' => $logo]] as $group => $new) {
-            $settings->group($group);
-            $key = App\Domain\Settings\SettingsRepository::cacheKey($group);
-            (function () use ($key, $new): void {
-                $at = $this->prefix($key);
-                $this->cache[$at] = $new + (array) ($this->cache[$at] ?? []);
-            })->call($memo);
-        }
+        $set('theme.banner', ['colours' => 'yellow', 'front_sections' => 0, 'use_brand_colour' => true, 'show_name_with_logo' => true, 'show_share' => false, 'show_contents' => false, 'show_progress' => false, 'show_writer' => false, 'show_related' => false]);
+        $set('design', ['brand' => '#1b2a6b', 'site_logo' => $logo]);
+    }
+    // Yellow and black, and one colour for every page, to see each of the thirteen: ?yellow, ?tone=sky.
+    if (isset($_GET['yellow'])) {
+        $set('theme.banner', ['colours' => 'yellow']);
+    }
+    if (isset($_GET['tone'])) {
+        $views->composer('theme::partials.tone', fn ($view) => $view->with('paths', ['/only/']));
     }
     if (isset($_GET['fill']) || isset($_GET['one'])) {
         $views->composer('theme::templates.archive', function ($view) use ($copy, $pictured): void {
@@ -222,13 +229,29 @@ $app->booted(function ($app): void {
             }
             (fn () => $this->loaded['*']['*'][$words->getLocale()] = $made + ($this->loaded['*']['*'][$words->getLocale()] ?? []))->call($words);
         }
+        static $toned = false;
+        if (isset($_GET['tone']) && ! $toned) {
+            $toned = true;
+            $design = $app->make(App\Domain\Design\SiteDesign::class);
+            $worn = ['tone_topic_1' => (object) ['url' => '/only/'], 'tone_1' => $_GET['tone']] + $design->themeSettings();
+            (fn () => $this->themeSettings = $worn)->call($design);
+        }
         if (isset($_GET['bare'])) {
             return;
         }
         $link = fn (string $l, string $u, array $c = [], ?string $n = null): array => ['label' => $l, 'url' => $u, 'current' => $l === 'Dogs', 'opensNewTab' => $n !== null, 'heading' => false, 'network' => $n === 'none' ? null : $n, 'children' => $c];
         $names = ['Amphibians', 'Birds', 'Bovidae', 'Cats', 'Dogs', 'Fish', 'Horses', 'Insects', 'Invertebrates', 'Mammals', 'Reptiles', 'Rodents', 'Farm animals', 'Wildlife law', 'Hunting', 'Fishing', 'Pets', 'Livestock', 'Exotic pets', 'Snakes', 'Spiders', 'Butterflies', 'Owls', 'Hawks', 'Marine life'];
+        // The site's own largest categories stand behind the made-up names, as a menu's links to categories do.
+        static $terms = null;
+        $terms ??= array_values($app->make(App\Domain\Site\ListingViews::class)->termLinks(Illuminate\Support\Facades\DB::table('terms')->where('taxonomy', 'category')->whereNull('parent_id')->where('published_count', '>', 0)->orderByDesc('published_count')->limit(12)->pluck('id')->map(fn ($id): string => (string) $id)->all()));
+        $section = function (string $n, int $at) use ($link, $terms): array {
+            $term = $n === 'Dogs' ? null : $terms[$at] ?? null;
+
+            return ['term' => $term] + $link($n, $term->url ?? '/category/'.strtolower($n).'/');
+        };
+        $names = array_slice($names, 0, (int) ($_GET['sections'] ?? 12));
         $slots = [
-            'primary' => ['label' => 'p', 'tree' => array_map(fn (string $n): array => $link($n, '/category/'.strtolower($n).'/'), array_slice($names, 0, (int) ($_GET['sections'] ?? 12)))],
+            'primary' => ['label' => 'p', 'tree' => array_map($section, $names, array_keys($names))],
             'network' => ['label' => 'n', 'tree' => [$link('Example Homes', 'https://example.com/1', [], 'none'), $link('Example Films', 'https://example.com/2', [], 'none'), $link('Example Plants', 'https://example.com/3', [], 'none')]],
             'footer' => ['label' => 'f', 'tree' => [$link('About', '/about/'), $link('Contact', '/contact/'), $link('Privacy policy', '/privacy/'), $link('Terms of use', '/terms/')]],
             'social' => ['label' => 's', 'tree' => [$link('Facebook', 'https://facebook.com/example', [], 'facebook'), $link('Pinterest', 'https://www.pinterest.com/example/', [], 'none'), $link('Threads', 'https://threads.com/example', [], 'threads'), $link('X', 'https://x.com/example', [], 'x')]],
@@ -250,14 +273,14 @@ $app->booted(function ($app): void {
         // Sections as the owner would add them: core's Featured posts cards, on real stories.
         $stories = $pictured();
         $turn = 0;
-        $named = array_values(array_filter($stories, fn ($s) => $s->kicker !== null))[0]->kicker->name;
-        $card = function (string $slug, ?string $heading, int $count, array $change = [], bool $images = true) use ($stories, $copy, &$turn): string {
-            // Each section starts at another story, except the one that has to hold the story filed under its name.
+        $named = array_values(array_filter($stories, fn ($s) => $s->kicker !== null))[0]->kicker;
+        $card = function (string $slug, ?string $heading, int $count, array $change = [], bool $images = true) use ($stories, $copy, $named, &$turn): string {
+            // Each section starts at another story.
             $own = array_map(fn (int $i) => $stories[($turn + $i) % count($stories)], range(0, $count - 1));
             $turn += $count;
             $own[0] = $change === [] ? $own[0] : $copy($own[0], $change);
 
-            return view('theme::cards.featured-posts', ['heading' => $heading, 'items' => $own, 'images' => $images, 'region' => $slug, 'regionInfo' => new Teme\Contracts\Cards\CardRegion($slug, 'banner')])->render();
+            return view('theme::cards.featured-posts', ['heading' => $heading, 'items' => $own, 'images' => $images, 'term' => $heading === $named->name ? $named : null, 'region' => $slug, 'regionInfo' => new Teme\Contracts\Cards\CardRegion($slug, 'banner')])->render();
         };
         if (isset($_GET['counts'])) {
             $made['front-first'] = $region(implode('', array_map(fn (string $n): string => $card('front-first', "Set of $n", (int) $n), explode(',', $_GET['counts']))));
@@ -267,7 +290,7 @@ $app->booted(function ($app): void {
             $made['front-last'] = $region($plain.$card('front-last', 'Words on grey', 3, [], false));
             $made['front-second'] = $region($card('front-second', null, 3).$card('front-second', 'Words only', 5, [], false));
         } else {
-            $made['front-first'] = $region($card('front-first', $named, 5).$card('front-first', 'Example birds', 3));
+            $made['front-first'] = $region($card('front-first', $named->name, 5).$card('front-first', 'Example birds', 3));
             $made['front-band'] = $region($list);
             $made['front-second'] = $region($card('front-second', 'Example insects', 3, ['image' => null, 'standfirst' => 'A made-up opening sentence, for a story that has no picture of its own.']));
             $made['front-last'] = $region($card('front-last', 'Example reptiles', 4).$card('front-last', 'Example mammals', 3));

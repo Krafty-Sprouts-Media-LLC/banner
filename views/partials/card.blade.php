@@ -2,7 +2,7 @@
     A story as a card, given $item and optionally $kind, $level, $section, $author, $dek, $snippet, $pictures and $size.
     $kind: top (picture above the words), mini (a small picture the title runs beside), wide (picture beside the words) or
     row (a story in a list). With no picture a top or wide card is a tinted block of words, and a row is tinted.
-    $pictures turns the picture off, and $size is the picture's size on the page. $section shows the story's section, $author its writers, and $dek the excerpt, where someone wrote one.
+    $pictures turns the picture off, and $size is the picture's size on the page. $section shows the story's section, $author its writers, and $dek the excerpt, or the story's opening words when nobody wrote one.
     $snippet, safe HTML from Teme's search, takes the excerpt's place.
 --}}
 @php
@@ -14,7 +14,7 @@
         $kind === 'mini' => $bare ? 'text mini' : 'mini',
         default => $bare ? 'text' : $kind,
     };
-    $words = ($dek ?? $bare) && $kind !== 'mini' ? trim((string) $item->standfirst) : '';
+    $words = ($dek ?? $bare) && $kind !== 'mini' ? trim((string) ($item->standfirst ?? $item->opening())) : '';
 @endphp
 <article class="card {{ $shape }}">
     @unless ($bare)

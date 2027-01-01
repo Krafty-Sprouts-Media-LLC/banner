@@ -2,6 +2,17 @@
 
 Written for the people who run a site. The newest version comes first.
 
+## 0.2.0 - not released yet
+
+It needs Teme 5.0 or newer.
+
+- **A colour for each section.** Every page wears the colour of its own section, and the front page that of its top article. Each section in your section menu gets a colour by its place there, and you can give up to three another. After the update this is on: to keep the site as it was, choose **Yellow and black** under Themes › Customise › Site › Colours.
+- **The front page builds its sections by itself**, from the categories in your section menu and in its order. Choose how many, which ones, and how many articles each shows, under Customise › Latest posts. No article shows twice. Sections you added by hand under Regions stay, after these. Set the number to 0 to have only your own.
+- A card, or the top article, shows the article's opening words when nobody wrote an excerpt.
+- A section's button says how many articles it has, and the search field how many there are on the site.
+- A section you add by hand links to its category whatever you call it.
+- Banner says "articles" where it said "stories".
+
 ## 0.1.0 - 24/12/2026
 
 The first version. It needs Teme 1.23.0 or newer.
