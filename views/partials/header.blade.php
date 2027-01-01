@@ -1,14 +1,16 @@
 {{--
-    The top of the page on computers: who publishes the site, which opens the list of its sister sites, then search, the
-    site's name and the follow icons. Phones have the bar instead.
+    The top of the page on computers: who publishes the site, which opens the list of its sister sites, and the Top links
+    menu, or the footer's first three links when that is empty; then search, the site's name and the follow icons. Phones
+    have the bar instead.
 --}}
 @php
     $publisher = trim((string) ($themeSettings['publisher'] ?? ''));
     $published = preg_match('/^[aeiou]/i', $publisher) === 1 ? __('An :name publication', ['name' => $publisher]) : __('A :name publication', ['name' => $publisher]);
     $sisters = $navigation['network'] ?? [];
+    $quick = ($navigation['top'] ?? []) ?: array_slice($navigation['footer'] ?? [], 0, 3);
 @endphp
 <header class="head">
-    @if ($publisher !== '' || ($navigation['footer'] ?? []) !== [])
+    @if ($publisher !== '' || $quick !== [])
         <div class="wrap util">
             @if ($publisher !== '' && $sisters !== [])
                 <details class="publisher">
@@ -20,7 +22,7 @@
             @else
                 <span></span>
             @endif
-            <ul class="quick">@include('theme::partials.links', ['items' => array_slice($navigation['footer'] ?? [], 0, 3)])</ul>
+            <ul class="quick">@include('theme::partials.links', ['items' => $quick])</ul>
         </div>
     @endif
     <div class="wrap mast">

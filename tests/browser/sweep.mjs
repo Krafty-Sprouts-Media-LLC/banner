@@ -141,6 +141,15 @@ function look([width, words]) {
     const bare = location.search === '?bare';
     const filled = new URLSearchParams(location.search).has('fill');
     if (bare && all('.bar nav a, .foot nav').length) out.push('menus drawn with none chosen');
+    // The Top links menu, or the footer's first three in its place; on phones they join the footer's, each once.
+    const named = (q) => [...document.querySelectorAll(q)].map((a) => a.textContent.trim()).join(', ');
+    const top = location.search === '?top';
+    if (!bare && location.search !== '?bare&social' && document.querySelector('.head')) {
+        const want = top ? 'Write for us, Contact, Newsletter, Advertise' : 'About, Contact, Privacy policy';
+        if (named('.quick a') !== want) out.push(`the top links are ${named('.quick a')}`);
+    }
+    if (top && named('.menu-site a') !== 'Write for us, Newsletter, Advertise, About, Contact, Privacy policy, Terms of use')
+        out.push(`the phone menu has ${named('.menu-site a')}`);
     // Teme's Social links stand in for the Follow icons menu, and only for an empty one.
     const follows = [...document.querySelectorAll('.foot .follow a')];
     if (location.search === '?bare&social' && (follows.length !== 6 || all('.foot .follow svg').length !== 5))
@@ -410,7 +419,7 @@ function look([width, words]) {
         const later = path.includes('/page/');
         const empty = path.includes('festive');
         if (list) {
-            if (all('.cover').length !== (later || empty ? 0 : 1))
+            if (all('.cover').length !== (empty ? 0 : 1))
                 out.push(`${all('.cover').length} top stories`);
             if (empty && !root.innerText.includes('Nothing here yet')) out.push('an empty list says nothing');
             if (empty && all('.card').length !== 6) out.push('an empty list leads nowhere');

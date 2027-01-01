@@ -29,7 +29,8 @@ The articles and pictures in these are made up.
 3. Under **Content › Navigation**, give its places a menu. Each is optional:
    - **Section bar**: your sections. The colours and the front page follow this menu, so link it to your categories.
    - **Publisher line**: your sister sites.
-   - **Footer**: pages such as About and Contact. The first three also show at the top.
+   - **Top links**: pages at the top right. Leave it empty to use the first three of the footer's.
+   - **Footer**: pages such as About and Contact.
    - **Follow icons**: your social pages. Leave it empty to use **Social links** from Settings › General.
 
    Links placed under another link in a menu aren't drawn. Those under a heading are.

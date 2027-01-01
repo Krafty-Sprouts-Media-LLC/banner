@@ -2,9 +2,11 @@
 
 Written for the people who run a site. The newest version comes first.
 
-## 0.2.2 - not released yet
+## 0.2.2 - 01/01/2027
 
+- **A menu for the links at the top right**, called Top links, under Content › Navigation. While it is empty the first three of the footer's links show there, as before.
 - On a category's, tag's or writer's page the next three articles stand beside the first one's picture, as on the front page, where there was an empty space. A short list, of six articles or fewer, stays as it was.
+- Page 2 and later of a category, tag or writer open with a large article too, as page 1 does.
 - The page number of a list or a search stands under its count, and only from page 2 on.
 
 ## 0.2.1 - 01/01/2027

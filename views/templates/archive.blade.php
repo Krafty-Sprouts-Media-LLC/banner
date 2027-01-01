@@ -1,6 +1,6 @@
 {{--
-    A list of stories: a category, a tag, a writer, a date or a type's own page. Its name and what it is about, then on page
-    1 the first story on the band, the next three beside its picture as on the front page, and the rest in a list that may
+    A list of stories: a category, a tag, a writer, a date or a type's own page. Its name and what it is about, then on every
+    page its first story on the band, the next three beside its picture as on the front page, and the rest in a list that may
     have a sidebar. A short list keeps its stories together instead. Stories keep the order Teme gives them.
 --}}
 @extends('theme::layouts.base')
@@ -8,7 +8,7 @@
 @php
     $subject = $page->subject;
     $items = $page->items;
-    $first = $page->pagination->current === 1 ? array_shift($items) : null;
+    $first = array_shift($items);
     $next = $first?->image !== null && count($items) >= 6 ? array_splice($items, 0, 3) : [];
     $writer = $subject?->kind === 'author';
     $within = $subject?->kind === 'term' ? $subject->url : null;

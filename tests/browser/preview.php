@@ -288,6 +288,9 @@ $app->booted(function ($app): void {
             'footer' => ['label' => 'f', 'tree' => [$link('About', '/about/'), $link('Contact', '/contact/'), $link('Privacy policy', '/privacy/'), $link('Terms of use', '/terms/')]],
             'social' => ['label' => 's', 'tree' => [$link('Facebook', 'https://facebook.com/example', [], 'facebook'), $link('Pinterest', 'https://www.pinterest.com/example/', [], 'none'), $link('Threads', 'https://threads.com/example', [], 'threads'), $link('X', 'https://x.com/example', [], 'x')]],
         ];
+        if (isset($_GET['top'])) {
+            $slots['top'] = ['label' => 't', 'tree' => [$link('Write for us', '/write/'), $link('Contact', '/contact/'), $link('Newsletter', '/newsletter/'), $link('Advertise', '/advertise/')]];
+        }
         (fn () => $this->slots ??= $slots)->call($app->make(App\Domain\Menus\SlotMenus::class));
         // Once: the cards made below are views too.
         static $filled = false;

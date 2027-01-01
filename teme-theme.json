@@ -59,6 +59,7 @@
     "navigations": {
         "primary": "Section bar: your sections",
         "network": "Publisher line: your sister sites",
+        "top": "Top links: pages at the top right",
         "footer": "Footer: pages such as About and Contact",
         "social": "Follow icons"
     },
