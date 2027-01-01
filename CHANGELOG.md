@@ -2,7 +2,7 @@
 
 Written for the people who run a site. The newest version comes first.
 
-## 0.2.1 - not released yet
+## 0.2.1 - 01/01/2027
 
 - The follow icons at the top, in the menu and in the footer come from **Social links**, under Settings › General, when the Follow icons menu is empty. A menu you already have there stays in use.
 
