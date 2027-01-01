@@ -150,6 +150,12 @@ function look([width, words]) {
     }
     if (top && named('.menu-site a') !== 'Write for us, Newsletter, Advertise, About, Contact, Privacy policy, Terms of use')
         out.push(`the phone menu has ${named('.menu-site a')}`);
+    // The sister sites open from the top of the page, under the publisher's name or, with none, Our publications.
+    const line = document.querySelector('.head details.publisher summary')?.textContent.trim();
+    if (['', '?top', '?fill'].includes(location.search) && document.querySelector('.head')) {
+        const want = filled ? 'An Example Media publication' : 'Our publications';
+        if (line !== want || all('.head .publisher li a').length !== 3) out.push(`the publisher line says ${line}`);
+    }
     // Teme's Social links stand in for the Follow icons menu, and only for an empty one.
     const follows = [...document.querySelectorAll('.foot .follow a')];
     if (location.search === '?bare&social' && (follows.length !== 6 || all('.foot .follow svg').length !== 5))

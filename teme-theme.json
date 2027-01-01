@@ -81,7 +81,7 @@
         "ad-end": { "label": "Above the footer, every page", "group": "Ad placements", "size": "970x250", "max": 3 }
     },
     "settings": [
-        { "key": "publisher", "type": "text", "label": "Publisher", "description": "Shown at the top as “A … publication”. The sites it opens are the menu in the Publisher line place. Leave it empty to show no publisher.", "fieldset": "site", "default": "" },
+        { "key": "publisher", "type": "text", "label": "Publisher", "description": "Shown at the top as “A … publication”. The sites it opens are the menu in the Publisher line place. Leave it empty and that menu shows as “Our publications”.", "fieldset": "site", "default": "" },
         { "key": "about", "type": "textarea", "label": "A line about the site", "description": "Shown in the footer, under the site's name.", "fieldset": "site", "default": "" },
         { "key": "show_name_with_logo", "type": "boolean", "label": "Show the site's name beside the logo", "description": "For a logo that is only a mark. With no logo the name always shows.", "fieldset": "site", "default": false },
         { "key": "colours", "type": "select", "label": "Colours", "description": "With a colour for each section, every page wears the colour of its own section, and the front page that of its top article.", "group": "Colours", "fieldset": "site", "options": { "sections": "A colour for each section", "yellow": "Yellow and black" }, "default": "sections" },

@@ -1,5 +1,6 @@
 {{--
-    The top of the page on computers: who publishes the site, which opens the list of its sister sites, and the Top links
+    The top of the page on computers: who publishes the site, or Our publications when nobody is named, which opens the
+    list of its sister sites, and the Top links
     menu, or the footer's first three links when that is empty; then search, the site's name and the follow icons. Phones
     have the bar instead.
 --}}
@@ -10,11 +11,11 @@
     $quick = ($navigation['top'] ?? []) ?: array_slice($navigation['footer'] ?? [], 0, 3);
 @endphp
 <header class="head">
-    @if ($publisher !== '' || $quick !== [])
+    @if ($publisher !== '' || $sisters !== [] || $quick !== [])
         <div class="wrap util">
-            @if ($publisher !== '' && $sisters !== [])
+            @if ($sisters !== [])
                 <details class="publisher">
-                    <summary>{{ $published }}@include('theme::partials.icon', ['name' => 'caret', 'size' => 14])</summary>
+                    <summary>{{ $publisher !== '' ? $published : __('Our publications') }}@include('theme::partials.icon', ['name' => 'caret', 'size' => 14])</summary>
                     <ul>@include('theme::partials.links', ['items' => $sisters])</ul>
                 </details>
             @elseif ($publisher !== '')

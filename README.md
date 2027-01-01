@@ -28,7 +28,7 @@ The articles and pictures in these are made up.
 2. Choose it under **Themes**.
 3. Under **Content › Navigation**, give its places a menu. Each is optional:
    - **Section bar**: your sections. The colours and the front page follow this menu, so link it to your categories.
-   - **Publisher line**: your sister sites.
+   - **Publisher line**: your sister sites. They open from the top of the page, under the publisher's name you give in step 4.
    - **Top links**: pages at the top right. Leave it empty to use the first three of the footer's.
    - **Footer**: pages such as About and Contact.
    - **Follow icons**: your social pages. Leave it empty to use **Social links** from Settings › General.
