@@ -2204,6 +2204,10 @@
         .writer :is(.writer-bio, .writer-name ~ p) {
             grid-column: 1 / -1;
         }
+        .writer .writer-bio {
+            max-width: none;
+            margin-top: 12px;
+        }
         .share-end,
         .writer,
         .respond {
