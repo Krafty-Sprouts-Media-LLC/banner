@@ -1,10 +1,11 @@
 {{-- The foot of the page: a search, then the site's name with a line about it, its sections, its pages and its sister sites. Each column is drawn only when it has something, and the sections' columns follow how many there are. --}}
-@php($publisher = trim((string) ($themeSettings['publisher'] ?? '')))
+@php($publisher = html_entity_decode(trim(view('theme::partials.publisher')->render()), ENT_QUOTES | ENT_HTML5))
 @php($words = trim((string) ($themeSettings['about'] ?? '')))
+@php($question = trim((string) ($themeSettings['footer_question'] ?? '')))
 <footer class="foot" id="banner-foot">
     <div class="seek" id="banner-seek">
         <div class="wrap">
-            <h2>{{ __('Looking for something?') }}</h2>
+            <h2>{{ $question !== '' ? $question : __('Looking for something?') }}</h2>
             @include('theme::partials.find', ['id' => 'banner-find-foot', 'look' => 'light'])
         </div>
     </div>

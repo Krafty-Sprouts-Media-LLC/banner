@@ -7,8 +7,4 @@
 @if ($opening !== '')
     <p class="stand">{{ $opening }}</p>
 @endif
-<p class="meta">
-    @include('theme::partials.authors', ['authors' => $by ? $item->authors : [], 'topic' => $in ? $item->kicker : null])
-    @if ($by || $in)<br>@endif
-
-    @include('theme::partials.date', ['inside' => false])</p>
+<p class="meta">@if ($by || $in){!! trim(view('theme::partials.authors', ['authors' => $by ? $item->authors : [], 'topic' => $in ? $item->kicker : null])->render()) !!}, @endif @include('theme::partials.date', ['inside' => $by || $in])</p>

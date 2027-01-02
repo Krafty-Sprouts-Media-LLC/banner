@@ -2,7 +2,7 @@
     "manifest": 1,
     "code": "banner",
     "name": "Banner",
-    "version": "0.2.4",
+    "version": "0.2.5",
     "description": "A bold magazine theme that sizes every headline by the length of its title, so long titles never break the page.",
     "author": "Krafty Sprouts Media, LLC",
     "author_url": "https://kraftysprouts.com",
@@ -56,6 +56,9 @@
         "font-mono": "ui-monospace, SFMono-Regular, Menlo, monospace"
     },
     "custom_tokens": { "surface": "#eef0f3", "dark": "#111318" },
+    "templates": {
+        "page": { "default": "Default", "writers": "Writers" }
+    },
     "navigations": {
         "primary": "Section bar: your sections",
         "network": "Publisher line: your sister sites",
@@ -81,8 +84,9 @@
         "ad-end": { "label": "Bottom of page", "group": "Ad placements", "size": "970x250", "max": 3 }
     },
     "settings": [
-        { "key": "publisher", "type": "text", "label": "Publisher", "description": "Shown at the top as “A … publication”. The sites it opens are the menu in the Publisher line place. Leave it empty and that menu shows as “Our publications”.", "fieldset": "site", "default": "" },
+        { "key": "publisher", "type": "text", "label": "Publisher", "description": "Shown at the top as “A … publication”. The sites it opens are the menu in the Publisher line place. Leave it empty to use the owner or publisher named under Settings › Search and social. With none there either, that menu shows as “Our publications”.", "fieldset": "site", "default": "" },
         { "key": "about", "type": "textarea", "label": "A line about the site", "description": "Shown in the footer, under the site's name.", "fieldset": "site", "default": "" },
+        { "key": "footer_question", "type": "text", "label": "The question over the footer's search", "description": "Such as “Looking for an animal, a law or a state?”. Leave it empty for “Looking for something?”.", "fieldset": "site", "default": "" },
         { "key": "show_name_with_logo", "type": "boolean", "label": "Show the site's name beside the logo", "description": "For a logo that is only a mark. With no logo the name always shows.", "fieldset": "site", "default": false },
         { "key": "colours", "type": "select", "label": "Colours", "description": "With a colour for each section, every page wears the colour of its own section, and the front page that of its top article.", "group": "Colours", "fieldset": "site", "options": { "sections": "A colour for each section", "yellow": "Yellow and black" }, "default": "sections" },
         { "key": "use_brand_colour", "type": "boolean", "label": "Use the site's brand colour in place of yellow", "description": "The colour behind the top headline and the marks on links and buttons. Teme turns the words on it black or white, whichever is easier to read.", "group": "Colours", "fieldset": "site", "default": false, "visible_when": { "colours": "yellow" } },

@@ -5,7 +5,7 @@
     have the bar instead.
 --}}
 @php
-    $publisher = trim((string) ($themeSettings['publisher'] ?? ''));
+    $publisher = html_entity_decode(trim(view('theme::partials.publisher')->render()), ENT_QUOTES | ENT_HTML5);
     $published = preg_match('/^[aeiou]/i', $publisher) === 1 ? __('An :name publication', ['name' => $publisher]) : __('A :name publication', ['name' => $publisher]);
     $sisters = $navigation['network'] ?? [];
     $quick = ($navigation['top'] ?? []) ?: array_slice($navigation['footer'] ?? [], 0, 3);

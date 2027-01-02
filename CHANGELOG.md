@@ -2,6 +2,15 @@
 
 Written for the people who run a site. The newest version comes first.
 
+## 0.2.5 - unreleased
+
+- **A Writers page.** Edit a page, such as your Team page, and choose **Writers** under **Template**. It shows your words, then everyone who writes for the site with their picture, role, bio and links.
+- Each ad place is a light grey box, where it was white and looked like a hole in the page.
+- The question over the footer's search can be your own: Themes › Customise › Site.
+- With Banner's Publisher box empty, the top of the page and the copyright line use the owner or publisher named under Settings › Search and social.
+- Latest, on the front page, says how many articles there are.
+- The large article's writer, section and date share a line.
+
 ## 0.2.4 - 02/01/2027
 
 - **The ad places have short names:** Top of page, Front page 1 to 3, In the list, Sidebar 1, Sidebar 2 and Bottom of page. Ads already placed stay where they are.

@@ -233,30 +233,37 @@
         text-align: center;
         color: var(--text-muted);
     }
-    .ad > p {
+    .ad-space > p {
         padding-block: 4px;
         font-size: 0.8125rem;
         line-height: 1.4;
     }
     /* An ad that brings its own label, as Ad Placr's do, needs no second one. */
-    .ad:has(.adplacr__label) > p {
+    .ad:has(.adplacr__label) .ad-space > p {
         display: none;
     }
-    /* The box is as wide as its place, for code that measures it. The last line centres an ad of a fixed width. */
+    /*
+     * A grey box, as high as the ad it waits for and its label. Inside, an ad has the box's whole width, for code that
+     * measures it. The last lines centre an ad of a fixed width.
+     */
     .ad-space {
+        --ad: 250px;
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        align-items: center;
-        min-height: 250px;
+        align-content: center;
+        max-width: 970px;
+        min-height: calc(var(--ad) + 28px);
+        margin-inline: auto;
+        background: var(--surface);
         overflow: hidden;
         text-align: -moz-center;
         text-align: -webkit-center;
     }
     .ad-top {
-        padding-block: 4px 12px;
+        padding-block: 12px;
     }
     .ad-top .ad-space {
-        min-height: 90px;
+        --ad: 90px;
     }
     .ad-end {
         padding-top: var(--between);
@@ -920,7 +927,7 @@
     }
     @media (max-width: 899px) {
         .ad-top .ad-space {
-            min-height: 100px;
+            --ad: 100px;
         }
         .line,
         .tagline {
@@ -2302,8 +2309,7 @@
         color: var(--text);
         font-weight: 700;
     }
-    .crumb a:hover,
-    .latest-by a:hover {
+    .crumb a:hover {
         text-decoration: underline;
         text-underline-offset: 0.18em;
     }
@@ -2482,14 +2488,26 @@
     .people p {
         font: 400 1.0625rem/1.45 var(--read);
     }
-    .latest-by {
-        margin-top: 12px;
-        font: 400 0.9375rem/1.4 var(--ui) !important;
-        color: var(--text-muted);
+    /* A long bio ends after five lines; the rest is on the writer's own page. */
+    .people p {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 5;
+        overflow: hidden;
     }
-    .latest-by a {
-        color: var(--text);
-        font-weight: 700;
+    .person-top:last-child {
+        margin-bottom: 0;
+    }
+    .person-top > span:last-child {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+    .writers-page .list-head .intro > * + * {
+        margin-top: 0.8em;
+    }
+    .latest > header p {
+        font: 700 1.125rem/1.2 var(--head);
+        color: var(--text-muted);
     }
     @media (max-width: 1100px) {
         .people {
@@ -3176,7 +3194,7 @@
         margin-top: 64px;
     }
     .ad:is(.ad-front, .ad-front-latest) .ad-space {
-        min-height: 90px;
+        --ad: 90px;
     }
     .with-rail .ad-latest {
         position: sticky;
@@ -3185,7 +3203,7 @@
         margin: 0;
     }
     .ad-latest .ad-space {
-        min-height: 600px;
+        --ad: 600px;
     }
     .with-rail:not(:has(.ad-latest)) {
         grid-template-columns: minmax(0, 1fr);
@@ -3294,7 +3312,7 @@
             position: static;
         }
         .ad-latest .ad-space {
-            min-height: 250px;
+            --ad: 250px;
         }
     }
     @media (max-width: 899px) {
@@ -3305,7 +3323,7 @@
             margin-top: 48px;
         }
         .ad:is(.ad-front, .ad-front-latest) .ad-space {
-            min-height: 250px;
+            --ad: 250px;
         }
         .front-band {
             padding-block: 40px 48px;
@@ -3426,7 +3444,8 @@
         padding: 0;
     }
     .ad-list .ad-space {
-        min-height: 90px;
+        --ad: 90px;
+        max-width: 728px;
     }
     .find.large {
         width: 100%;
@@ -3482,7 +3501,7 @@
             padding-top: 20px;
         }
         .ad-list .ad-space {
-            min-height: 250px;
+            --ad: 250px;
         }
     }
     .lost h1 {

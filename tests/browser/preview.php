@@ -154,6 +154,14 @@ $app->booted(function ($app): void {
             }
 
             return match ($_GET['show']) {
+                // A page that chose the Writers layout: the site's About page, renamed.
+                'writers' => (function () use ($app, $copy, $request): object {
+                    $id = Illuminate\Support\Facades\DB::table('paths')->where('path', 'about')->where('target_type', 'content')->where('is_current', true)->value('target_id');
+                    $view = $app->make(App\Domain\Site\ArticleViews::class)->published(App\Domain\Contents\Models\Content::findOrFail($id));
+                    App\Http\Site\PublicPage::start($request);
+
+                    return App\Http\Site\PublicPage::render(new App\Domain\Themes\ViewIntent('single', type: 'page', template: 'writers'), $copy($view, ['title' => 'Writers', 'bodyHtml' => '<p>The made-up people who research and write this site.</p>', 'comments' => null]));
+                })(),
                 'locked' => $draw('protected', $locked),
                 'wrong' => $draw('protected', $locked->withError('That isn’t the password. Check it, then try again.')),
                 'broken' => $draw('error', new App\Domain\Site\ViewModels\ErrorView(500), 500),
@@ -186,6 +194,18 @@ $app->booted(function ($app): void {
     if (isset($_GET['social'])) {
         $set('general', ['social_links' => array_map(fn (string $url): array => ['url' => $url, 'name' => ''], ['https://www.facebook.com/example', 'https://x.com/example', 'https://www.pinterest.com/example', 'https://www.instagram.com/example', 'https://www.youtube.com/@example', 'https://news.example.org/us'])]);
     }
+    // Writers with a role, a long bio and links, a short bio, and nothing at all.
+    if (($_GET['show'] ?? '') === 'writers') {
+        $views->composer('theme::partials.people', function ($view) use ($copy): void {
+            $writers = $view->getData()['writers'];
+            $links = array_map(fn (array $l) => new App\Domain\Site\ViewModels\ProfileLink(...$l), [['My site', 'https://www.example.com/me'], ['X', 'https://x.com/example'], ['LinkedIn', 'https://www.linkedin.com/in/example']]);
+            $writers[0] = $copy($writers[0], ['role' => 'Senior writer', 'links' => $links, 'person' => $copy($writers[0]->person, ['bio' => str_repeat('A made-up bio that runs on over many lines. ', 12)])]);
+            $writers[1] = $copy($writers[1], ['links' => $links, 'person' => $copy($writers[1]->person, ['bio' => 'A short made-up bio.'])]);
+            $view->with('writers', $writers);
+        });
+    }
+    // Who owns the site's publisher, as Settings › Search and social names it. Nobody, unless asked.
+    $set('seo', ['publisher_type' => 'Organization', 'publisher_name' => '', 'publisher_owner_name' => isset($_GET['owner']) ? 'Example Group' : '', 'publisher_owner_url' => 'https://example.com/']);
     // Every setting the other way, with a logo and a brand colour.
     if (isset($_GET['off'])) {
         $logo = Illuminate\Support\Facades\DB::table('media')->where('kind', 'image')->whereNull('deleted_at')->where('width', '>', Illuminate\Support\Facades\DB::raw('height * 2'))->orderBy('id')->value('id');
@@ -301,7 +321,7 @@ $app->booted(function ($app): void {
         }
         $filled = true;
         $design = $app->make(App\Domain\Design\SiteDesign::class);
-        $own = ['publisher' => 'Example Media', 'about' => 'A made-up line about the site, for its readers.'] + $design->themeSettings();
+        $own = ['publisher' => 'Example Media', 'about' => 'A made-up line about the site, for its readers.', 'footer_question' => 'Looking for a made-up animal?'] + $design->themeSettings();
         (fn () => $this->themeSettings = $own)->call($design);
         $region = fn (string $html, ?int $min = null): array => ['html' => $html, 'before' => '', 'after' => '', 'start' => '', 'end' => '', 'undeclared' => false, 'minWidth' => $min];
         $titles = ['Example Lets You Keep a Found Deer, but Only After an Officer Issues You a Free Salvage Tag', 'Types of Eagles', 'How Many Hours You Have to Report a Stray Dog You Find'];

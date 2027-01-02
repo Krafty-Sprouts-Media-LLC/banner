@@ -156,6 +156,36 @@ function look([width, words]) {
         const want = filled ? 'An Example Media publication' : 'Our publications';
         if (line !== want || all('.head .publisher li a').length !== 3) out.push(`the publisher line says ${line}`);
     }
+    // With Banner's own box empty, the publisher is the one Teme's settings name.
+    if (location.search === '?owner') {
+        if (line !== 'An Example Group publication') out.push(`with an owner named, the publisher line says ${line}`);
+        if (!document.querySelector('.foot .base p').textContent.includes('Example Group'))
+            out.push('the copyright line leaves out the owner');
+    }
+    const question = document.querySelector('.foot .seek h2')?.textContent.trim();
+    if (question && !/long/.test(location.search)) {
+        const want = filled ? 'Looking for a made-up animal?' : 'Looking for something?';
+        if (question !== want) out.push(`the footer asks "${question}"`);
+    }
+    if (all('.cover .meta br').length) out.push('the large article’s date is on a line of its own');
+    if (location.pathname === '/' && /^(\?fill|\?top)?$/.test(location.search)) {
+        const said = document.querySelector('.latest > header p')?.textContent.trim() ?? '';
+        if (!/^[\d,]+ articles$/.test(said)) out.push(`beside Latest it says "${said}"`);
+    }
+    if (/show=writers/.test(location.search)) {
+        const boxes = shown('.people > li');
+        if (boxes.length < 2) out.push(`${boxes.length} writers`);
+        const columns = new Set(boxes.map((e) => Math.round(e.getBoundingClientRect().left))).size;
+        const want = Math.min(boxes.length, width === 1366 ? 3 : width === 768 ? 2 : 1);
+        if (columns !== want) out.push(`writers in ${columns} columns, not ${want}`);
+        if (boxes.some((e) => !/\d/.test(e.querySelector('small:last-child')?.textContent ?? ''))) out.push('a writer with no count');
+        const bio = boxes[0].querySelector('p');
+        if (!bio || bio.clientHeight > 5.5 * Number.parseFloat(getComputedStyle(bio).lineHeight)) out.push('a long bio isn’t cut short');
+        const feet = boxes.slice(0, 2).map((e) => Math.round(e.querySelector('.reach')?.getBoundingClientRect().bottom ?? 0));
+        if (!feet[0] || (width >= 768 && feet[0] !== feet[1])) out.push(`writers’ links end at ${feet.join(' and ')}`);
+        if (!document.querySelector('.list-head .intro')?.textContent.includes('made-up people'))
+            out.push('the page’s own words are missing');
+    }
     // Teme's Social links stand in for the Follow icons menu, and only for an empty one.
     const follows = [...document.querySelectorAll('.foot .follow a')];
     if (location.search === '?bare&social' && (follows.length !== 6 || all('.foot .follow svg').length !== 5))
@@ -177,6 +207,9 @@ function look([width, words]) {
     for (const space of shown('.ad-space')) {
         const [a, b] = [space.getBoundingClientRect(), space.querySelector('.teme-region').getBoundingClientRect()];
         if (Math.abs(a.width - b.width) > 1) out.push(`an ad's box is ${Math.round(b.width)}px in a place of ${Math.round(a.width)}px`);
+        if (getComputedStyle(space).backgroundColor === 'rgba(0, 0, 0, 0)') out.push('an ad place is a white hole');
+        if (a.width > 971) out.push(`an ad place is ${Math.round(a.width)}px wide, wider than any ad`);
+        if (!space.textContent.includes('Advertisement') && !/long/.test(location.search)) out.push('an ad’s label is outside its box');
         const fixed = space.querySelector('.fixed-ad')?.getBoundingClientRect();
         if (fixed && Math.abs(fixed.left - a.left - (a.right - fixed.right)) > 2) out.push('an ad of a fixed width is not in the middle');
     }
