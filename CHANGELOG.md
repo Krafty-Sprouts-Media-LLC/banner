@@ -2,6 +2,10 @@
 
 Written for the people who run a site. The newest version comes first.
 
+## 0.2.6 - unreleased
+
+- **Page numbers on phones:** a wide Next page button, with Previous page beside it from page 2 on, and the numbers on one line under them. Before, they took two or three lines with gaps. Pages of comments have the same.
+
 ## 0.2.5 - 02/01/2027
 
 - **A Writers page.** Edit a page, such as your Team page, and choose **Writers** under **Template**. It shows your words, then everyone who writes for the site with their picture, role, bio and links.

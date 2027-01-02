@@ -20,14 +20,11 @@
         <nav class="pages" aria-label="{{ __('Pages of comments') }}">
             <ol>
                 @if ($comments->pagination->previous !== null)
-                    <li><a class="turn" href="{{ $comments->pagination->previous }}" rel="prev">{{ __('Older comments') }}</a></li>
+                    <li class="to"><a class="turn" href="{{ $comments->pagination->previous }}" rel="prev">{{ __('Older comments') }}</a></li>
                 @endif
-                @foreach ($comments->pagination->pages() as $link)
-                    @php($number = $link['number'] === null ? '' : \Illuminate\Support\Number::format($link['number'], locale: app()->getLocale()))
-                    <li>@if ($link['number'] === null)<span class="gap" aria-hidden="true">…</span>@elseif ($link['current'])<span aria-current="page"><span class="vh">{{ __('Page :page', ['page' => $number]) }}</span><span aria-hidden="true">{{ $number }}</span></span>@else<a href="{{ $link['url'] }}"><span class="vh">{{ __('Page :page', ['page' => $number]) }}</span><span aria-hidden="true">{{ $number }}</span></a>@endif</li>
-                @endforeach
+                @include('theme::partials.numbers', ['pagination' => $comments->pagination])
                 @if ($comments->pagination->next !== null)
-                    <li><a class="turn" href="{{ $comments->pagination->next }}" rel="next">{{ __('Newer comments') }}</a></li>
+                    <li class="to"><a class="turn" href="{{ $comments->pagination->next }}" rel="next">{{ __('Newer comments') }}</a></li>
                 @endif
             </ol>
         </nav>

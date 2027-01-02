@@ -156,6 +156,25 @@ function look([width, words]) {
         const want = filled ? 'An Example Media publication' : 'Our publications';
         if (line !== want || all('.head .publisher li a').length !== 3) out.push(`the publisher line says ${line}`);
     }
+    // Page numbers: on phones the buttons fill a line and the numbers fill the one under it. Elsewhere, as before.
+    for (const nav of shown('.pages')) {
+        const box = nav.querySelector('ol').getBoundingClientRect();
+        const rects = (q) => [...nav.querySelectorAll(q)].filter((e) => e.checkVisibility()).map((e) => e.getBoundingClientRect());
+        const turns = rects('.turn');
+        const numbers = rects('li > :is(a, span):not(.turn)');
+        const fills = (row) => Math.abs(row[0].left - box.left) < 2 && Math.abs(row.at(-1).right - box.right) < 2;
+        const level = (row) => new Set(row.map((r) => Math.round(r.top))).size === 1;
+        if (width === 375 && getComputedStyle(document.documentElement).direction === 'ltr') {
+            if (turns.length && (!level(turns) || !fills(turns))) out.push('the page buttons don’t fill their line');
+            if (numbers.length && (!level(numbers) || !fills(numbers))) out.push('the page numbers don’t fill one line');
+            if (turns.length && numbers.length && numbers[0].top < turns[0].bottom) out.push('the page numbers aren’t under the buttons');
+            if (numbers.length > 7) out.push(`${numbers.length} page numbers on a phone`);
+            if (rects('li > :is(a, span):not(.turn, .gap)').some((r) => r.width < 44 || r.height < 44)) out.push('a page number too small for a thumb');
+        }
+        if (width >= 768 && !/long/.test(location.search) && turns.length && numbers.length && turns[0].top !== numbers[0].top) out.push('the page buttons left the numbers’ line');
+        const said = [...nav.querySelectorAll('li > :is(a, span):not(.turn)')].filter((e) => e.checkVisibility()).map((e) => (e.matches('.gap') ? '…' : Number(e.lastElementChild.textContent.replace(/\D/g, ''))));
+        if (said.some((n, i) => i && n !== '…' && said[i - 1] !== '…' && n !== said[i - 1] + 1)) out.push(`page numbers missing with no gap: ${said.join(' ')}`);
+    }
     // With Banner's own box empty, the publisher is the one Teme's settings name.
     if (location.search === '?owner') {
         if (line !== 'An Example Group publication') out.push(`with an owner named, the publisher line says ${line}`);

@@ -61,6 +61,8 @@ export const pages = {
     sections7: '/?sections=7',
     sections25: '/?sections=25',
     page2: '/page/2/',
+    page4: '/page/4/',
+    page300: '/page/300/',
     frontFilled: '/?fill',
     counts: '/?fill&counts=1,2,6,7,8,11',
     few: '/?few',
