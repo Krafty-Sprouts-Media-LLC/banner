@@ -2,7 +2,7 @@
 
 Written for the people who run a site. The newest version comes first.
 
-## 0.2.4 - unreleased
+## 0.2.4 - 02/01/2027
 
 - **The ad places have short names:** Top of page, Front page 1 to 3, In the list, Sidebar 1, Sidebar 2 and Bottom of page. Ads already placed stay where they are.
 - The section a reader is in stays marked in the section bar on page 2 and later, and on its articles.
