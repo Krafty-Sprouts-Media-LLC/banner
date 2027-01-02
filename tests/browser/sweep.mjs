@@ -162,6 +162,24 @@ function look([width, words]) {
         out.push(`${follows.length} social links in the footer, with ${all('.foot .follow svg').length} icons`);
     if (location.search === '?social' && (follows.length !== 4 || follows.some((a) => a.href.includes('youtube'))))
         out.push('Social links shown beside the Follow icons menu');
+    // The section a page is in is marked: on its first page, its later ones and its articles, and none on the front page.
+    if (document.querySelector('.bar nav a') && !/sections=3/.test(location.search)) {
+        const marked = [...document.querySelectorAll('.bar nav [aria-current]')];
+        const own = location.pathname === '/category/dogs/' ? 'page' : 'true';
+        const said = marked.map((a) => `${a.textContent.trim()} ${a.getAttribute('aria-current')}`).join(', ');
+        const want = location.pathname === '/' ? '' : `Dogs ${own}`;
+        if (said !== want) out.push(`the section marked is "${said}", not "${want}"`);
+        const plain = document.querySelector('.bar nav a:not([aria-current])');
+        const look = (e) => getComputedStyle(e).color + getComputedStyle(e).boxShadow;
+        if (marked[0]?.checkVisibility() && look(marked[0]) === look(plain)) out.push('the marked section looks like the rest');
+    }
+    // An ad's box is as wide as its place before the ad comes, and an ad of a fixed width stands in the middle.
+    for (const space of shown('.ad-space')) {
+        const [a, b] = [space.getBoundingClientRect(), space.querySelector('.teme-region').getBoundingClientRect()];
+        if (Math.abs(a.width - b.width) > 1) out.push(`an ad's box is ${Math.round(b.width)}px in a place of ${Math.round(a.width)}px`);
+        const fixed = space.querySelector('.fixed-ad')?.getBoundingClientRect();
+        if (fixed && Math.abs(fixed.left - a.left - (a.right - fixed.right)) > 2) out.push('an ad of a fixed width is not in the middle');
+    }
     if (!filled && all('.ad').length) out.push('an empty ad place takes room');
     if (filled && all('.ad-list').length > 1) out.push('the ad in a list is there twice');
     if (filled && all('.ad.ad-top, .ad.ad-end').length !== 2) out.push('the ad places are missing');

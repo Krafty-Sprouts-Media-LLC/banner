@@ -67,15 +67,17 @@ The **black band** takes one card: a plugin's numbered list, or articles you cho
 
 | Place | Size on computers | Where |
 |---|---|---|
-| Above the header | 970x90 | Every page with something to read |
-| After the top articles | 970x90 | Front page |
-| Between sections | 970x250 | Front page |
-| Before Latest | 970x90 | Front page |
-| Sidebar: tall ad that stays in view | 300x600 | Front page, lists and search |
-| In a list, after the fifth article | 728x90 | Lists and search |
-| Sidebar: first ad | 300x250 | Articles, lists and search |
-| Sidebar: ad that stays in view | 300x250 | Articles, computers only |
-| Above the footer | 970x250 | Every page with something to read |
+| Top of page | 970x90 | Above the header, on every page with something to read |
+| Front page 1 | 970x90 | After the top articles |
+| Front page 2 | 970x250 | Between sections |
+| Front page 3 | 970x90 | Before Latest |
+| In the list | 728x90 | After the fifth article of a list or a search |
+| Sidebar 1 | 300x250 | Articles, lists and search |
+| Sidebar 2, lists | 300x600 | Lists, search and the front page. Stays in view |
+| Sidebar 2, articles | 300x250 | Articles, computers only. Stays in view |
+| Bottom of page | 970x250 | Above the footer, on every page with something to read |
+
+Sidebar 1 and Sidebar 2 can be on screen together, so give each an ad of its own.
 
 Pages with nothing to read, such as errors and passwords, have no ads. On phones the top place keeps room for 320x100 and the others for 300x250.
 

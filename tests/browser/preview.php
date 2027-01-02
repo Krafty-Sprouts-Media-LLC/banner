@@ -271,7 +271,9 @@ $app->booted(function ($app): void {
         if (isset($_GET['bare'])) {
             return;
         }
-        $link = fn (string $l, string $u, array $c = [], ?string $n = null): array => ['label' => $l, 'url' => $u, 'current' => $l === 'Dogs', 'opensNewTab' => $n !== null, 'heading' => false, 'network' => $n === 'none' ? null : $n, 'children' => $c];
+        // As Teme does: Dogs is the page's own item on its first page, and on any page but the front one it is what the page is inside.
+        $at = request()->getPathInfo();
+        $link = fn (string $l, string $u, array $c = [], ?string $n = null): array => ['label' => $l, 'url' => $u, 'current' => $l === 'Dogs' && $at === '/category/dogs/', 'inside' => $l === 'Dogs' && ! in_array($at, ['/', '/category/dogs/'], true), 'opensNewTab' => $n !== null, 'heading' => false, 'network' => $n === 'none' ? null : $n, 'children' => $c];
         $names = ['Amphibians', 'Birds', 'Bovidae', 'Cats', 'Dogs', 'Fish', 'Horses', 'Insects', 'Invertebrates', 'Mammals', 'Reptiles', 'Rodents', 'Farm animals', 'Wildlife law', 'Hunting', 'Fishing', 'Pets', 'Livestock', 'Exotic pets', 'Snakes', 'Spiders', 'Butterflies', 'Owls', 'Hawks', 'Marine life'];
         // The site's own largest categories stand behind the made-up names, as a menu's links to categories do.
         static $terms = null;
@@ -337,6 +339,8 @@ $app->booted(function ($app): void {
         }
         // An ad that brings its own label, as Ad Placr's does.
         $made['ad-beside'] = $region('<div class="adplacr"><p class="adplacr__label">Advertisement</p><span class="fake">ad-beside</span></div>');
+        // An ad of a fixed width, which should stand in the middle of its place.
+        $made['ad-end'] = $region('<div class="fixed-ad" style="width: 120px">ad-end</div>');
         (fn () => $this->drawn = $made + $this->drawn)->call($app->make(App\Domain\Regions\Regions::class));
     });
 });

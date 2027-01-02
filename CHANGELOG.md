@@ -2,6 +2,12 @@
 
 Written for the people who run a site. The newest version comes first.
 
+## 0.2.4 - unreleased
+
+- **The ad places have short names:** Top of page, Front page 1 to 3, In the list, Sidebar 1, Sidebar 2 and Bottom of page. Ads already placed stay where they are.
+- The section a reader is in stays marked in the section bar on page 2 and later, and on its articles.
+- An ad's box is as wide as its place before the ad arrives, where it had shrunk to the width of a word.
+
 ## 0.2.3 - 01/01/2027
 
 - The places in the sidebar are called Sidebar under Regions, where they said "Beside". What you have in them stays.
