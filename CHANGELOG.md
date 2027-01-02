@@ -2,7 +2,7 @@
 
 Written for the people who run a site. The newest version comes first.
 
-## 0.2.5 - unreleased
+## 0.2.5 - 02/01/2027
 
 - **A Writers page.** Edit a page, such as your Team page, and choose **Writers** under **Template**. It shows your words, then everyone who writes for the site with their picture, role, bio and links.
 - Each ad place is a light grey box, where it was white and looked like a hole in the page.
