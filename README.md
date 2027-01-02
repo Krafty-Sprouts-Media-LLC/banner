@@ -73,13 +73,13 @@ The **black band** takes one card: a plugin's numbered list, or articles you cho
 | Front page 1 | 970x90 | After the top articles |
 | Front page 2 | 970x250 | Between sections |
 | Front page 3 | 970x90 | Before Latest |
-| In the list | 728x90 | After the fifth article of a list or a search |
-| Sidebar 1 | 300x250 | Articles, lists and search |
-| Sidebar 2, lists | 300x600 | Lists, search and the front page. Stays in view |
-| Sidebar 2, articles | 300x250 | Articles, computers only. Stays in view |
+| In the list: archives | 728x90 | After the fifth article of an archive |
+| Sidebar 1: articles, archives | 300x250 | At the top of the sidebar |
+| Sidebar 2: homepage, archives | 300x600 | Beside Latest on the homepage, and under Sidebar 1 on archives. Stays in view |
+| Sidebar 2: articles | 300x250 | Under Sidebar 1, computers only. Stays in view |
 | Bottom of page | 970x250 | Above the footer, on every page with something to read |
 
-Sidebar 1 and Sidebar 2 can be on screen together, so give each an ad of its own.
+Archives are sections, tags, writers' pages and search. Sidebar 1 and Sidebar 2 can be on screen together, so give each an ad of its own.
 
 Pages with nothing to read, such as errors and passwords, have no ads. On phones the top place keeps room for 320x100 and the others for 300x250.
 

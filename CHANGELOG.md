@@ -2,6 +2,10 @@
 
 Written for the people who run a site. The newest version comes first.
 
+## 0.2.7 - unreleased
+
+- **Four ad places say which pages they show on:** In the list: archives, Sidebar 1: articles, archives, Sidebar 2: homepage, archives, and Sidebar 2: articles. Archives are your sections, tags, writers' pages and search. Ads already placed stay where they are.
+
 ## 0.2.6 - 02/01/2027
 
 - **Page numbers on phones:** a wide Next page button, with Previous page beside it from page 2 on, and the numbers on one line under them. Before, they took two or three lines with gaps. Pages of comments have the same.

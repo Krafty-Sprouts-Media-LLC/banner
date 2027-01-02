@@ -2,7 +2,7 @@
     "manifest": 1,
     "code": "banner",
     "name": "Banner",
-    "version": "0.2.6",
+    "version": "0.2.7",
     "description": "A bold magazine theme that sizes every headline by the length of its title, so long titles never break the page.",
     "author": "Krafty Sprouts Media, LLC",
     "author_url": "https://kraftysprouts.com",
@@ -77,10 +77,10 @@
         "ad-front": { "label": "Front page 1", "group": "Ad placements", "size": "970x90", "max": 3 },
         "ad-front-middle": { "label": "Front page 2", "group": "Ad placements", "size": "970x250", "max": 3 },
         "ad-front-latest": { "label": "Front page 3", "group": "Ad placements", "size": "970x90", "max": 3 },
-        "ad-list": { "label": "In the list", "group": "Ad placements", "size": "728x90", "max": 3 },
-        "ad-beside": { "label": "Sidebar 1", "group": "Ad placements", "size": "300x250", "max": 3 },
-        "ad-latest": { "label": "Sidebar 2, lists", "group": "Ad placements", "size": "300x600", "max": 3 },
-        "ad-beside-stay": { "label": "Sidebar 2, articles", "group": "Ad placements", "size": "300x250", "minWidth": 1101, "max": 3 },
+        "ad-list": { "label": "In the list: archives", "group": "Ad placements", "size": "728x90", "max": 3 },
+        "ad-beside": { "label": "Sidebar 1: articles, archives", "group": "Ad placements", "size": "300x250", "max": 3 },
+        "ad-latest": { "label": "Sidebar 2: homepage, archives", "group": "Ad placements", "size": "300x600", "max": 3 },
+        "ad-beside-stay": { "label": "Sidebar 2: articles", "group": "Ad placements", "size": "300x250", "minWidth": 1101, "max": 3 },
         "ad-end": { "label": "Bottom of page", "group": "Ad placements", "size": "970x250", "max": 3 }
     },
     "settings": [
