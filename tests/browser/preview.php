@@ -54,6 +54,8 @@ $app->booted(function ($app): void {
 
         return $class->newInstanceArgs(array_map(fn ($p) => $values[$p->getName()], $class->getConstructor()->getParameters()));
     };
+    // A page's trail, for one under a made-up title.
+    $ending = fn (array $crumbs, string $title): array => [...array_slice($crumbs, 0, -1), new App\Domain\Site\ViewModels\Crumb($title, end($crumbs)->url)];
     $views = Illuminate\Support\Facades\View::getFacadeRoot();
     // Real stories that have pictures, under made-up titles of every length, as a magazine's are.
     $pictured = function () use ($app, $copy): array {
@@ -132,7 +134,7 @@ $app->booted(function ($app): void {
         $router = $app['router'];
         $router->getRoutes()->refreshNameLookups();
         $pending = $router->getRoutes()->getByName('teme.comments.pending');
-        $show = function (Illuminate\Http\Request $request) use ($app, $copy): object {
+        $show = function (Illuminate\Http\Request $request) use ($app, $copy, $ending): object {
             $draw = function (string $kind, object $view, ?int $code = null) use ($request): object {
                 App\Http\Site\PublicPage::start($request);
 
@@ -155,12 +157,12 @@ $app->booted(function ($app): void {
 
             return match ($_GET['show']) {
                 // A page that chose the Writers layout: the site's About page, renamed.
-                'writers' => (function () use ($app, $copy, $request): object {
+                'writers' => (function () use ($app, $copy, $ending, $request): object {
                     $id = Illuminate\Support\Facades\DB::table('paths')->where('path', 'about')->where('target_type', 'content')->where('is_current', true)->value('target_id');
                     $view = $app->make(App\Domain\Site\ArticleViews::class)->published(App\Domain\Contents\Models\Content::findOrFail($id));
                     App\Http\Site\PublicPage::start($request);
 
-                    return App\Http\Site\PublicPage::render(new App\Domain\Themes\ViewIntent('single', type: 'page', template: 'writers'), $copy($view, ['title' => 'Writers', 'bodyHtml' => '<p>The made-up people who research and write this site.</p>', 'comments' => null]));
+                    return App\Http\Site\PublicPage::render(new App\Domain\Themes\ViewIntent('single', type: 'page', template: 'writers'), $copy($view, ['title' => 'Writers', 'breadcrumbs' => $ending($view->breadcrumbs, 'Writers'), 'bodyHtml' => '<p>The made-up people who research and write this site.</p>', 'comments' => null]));
                 })(),
                 'locked' => $draw('protected', $locked),
                 'wrong' => $draw('protected', $locked->withError('That isn’t the password. Check it, then try again.')),
@@ -220,7 +222,7 @@ $app->booted(function ($app): void {
         $views->composer('theme::partials.tone', fn ($view) => $view->with('paths', ['/only/']));
     }
     if (isset($_GET['fill']) || isset($_GET['one']) || isset($_GET['pictured'])) {
-        $views->composer('theme::templates.archive', function ($view) use ($copy, $pictured): void {
+        $views->composer('theme::templates.archive', function ($view) use ($copy, $ending, $pictured): void {
             $page = $view->getData()['page'];
             // Stories with pictures and nothing beside them, as most sites have; pictured=5 for a short list.
             if (isset($_GET['pictured'])) {
@@ -229,7 +231,7 @@ $app->booted(function ($app): void {
                 return;
             }
             if (isset($_GET['one'])) {
-                $view->with('page', $copy($page, ['subject' => $copy($page->subject, ['title' => 'Conservationists']), 'items' => array_slice($page->items, 0, 1), 'total' => 1, 'pagination' => new App\Domain\Site\ViewModels\Pagination(1, 1, null, null)]));
+                $view->with('page', $copy($page, ['subject' => $copy($page->subject, ['title' => 'Conservationists']), 'breadcrumbs' => $ending($page->breadcrumbs, 'Conservationists'), 'items' => array_slice($page->items, 0, 1), 'total' => 1, 'pagination' => new App\Domain\Site\ViewModels\Pagination(1, 1, null, null)]));
 
                 return;
             }

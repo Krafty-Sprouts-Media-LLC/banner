@@ -2,6 +2,10 @@
 
 Written for the people who run a site. The newest version comes first.
 
+## 0.2.8 - unreleased
+
+- **The breadcrumb ends with the page's name**, such as Home / Birds. On a main section it said only Home.
+
 ## 0.2.7 - 02/01/2027
 
 - **Four ad places say which pages they show on:** In the list: archives, Sidebar 1: articles, archives, Sidebar 2: homepage, archives, and Sidebar 2: articles. Archives are your sections, tags, writers' pages and search. Ads already placed stay where they are.

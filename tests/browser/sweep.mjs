@@ -222,6 +222,16 @@ function look([width, words]) {
         const look = (e) => getComputedStyle(e).color + getComputedStyle(e).boxShadow;
         if (marked[0]?.checkVisibility() && look(marked[0]) === look(plain)) out.push('the marked section looks like the rest');
     }
+    // The trail starts at Home and ends with the page's own name, which leads nowhere.
+    for (const trail of shown('.crumb')) {
+        const steps = [...trail.querySelectorAll('li')];
+        const [first, last] = [steps[0].textContent.trim(), steps.at(-1)];
+        const title = document.querySelector('.list-head h1').textContent.trim();
+        if (first !== 'Home' || last.textContent.trim() !== title || last.querySelector('a') || !last.querySelector('[aria-current="page"]'))
+            out.push(`the trail is "${steps.map((e) => e.textContent.trim()).join(' / ')}" on ${title}`);
+        if (steps.slice(0, -1).some((e) => !e.querySelector('a[href]'))) out.push('a step of the trail leads nowhere');
+    }
+    if (location.pathname === '/category/dogs/' && !shown('.crumb').length) out.push('no trail on a section');
     // An ad's box is as wide as its place before the ad comes, and an ad of a fixed width stands in the middle.
     for (const space of shown('.ad-space')) {
         const [a, b] = [space.getBoundingClientRect(), space.querySelector('.teme-region').getBoundingClientRect()];

@@ -2,7 +2,7 @@
     "manifest": 1,
     "code": "banner",
     "name": "Banner",
-    "version": "0.2.7",
+    "version": "0.2.8",
     "description": "A bold magazine theme that sizes every headline by the length of its title, so long titles never break the page.",
     "author": "Krafty Sprouts Media, LLC",
     "author_url": "https://kraftysprouts.com",
