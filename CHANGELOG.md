@@ -2,7 +2,7 @@
 
 Written for the people who run a site. The newest version comes first.
 
-## 0.2.8 - unreleased
+## 0.2.8 - 02/01/2027
 
 - **The breadcrumb ends with the page's name**, such as Home / Birds. On a main section it said only Home.
 
